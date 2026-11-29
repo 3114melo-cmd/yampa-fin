@@ -7540,8 +7540,9 @@ function dreIrDiario(el){
 function dreToggle(el){ const k=el.dataset.k; window._dreExp[k]=!window._dreExp[k]; render(); }
 function renderDRE(){
   const ano = window._dreAno;
-  const meses = MESES_NOME.map((n,i)=>({comp:ano+'-'+String(i+1).padStart(2,'0'), lbl:n}));
-  const base = dreBaseTx().filter(t=>t.comp.substring(0,4)===String(ano));
+  const mesSel = window._dreMes ? ano+'-'+window._dreMes : '';
+  const meses = MESES_NOME.map((n,i)=>({comp:ano+'-'+String(i+1).padStart(2,'0'), lbl:n})).filter(m=>!mesSel||m.comp===mesSel);
+  const base = dreBaseTx().filter(t=>t.comp.substring(0,4)===String(ano) && (!mesSel||t.comp===mesSel));
   // soma por linha/mês e por conta nível 3
   const V = {}, CONTAS = {};
   DRE_LINHAS.filter(l=>l.pref).forEach(l=>{
@@ -7565,7 +7566,7 @@ function renderDRE(){
   });
   const tot = k => meses.reduce((s,m)=>s+V[k][m.comp],0);
   const comMov = meses.filter(m=>base.some(t=>t.comp===m.comp && !dreExcluido(t)) || getCMV(m.comp)>0 || m.comp===HOJE_SISTEMA.substring(0,7));
-  const cols = comMov.length ? comMov : meses.filter(m=>m.comp===HOJE_SISTEMA.substring(0,7));
+  const cols = mesSel ? meses : (comMov.length ? comMov : meses.filter(m=>m.comp===HOJE_SISTEMA.substring(0,7)));
   const rbTot = tot('rb');
   const fmtV = v => Math.abs(v)<0.005 ? '<span style="color:var(--tx3)">—</span>' : (v<0?'<span style="color:var(--red)">('+fmtR(v).replace('R$ ','')+')</span>':fmtR(v).replace('R$ ',''));
   const pct = (v, b) => b ? ((v/b)*100).toFixed(1).replace('.',',')+'%' : '—';
@@ -7627,13 +7628,17 @@ function renderDRE(){
     +'<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">'
     +'<div style="display:flex;align-items:center;gap:6px;border:1px solid var(--bor);border-radius:8px;padding:3px 6px;background:var(--sur)">'
     +'<button class="btn" style="padding:3px 9px" onclick="window._dreAno--;render()">‹</button><strong style="min-width:44px;text-align:center">'+ano+'</strong><button class="btn" style="padding:3px 9px" onclick="window._dreAno++;render()">›</button></div>'
+    +'<select title="Ver só um mês" onchange="window._dreMes=this.value;render()" style="padding:5px 8px;border:1px solid var(--bor);border-radius:8px;background:var(--sur);color:var(--txt);font-size:13px;font-weight:600">'
+    +'<option value=""'+(mesSel?'':' selected')+'>Ano todo</option>'
+    +MESES_NOME.map((n,i)=>{ const mm=String(i+1).padStart(2,'0'); return '<option value="'+mm+'"'+(window._dreMes===mm?' selected':'')+'>Só '+n+'/'+ano+'</option>'; }).join('')
+    +'</select>'
     +btnB('realizado','✓ Somente conciliados')+btnB('todos','Todos lançados (inclui pendentes)')
     +'<span style="font-size:11px;color:var(--tx3)">Agrupado pela <strong>competência</strong> de cada lançamento · transferências e saldo inicial não entram</span>'
     +'<button class="btn" style="margin-left:auto" onclick="exportarDRE()">⬇ Exportar CSV</button>'
     +'</div>'
     +(pendSemComp ? '<div style="padding:9px 12px;border:1px solid var(--ybr,#fcd34d);background:var(--ybg);color:#92400e;border-radius:8px;font-size:12px;margin-bottom:12px;cursor:pointer" onclick="go(\'conc\',document.getElementById(\'ni-conc\'))">⚠ <strong>'+pendSemComp+'</strong> lançamento(s) ainda sem competência não aparecem na DRE ('+pendTot+' pendentes de conciliação). Clique para ir à Conciliação.</div>' : '')
     +'<div class="conc-kpis" style="margin-bottom:14px">'
-    +kp('Receita bruta', rbTot, 'ano '+ano, 'var(--grn)')
+    +kp('Receita bruta', rbTot, mesSel ? MESES_NOME[parseInt(window._dreMes,10)-1]+'/'+ano : 'ano '+ano, 'var(--grn)')
     +kp('Margem de contribuição', mc, pct(mc,rbTot)+' da receita', mc<0?'var(--red)':'var(--txt)')
     +kp('Resultado operacional', ro, pct(ro,rbTot)+' da receita', ro<0?'var(--red)':'var(--txt)')
     +kp('Resultado líquido', rl, pct(rl,rbTot)+' da receita', rl<0?'var(--red)':'var(--grn)')
@@ -7645,18 +7650,19 @@ function renderDRE(){
 }
 function exportarDRE(){
   const ano = window._dreAno;
-  const base = dreBaseTx().filter(t=>t.comp.substring(0,4)===String(ano));
-  const meses = MESES_NOME.map((n,i)=>ano+'-'+String(i+1).padStart(2,'0'));
+  const mesSel = window._dreMes ? ano+'-'+window._dreMes : '';
+  const base = dreBaseTx().filter(t=>t.comp.substring(0,4)===String(ano) && (!mesSel||t.comp===mesSel));
+  const meses = MESES_NOME.map((n,i)=>ano+'-'+String(i+1).padStart(2,'0')).filter(m=>!mesSel||m===mesSel);
   const V={};
   DRE_LINHAS.forEach(l=>{ V[l.k]={}; meses.forEach(m=>V[l.k][m]=0); });
   meses.forEach(m=>{ V['cmv'][m]=-getCMV(m); });
   base.forEach(t=>{ if(dreExcluido(t)) return; const l=DRE_LINHAS.find(x=>x.pref&&dreMatch(t.cat,x.pref)); if(l) V[l.k][t.comp]+=dreValor(t); });
   DRE_LINHAS.filter(l=>l.calc).forEach(l=>meses.forEach(m=>{ V[l.k][m]=l.calc.reduce((s,k)=>s+V[k][m],0); }));
   const f=v=>v.toFixed(2).replace('.',',');
-  let csv='Conta;'+MESES_NOME.map(n=>n+'/'+ano).join(';')+';Total\n';
+  let csv='Conta;'+meses.map(m=>MESES_NOME[parseInt(m.slice(5),10)-1]+'/'+ano).join(';')+';Total\n';
   DRE_LINHAS.forEach(l=>{ const T=meses.reduce((s,m)=>s+V[l.k][m],0); csv+='"'+l.nome+'";'+meses.map(m=>f(V[l.k][m])).join(';')+';'+f(T)+'\n'; });
   const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='DRE_'+ano+'.csv'; a.click();
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='DRE_'+(mesSel||ano)+'.csv'; a.click();
 }
 
 // ════════════════════════════════
