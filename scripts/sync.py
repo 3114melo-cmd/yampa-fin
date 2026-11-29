@@ -98,6 +98,8 @@ for r in sorted(outras, key=lambda r: r['date']):
     c = '4.4.3' if r.get('_tarifa_sem_par') else cat_stone(r, D)
     extra = (",obs:'Líquido: tarifa de R$ %s abatida'" % f"{abat[r['id']]:.2f}".replace('.', ',')) if r['id'] in abat else ''
     i = 'st_' + r['id'][:8]
+    if 'DINHEIRO GUARDADO' in D:  # reserva dentro da Stone: transferência para a conta "Dinheiro Guardado"
+        c = 'transf'; extra += ",status_fixo:'transferencia',transf:'Dinheiro Guardado'"
     linhas.append(f"  {{id:'{i}',date:'{d}',hora:'{h}',desc:'{esc(desc)}',amt:{amt},type:'{ty}',conta:'Stone',cat:'{c}',cli:'{esc(cli)}',meio:'{meio}'{extra}}}")
     novas.append({'id': i, 'conta': 'Stone', 'date': d, 'hora': h, 'type': ty, 'amt': amt, 'cat': c, 'desc': desc, 'cli': str(cli)})
 

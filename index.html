@@ -285,6 +285,11 @@ body,.main,.sb{height:100dvh}
     <span class="sc-txt">Reserva de Emergência</span>
     <span class="sc-saldo" id="sb-saldo-res">R$ 0,00</span>
   </div>
+  <div class="sc-live" style="margin-top:3px;background:rgba(14,165,233,.08);border-color:rgba(14,165,233,.22)" title="Dinheiro Guardado · reserva dentro da Stone (Cartão Mais Limite)">
+    <div class="sc-dot" style="background:#0ea5e9"></div>
+    <span class="sc-txt">Dinheiro Guardado</span>
+    <span class="sc-saldo" id="sb-saldo-dg">R$ 0,00</span>
+  </div>
   <nav class="snav">
     <div class="ng">Controle</div>
     <button class="ni act" id="ni-dash" onclick="go('dash',this)">
@@ -4217,18 +4222,18 @@ const RAW = [
   {id:'st_8897a091',date:'2026-11-25',hora:'14:56',desc:'Antecipação | Recebimento vendas',amt:154.72,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_b42ce632',date:'2026-11-25',hora:'15:09',desc:'Transferência | Pix | JOSENALDO BEZERRA DO NASC',amt:280.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'092.120.394-21',meio:'PIX'},
   {id:'st_13676878',date:'2026-11-25',hora:'15:11',desc:'Transferência | Pix | MIRTES LIMA SIQUEIRA',amt:174.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'MIRTES LIMA SIQUEIRA',meio:'PIX'},
-  {id:'st_80c01b62',date:'2026-11-25',hora:'15:12',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:3.54,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Dinheiro Guardado',meio:'TED'},
+  {id:'st_80c01b62',date:'2026-11-25',hora:'15:12',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:3.54,type:'DEBIT',conta:'Stone',cat:'transf',cli:'Dinheiro Guardado',meio:'TED',status_fixo:'transferencia',transf:'Dinheiro Guardado'},
   {id:'st_e1170b63',date:'2026-11-25',hora:'15:12',desc:'Antecipação | Recebimento vendas',amt:70.96,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_5c42ba58',date:'2026-11-25',hora:'15:15',desc:'Transferência | Pix | Maria Clara Pinheiro de Sousa',amt:5.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'707.381.794-18',meio:'PIX',transf:'Caixa (Dinheiro)',obs:'Troco em Pix (lançado no MotoRun) — transferência para o caixa'},
-  {id:'st_7082e364',date:'2026-11-25',hora:'15:23',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:3.71,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Dinheiro Guardado',meio:'TED'},
+  {id:'st_7082e364',date:'2026-11-25',hora:'15:23',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:3.71,type:'DEBIT',conta:'Stone',cat:'transf',cli:'Dinheiro Guardado',meio:'TED',status_fixo:'transferencia',transf:'Dinheiro Guardado'},
   {id:'st_647b87d9',date:'2026-11-25',hora:'15:23',desc:'Antecipação | Recebimento vendas',amt:74.31,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_555876c0',date:'2026-11-25',hora:'15:25',desc:'Transferência | Pix | EUDES SANTOS DO NASCIMENTO',amt:200.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'837.551.104-82',meio:'PIX'},
-  {id:'st_38c53a0c',date:'2026-11-25',hora:'15:25',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:10.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Dinheiro Guardado',meio:'TED'},
-  {id:'st_ec8c1c6e',date:'2026-11-25',hora:'15:30',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:2.96,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Dinheiro Guardado',meio:'TED'},
+  {id:'st_38c53a0c',date:'2026-11-25',hora:'15:25',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:10.0,type:'DEBIT',conta:'Stone',cat:'transf',cli:'Dinheiro Guardado',meio:'TED',status_fixo:'transferencia',transf:'Dinheiro Guardado'},
+  {id:'st_ec8c1c6e',date:'2026-11-25',hora:'15:30',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:2.96,type:'DEBIT',conta:'Stone',cat:'transf',cli:'Dinheiro Guardado',meio:'TED',status_fixo:'transferencia',transf:'Dinheiro Guardado'},
   {id:'st_c0793c36',date:'2026-11-25',hora:'15:30',desc:'Antecipação | Recebimento vendas',amt:59.35,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
-  {id:'st_a226dca7',date:'2026-11-25',hora:'15:35',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:2.23,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Dinheiro Guardado',meio:'TED'},
+  {id:'st_a226dca7',date:'2026-11-25',hora:'15:35',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:2.23,type:'DEBIT',conta:'Stone',cat:'transf',cli:'Dinheiro Guardado',meio:'TED',status_fixo:'transferencia',transf:'Dinheiro Guardado'},
   {id:'st_3799cdfd',date:'2026-11-25',hora:'15:35',desc:'Pix | Maquininha | ROSANE MARIA DE GOIS MARQUES',amt:44.78,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'099.249.994-10',meio:'PIX',obs:'Líquido: tarifa de R$ 0,22 abatida'},
-  {id:'st_4bc81ee8',date:'2026-11-25',hora:'15:35',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:3.75,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Dinheiro Guardado',meio:'TED'},
+  {id:'st_4bc81ee8',date:'2026-11-25',hora:'15:35',desc:'Cartão Mais Limite | Dinheiro Guardado',amt:3.75,type:'DEBIT',conta:'Stone',cat:'transf',cli:'Dinheiro Guardado',meio:'TED',status_fixo:'transferencia',transf:'Dinheiro Guardado'},
   {id:'st_bf6487da',date:'2026-11-25',hora:'15:35',desc:'Transferência | Pix | TATIANA CRISTINA SILVA CARDOSO',amt:75.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'017.308.164-95',meio:'PIX'},
   {id:'st_66dff9ed',date:'2026-11-25',hora:'15:38',desc:'Pagamento | SUPLEY LABORATORIO DE ALIMENTOS E SUPLEM',amt:5364.08,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA',meio:'Boleto',status_fixo:'conciliado',comp:'2026-11'},
   {id:'st_09622499',date:'2026-11-25',hora:'15:41',desc:'Antecipação | Recebimento vendas',amt:175.03,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
@@ -4841,6 +4846,9 @@ function updateSaldoBadges(){
   const sr = TX.filter(t=>t.conta==='Reserva de Emergência'&&(t.status==='conciliado'||t.status==='transferencia'));
   const elR = document.getElementById('sb-saldo-res');
   if(elR){ elR.textContent = fmtS(calcS(sr)); elR.style.color = calcS(sr)<-0.004?'#f87171':''; }
+  const sg = TX.filter(t=>t.conta==='Dinheiro Guardado'&&(t.status==='conciliado'||t.status==='transferencia'));
+  const elG = document.getElementById('sb-saldo-dg');
+  if(elG){ elG.textContent = fmtS(calcS(sg)); elG.style.color = calcS(sg)<-0.004?'#f87171':''; }
 }
 
 function updateBadge(){
@@ -4919,6 +4927,7 @@ function renderDash(){
     {nome:'Caixa (Dinheiro)',icon:'💵', info:infoCaixa, cor:'#16a34a', conta:'Caixa (Dinheiro)'},
     {nome:'XP (Strong)',     icon:'🟣', info:getSaldo('XP'), cor:'#6366f1', conta:'XP'},
     {nome:'Reserva de Emergência', icon:'🛟', info:getSaldo('Reserva de Emergência'), cor:'#f59e0b', conta:'Reserva de Emergência'},
+    {nome:'Dinheiro Guardado', icon:'🐷', info:getSaldo('Dinheiro Guardado'), cor:'#0ea5e9', conta:'Dinheiro Guardado'},
   ];
   const saldoTotal = contas.reduce((s,c)=>s+c.info.atual,0);
   const saldoPrevisto = saldoTotal - aPagarHoje + aReceberHoje;
@@ -5329,7 +5338,7 @@ function listaPorData(list){
 }
 
 function renderTransfPanel(t){
-  const contas = ['Stone','Caixa (Dinheiro)','XP','Reserva de Emergência'].filter(c=>c!==(t.conta||'Stone'));
+  const contas = ['Stone','Caixa (Dinheiro)','XP','Reserva de Emergência','Dinheiro Guardado'].filter(c=>c!==(t.conta||'Stone'));
   const id = t.id;
   const sentido = t.type==='CREDIT'?'origem (saída)':'destino (entrada)';
 
@@ -5519,7 +5528,7 @@ function abrirFiltroConta(ev){
   const pop = document.createElement('div');
   pop.id = 'filtro-popover';
   var vwF=window.innerWidth, vhF=window.innerHeight; var leftF=Math.min(rect.left, vwF-200); leftF=Math.max(8,leftF); var topF=rect.bottom+4; if(topF+300>vhF) topF=Math.max(8,rect.top-300-4); pop.style.cssText = 'position:fixed;top:'+topF+'px;left:'+leftF+'px;background:var(--sur);border:1px solid var(--bor2);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:8px;z-index:9999;min-width:180px;max-height:'+(vhF-20)+'px;overflow-y:auto';
-  const contas = ['todas','Stone','Caixa (Dinheiro)','XP','Reserva de Emergência'];
+  const contas = ['todas','Stone','Caixa (Dinheiro)','XP','Reserva de Emergência','Dinheiro Guardado'];
   pop.innerHTML = contas.map(c=>'<div class="cp-item" onclick="window._jourConta=\''+c+'\';fecharPopover();render()">'+(c==='todas'?'📋 Todas as contas':'🏦 '+c)+'</div>').join('');
   document.body.appendChild(pop);
   setTimeout(()=>document.addEventListener('click', fecharPopoverOutside), 10);
@@ -6097,6 +6106,7 @@ function getCentroCustoGlobal(t){
   if(t.conta==='Caixa (Dinheiro)') return 'CAIXA';
   if(t.conta==='XP') return 'XP';
   if(t.conta==='Reserva de Emergência') return 'RESERVA';
+  if(t.conta==='Dinheiro Guardado') return 'DINHEIRO GUARDADO';
   return t.conta||'—';
 }
 
@@ -6494,7 +6504,7 @@ function filtrarMultiSelList(termo, inputEl){
   labels.forEach(function(lb){ lb.style.display = normalizarBusca(lb.textContent).indexOf(t)>=0?'flex':'none'; });
 }
 
-function valoresContas(){ return ['Stone','Caixa (Dinheiro)','XP','Reserva de Emergência']; }
+function valoresContas(){ return ['Stone','Caixa (Dinheiro)','XP','Reserva de Emergência','Dinheiro Guardado']; }
 function valoresClientes(){ var s=new Set(); TX.forEach(function(t){ s.add(t.cli||'sem nome'); }); return [...s].sort(); }
 function valoresMeios(){ var s=new Set(); TX.forEach(function(t){ s.add(t.meio||'sem meio'); }); return [...s].sort(); }
 function valoresCentroCusto(){ var s=new Set(); TX.forEach(function(t){ s.add(getCentroCustoGlobal(t)); }); return [...s].sort(); }
@@ -6805,6 +6815,7 @@ function renderJour(){
     {n:'Caixa (Dinheiro)', conta:'Caixa (Dinheiro)', icon:'💵', saldo:saldoConta('Caixa (Dinheiro)')},
     {n:'XP (Strong)', conta:'XP', icon:'🟣', saldo:saldoConta('XP')},
     {n:'Reserva de Emergência', conta:'Reserva de Emergência', icon:'🛟', saldo:saldoConta('Reserva de Emergência')},
+    {n:'Dinheiro Guardado', conta:'Dinheiro Guardado', icon:'🐷', saldo:saldoConta('Dinheiro Guardado')},
   ];
 
   // Sequência (parcelas)
@@ -6839,7 +6850,7 @@ function renderJour(){
     return dd+'/'+m+'/'+y;
   }
 
-  const contasUnicas = [...new Set(['Stone','Caixa (Dinheiro)','XP','Reserva de Emergência', ...TX.map(t=>t.conta).filter(Boolean)])];
+  const contasUnicas = [...new Set(['Stone','Caixa (Dinheiro)','XP','Reserva de Emergência','Dinheiro Guardado', ...TX.map(t=>t.conta).filter(Boolean)])];
 
   window._jourRowsAtuais = rows;
   const qtdFiltrosAtivos = contarFiltrosAtivos();
