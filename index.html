@@ -432,6 +432,7 @@ const CATS = [
   {code:'4.1.1',nome:'Imposto sobre as vendas',       grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.4',nome:'Imposto antecipado (ICMS)',      grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.7',nome:'Imposto da Holding',           grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
+  {code:'4.1.8',nome:'Devolução de vendas',          grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.5',nome:'Outros custos tributários',    grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.6',nome:'IMPOSTO SIMPLES COOPERATIVA',  grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.99',nome:'Outros custos financeiros',   grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
@@ -2766,8 +2767,8 @@ const RAW = [
   {id:'st_6e2f8199',date:'2026-11-05',hora:'16:09',desc:'Antecipação | Recebimento vendas',amt:49.44,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_fe425d3c',date:'2026-11-05',hora:'16:11',desc:'Transferência | Pix | UBER DO BRASIL TECNOLOGIA LTDA.',amt:1.54,type:'DEBIT',conta:'Stone',cat:'4.4.6',cli:'UBER DO BRASIL TECNOLOGIA LTDA.',meio:'PIX',status_fixo:'conciliado',comp:'2026-11'},
   {id:'st_dd586603',date:'2026-11-05',hora:'16:12',desc:'Transferência | Pix | UBER DO BRASIL TECNOLOGIA LTDA.',amt:4.57,type:'DEBIT',conta:'Stone',cat:'4.4.6',cli:'UBER DO BRASIL TECNOLOGIA LTDA.',meio:'PIX',status_fixo:'conciliado',status_fixo:'ignorado',obs:'Estornado no mesmo dia (saída e devolução se anulam)'},
-  {id:'st_54a7967e',date:'2026-11-05',hora:'16:21',desc:'Stone Pagamentos S.A | Cancelamento de venda',amt:135.16,type:'DEBIT',conta:'Stone',cat:'5.8.2',cli:'Cancelamento de venda',meio:'TED',status_fixo:'conciliado',comp:'2026-11',obs:'Cancelamento de venda (mesma venda de R$ 135,16 debitada 2 vezes pela Stone)'},
-  {id:'st_1c31fe4c',date:'2026-11-05',hora:'16:22',desc:'Stone Pagamentos S.A | Cancelamento de venda',amt:135.16,type:'DEBIT',conta:'Stone',cat:'5.8.2',cli:'Cancelamento de venda',meio:'TED',status_fixo:'conciliado',comp:'2026-11',obs:'Cancelamento de venda (mesma venda de R$ 135,16 debitada 2 vezes pela Stone)'},
+  {id:'st_54a7967e',date:'2026-11-05',hora:'16:21',desc:'Stone Pagamentos S.A | Cancelamento de venda',amt:135.16,type:'DEBIT',conta:'Stone',cat:'4.1.8',cli:'Cancelamento de venda',meio:'TED',status_fixo:'conciliado',comp:'2026-11',obs:'Cancelamento de venda (mesma venda de R$ 135,16 debitada 2 vezes pela Stone)'},
+  {id:'st_1c31fe4c',date:'2026-11-05',hora:'16:22',desc:'Stone Pagamentos S.A | Cancelamento de venda',amt:135.16,type:'DEBIT',conta:'Stone',cat:'4.1.8',cli:'Cancelamento de venda',meio:'TED',status_fixo:'conciliado',comp:'2026-11',obs:'Cancelamento de venda (mesma venda de R$ 135,16 debitada 2 vezes pela Stone)'},
   {id:'st_98deba29',date:'2026-11-05',hora:'16:23',desc:'Devolução | Pix | UBER DO BRASIL TECNOLOGIA LTDA.',amt:4.57,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'UBER DO BRASIL TECNOLOGIA LTDA.',meio:'PIX',status_fixo:'ignorado',obs:'Estornado no mesmo dia (saída e devolução se anulam)'},
   {id:'st_df324173',date:'2026-11-05',hora:'16:27',desc:'Antecipação | Recebimento vendas',amt:148.52,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_1f260ef1',date:'2026-11-05',hora:'16:35',desc:'Stone Pagamentos S.A | Reversão de cancelamento',amt:135.16,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Reversão de cancelamento',meio:'TED'},
@@ -3800,7 +3801,7 @@ const RAW = [
   {id:'st_9ef9c309',date:'2026-11-19',hora:'13:20',desc:'Pix | Maquininha | José Diogo de França Silva',amt:174.13,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'076.374.674-65',meio:'PIX',obs:'Líquido: tarifa de R$ 0,87 abatida'},
   {id:'st_e0ca2d1e',date:'2026-11-19',hora:'13:26',desc:'Transferência | Pix | ERIKA FABIOLA BERNARDO DA SILVA',amt:129.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'ERIKA FABIOLA BERNARDO DA SILVA',meio:'PIX'},
   {id:'st_c72984d6',date:'2026-11-19',hora:'13:44',desc:'Transferência | Pix | VALERIA DE ANDRADE LIRA',amt:75.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'VALERIA DE ANDRADE LIRA',meio:'PIX'},
-  {id:'st_d1a89d6c',date:'2026-11-19',hora:'13:52',desc:'Transferência | Pix | Silvia Gabrielle Alves de Oliveira',amt:55.0,type:'DEBIT',conta:'Stone',cat:'5.8.2',cli:'090.484.364-51',meio:'PIX',status_fixo:'conciliado',comp:'2026-11',obs:'Estorno de uma compra (devolução ao cliente)'},
+  {id:'st_d1a89d6c',date:'2026-11-19',hora:'13:52',desc:'Transferência | Pix | Silvia Gabrielle Alves de Oliveira',amt:55.0,type:'DEBIT',conta:'Stone',cat:'4.1.8',cli:'090.484.364-51',meio:'PIX',status_fixo:'conciliado',comp:'2026-11',obs:'Estorno de uma compra (devolução ao cliente)'},
   {id:'st_c7ffc8e9',date:'2026-11-19',hora:'13:57',desc:'Antecipação | Recebimento vendas',amt:135.32,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_6d7beee0',date:'2026-11-19',hora:'14:01',desc:'Pix | Maquininha | Romualdo Gomes da Silva',amt:34.83,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'017.813.684-06',meio:'PIX',obs:'Líquido: tarifa de R$ 0,17 abatida'},
   {id:'st_2743b84c',date:'2026-11-19',hora:'14:05',desc:'Transferência | Pix | PAULO HENRIQUE PEREIRA DA SILVA',amt:35.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'096.610.514-10',meio:'PIX'},
@@ -4132,13 +4133,13 @@ const RAW = [
   {id:'st_f308f55c',date:'2026-11-24',hora:'16:00',desc:'Antecipação | Recebimento vendas',amt:52.77,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_77f705af',date:'2026-11-24',hora:'16:07',desc:'Antecipação | Recebimento vendas',amt:9.91,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_14922038',date:'2026-11-24',hora:'16:18',desc:'Transferência | Pix | MARLEIDE AVELINO BEZERRA',amt:45.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'703.405.304-99',meio:'PIX'},
-  {id:'st_2ca18aff',date:'2026-11-24',hora:'16:25',desc:'Transferência | Pix | Vitoria Cristina da Silva Evangelista',amt:20.0,type:'DEBIT',conta:'Stone',cat:'5.8.2',cli:'134.228.224-88',meio:'PIX',status_fixo:'conciliado',obs:'Estorno de uma venda',comp:'2026-11'},
+  {id:'st_2ca18aff',date:'2026-11-24',hora:'16:25',desc:'Transferência | Pix | Vitoria Cristina da Silva Evangelista',amt:20.0,type:'DEBIT',conta:'Stone',cat:'4.1.8',cli:'134.228.224-88',meio:'PIX',status_fixo:'conciliado',obs:'Estorno de uma venda',comp:'2026-11'},
   {id:'st_1a127c96',date:'2026-11-24',hora:'16:25',desc:'Antecipação | Recebimento vendas',amt:25.76,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_31b76178',date:'2026-11-24',hora:'16:26',desc:'Transferência | Pix | DHFIT NUTRICAO ESPORTIVA LTDA',amt:1.0,type:'DEBIT',conta:'Stone',cat:'transf',cli:'DHFIT NUTRICAO ESPORTIVA LTDA',meio:'PIX',status_fixo:'transferencia',transf:'Caixa (Dinheiro)'},
   {id:'st_0ca8f3cc',date:'2026-11-24',hora:'16:56',desc:'Antecipação | Recebimento vendas',amt:59.35,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_999ce7ae',date:'2026-11-24',hora:'16:59',desc:'Antecipação | Recebimento vendas',amt:175.03,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_7cdef0ff',date:'2026-11-24',hora:'17:00',desc:'Transferência | Pix | Joao Carlos Brito Soares',amt:125.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'092.052.134-70',meio:'PIX'},
-  {id:'st_46acbf67',date:'2026-11-24',hora:'17:07',desc:'Devolução | Pix | Joao Carlos Brito Soares',amt:6.25,type:'DEBIT',conta:'Stone',cat:'5.8.2',cli:'092.052.134-70',meio:'PIX',status_fixo:'conciliado',obs:'Devolução: cliente mandou a mais',comp:'2026-11'},
+  {id:'st_46acbf67',date:'2026-11-24',hora:'17:07',desc:'Devolução | Pix | Joao Carlos Brito Soares',amt:6.25,type:'DEBIT',conta:'Stone',cat:'4.1.8',cli:'092.052.134-70',meio:'PIX',status_fixo:'conciliado',obs:'Devolução: cliente mandou a mais',comp:'2026-11'},
   {id:'st_f5ca325d',date:'2026-11-24',hora:'17:10',desc:'Pix | Maquininha | Jamille Emmily da Silva',amt:4.98,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Jamille Emmily Da Silva',meio:'PIX',obs:'Líquido: tarifa de R$ 0,02 abatida'},
   {id:'st_fa7e0937',date:'2026-11-24',hora:'17:25',desc:'Pix | Maquininha | DANYLO SALVINO SERGIO PEREIRA',amt:89.55,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'057.532.694-86',meio:'PIX',obs:'Líquido: tarifa de R$ 0,45 abatida'},
   {id:'st_9701f49a',date:'2026-11-24',hora:'17:34',desc:'Transferência | Pix | Rayane Rodrigues de Oliveira',amt:45.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'RAYANE RODRIGUES DE OLIVEIRA',meio:'PIX'},
@@ -4267,7 +4268,7 @@ const RAW = [
   {id:'xp_d4ebea07',date:'2026-11-25',hora:'11:25',desc:'Pix recebido de Mariane Stefany Ferreira Borges',amt:14.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'704.555.884-81',meio:'PIX'},
   {id:'xp_708fde4d',date:'2026-11-25',hora:'13:30',desc:'Pix recebido de Thaysa Anayara do Nascimento Silva',amt:7.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'707.088.104-54',meio:'PIX'},
   {id:'xp_ce542806',date:'2026-11-25',hora:'15:05',desc:'Pix recebido de A.R Conveniencia',amt:7.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'A R DE B DUARTE DISTRIBUIDORA DE BEBIDAS LTDA',meio:'PIX'},
-  {id:'xp_f5848cee',date:'2026-11-25',hora:'15:15',desc:'Pix devolvido para Mariane Stefany Ferreira Borges',amt:5.0,type:'DEBIT',conta:'XP',cat:'5.8.2',cli:'704.555.884-81',meio:'PIX',status_fixo:'conciliado',obs:'Estorno',comp:'2026-11'},
+  {id:'xp_f5848cee',date:'2026-11-25',hora:'15:15',desc:'Pix devolvido para Mariane Stefany Ferreira Borges',amt:5.0,type:'DEBIT',conta:'XP',cat:'4.1.8',cli:'704.555.884-81',meio:'PIX',status_fixo:'conciliado',obs:'Estorno',comp:'2026-11'},
   {id:'xp_03732670',date:'2026-11-25',hora:'15:20',desc:'Pix recebido de Andreia Angela da Conceicao',amt:7.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'Andreia Angela Da Conceicao',meio:'PIX'},
   {id:'xp_f206d805',date:'2026-11-25',hora:'17:49',desc:'Pix recebido de Jacqueline Alves da Silva',amt:7.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'JACQUELINE ALVES DA SILVA',meio:'PIX'},
   // SYNC 26/11/2026 07:21
@@ -4344,7 +4345,7 @@ const RAW = [
   {id:'st_82f5bfd3',date:'2026-11-26',hora:'18:09',desc:'Transferência | Pix | FERNANDA S VENANCIO',amt:45.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'FERNANDA S VENANCIO',meio:'PIX'},
   {id:'st_6632d13e',date:'2026-11-26',hora:'18:10',desc:'Pix | Maquininha | Fernanda Luiza Alves Garcia',amt:44.78,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Fernanda Luiza Alves Garcia',meio:'PIX',obs:'Líquido: tarifa de R$ 0,22 abatida'},
   {id:'st_ac765bd2',date:'2026-11-26',hora:'18:11',desc:'Pix | Maquininha | POLIANA PEREIRA DE LIMA',amt:99.41,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'POLIANA PEREIRA DE LIMA',meio:'PIX',obs:'Líquido: tarifa de R$ 0,49 abatida'},
-  {id:'st_506c49a7',date:'2026-11-26',hora:'18:28',desc:'Transferência | Pix | Weslley Victor Alves Pegado da Silva',amt:90.26,type:'DEBIT',conta:'Stone',cat:'5.8.2',cli:'Weslley Victor Alves Pegado da Silva',meio:'PIX',status_fixo:'conciliado',obs:'Cliente cancelou (estorno de venda)',comp:'2026-11'},
+  {id:'st_506c49a7',date:'2026-11-26',hora:'18:28',desc:'Transferência | Pix | Weslley Victor Alves Pegado da Silva',amt:90.26,type:'DEBIT',conta:'Stone',cat:'4.1.8',cli:'Weslley Victor Alves Pegado da Silva',meio:'PIX',status_fixo:'conciliado',obs:'Cliente cancelou (estorno de venda)',comp:'2026-11'},
   {id:'st_f84fe3da',date:'2026-11-26',hora:'18:32',desc:'Antecipação | Recebimento vendas',amt:108.8,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_3f76f611',date:'2026-11-26',hora:'18:50',desc:'Pix | Maquininha | LEANDRO BEZERRA FERREIRA',amt:119.31,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'LEANDRO BEZERRA FERREIRA',meio:'PIX',obs:'Líquido: tarifa de R$ 0,59 abatida'},
   {id:'st_0e5878dd',date:'2026-11-26',hora:'19:14',desc:'Pix | Maquininha | DAVID ALEXSANDRO ALEXANDRE DA SILVA',amt:174.13,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'DAVID ALEXSANDRO ALEXANDRE DA SILVA',meio:'PIX',obs:'Líquido: tarifa de R$ 0,87 abatida'},
@@ -7078,10 +7079,11 @@ function renderCF(){
   const futEsp = MESES_FUT.map(m=>({
     rec:   txMes(m,null,'CREDIT',false),
     jur:   txMes(m,['3.3'],'CREDIT',false),
-    trib:  Math.abs(txMes(m,['4.1.1','4.1.4','4.1.7','4.1.5','4.1.6','4.1.99'],'DEBIT',false)),
+    trib:  Math.abs(txMes(m,['4.1.1','4.1.4','4.1.7','4.1.8','4.1.5','4.1.6','4.1.99'],'DEBIT',false)),
     t411:  Math.abs(txMes(m,['4.1.1'],'DEBIT',false)),
     t414:  Math.abs(txMes(m,['4.1.4'],'DEBIT',false)),
     t417:  Math.abs(txMes(m,['4.1.7'],'DEBIT',false)),
+    t418:  Math.abs(txMes(m,['4.1.8'],'DEBIT',false)),
     t499:  Math.abs(txMes(m,['4.1.99'],'DEBIT',false)),
     forn:  Math.abs(txMes(m,['4.2.1','4.2.4'],'DEBIT',false)),
     f421:  Math.abs(txMes(m,['4.2.1'],'DEBIT',false)),
@@ -7127,10 +7129,11 @@ function renderCF(){
   const futReal = MESES_FUT.map(m=>({
     rec:   txMes(m,null,'CREDIT',true),
     jur:   txMes(m,['3.3'],'CREDIT',true),
-    trib:  Math.abs(txMes(m,['4.1.1','4.1.4','4.1.7','4.1.5','4.1.6','4.1.99'],'DEBIT',true)),
+    trib:  Math.abs(txMes(m,['4.1.1','4.1.4','4.1.7','4.1.8','4.1.5','4.1.6','4.1.99'],'DEBIT',true)),
     t411:  Math.abs(txMes(m,['4.1.1'],'DEBIT',true)),
     t414:  Math.abs(txMes(m,['4.1.4'],'DEBIT',true)),
     t417:  Math.abs(txMes(m,['4.1.7'],'DEBIT',true)),
+    t418:  Math.abs(txMes(m,['4.1.8'],'DEBIT',true)),
     t499:  Math.abs(txMes(m,['4.1.99'],'DEBIT',true)),
     forn:  Math.abs(txMes(m,['4.2.1','4.2.4'],'DEBIT',true)),
     f421:  Math.abs(txMes(m,['4.2.1'],'DEBIT',true)),
@@ -7197,6 +7200,7 @@ function renderCF(){
     {label:'  4.1.1 — Imposto sobre as vendas', key:'t411',  tipo:'-', nivel:3, sub:'4.1.1'},
     {label:'  4.1.4 — Imposto antecipado (ICMS)', key:'t414',  tipo:'-', nivel:3, sub:'4.1.4'},
     {label:'  4.1.7 — Imposto da Holding', key:'t417',  tipo:'-', nivel:3, sub:'4.1.7'},
+    {label:'  4.1.8 — Devolução de vendas', key:'t418',  tipo:'-', nivel:3, sub:'4.1.8'},
     {label:'  4.1.99 — Outros trib.',       key:'t499',  tipo:'-', nivel:3, sub:'4.1.99'},
     {label:'4.2 — Fornecedores',            key:'forn',  tipo:'-', nivel:2, destaque:true},
     {label:'  4.2.1 — Fornecedores',        key:'f421',  tipo:'-', nivel:3, sub:'4.2.1'},
@@ -7289,7 +7293,7 @@ function renderCF(){
   // Renderizar célula
   const CAT_MAP = {
     rec:null, jur:['3.3'],
-    trib:['4.1.1','4.1.4','4.1.7','4.1.5','4.1.6','4.1.99'], t411:['4.1.1'], t414:['4.1.4'], t417:['4.1.7'], t499:['4.1.99'],
+    trib:['4.1.1','4.1.4','4.1.7','4.1.8','4.1.5','4.1.6','4.1.99'], t411:['4.1.1'], t414:['4.1.4'], t417:['4.1.7'], t418:['4.1.8'], t499:['4.1.99'],
     forn:['4.2.1','4.2.4'], f421:['4.2.1'], f424:['4.2.4'], emb:['4.3.1'],
     vend:['4.4.1','4.4.2','4.4.3','4.4.4','4.4.5','4.4.6','4.4.7'],
     v441:['4.4.1'], v442:['4.4.2'], v443:['4.4.3'], v444:['4.4.4'], v445:['4.4.5'], v446:['4.4.6'],
@@ -7395,7 +7399,7 @@ function renderCF(){
     }
     if(l.nivel===3){
       // N3 só aparece em modo N2 expandido
-      const cvKeys=['t411','t414','t417','t499','f421','f424','v441','v442','v443','v444','v445','v446','m461','m462','m463','m464'];
+      const cvKeys=['t411','t414','t417','t418','t499','f421','f424','v441','v442','v443','v444','v445','v446','m461','m462','m463','m464'];
       const dfKeys=['a521','a523','a5211','a5217','a5299','a5219','p531','p532','p535','p536','p537','p5312','p5313','n7213'];
       const noKeys=['n7213'];
       if(cvKeys.includes(l.key) && (!cfExp.c || cfExp.lvl===1)) return;
@@ -7485,7 +7489,8 @@ const DRE_LINHAS = [
   {k:'ded',  nome:'(−) Deduções / Impostos sobre vendas', pref:['4.1.1','4.1.5','4.1.6','4.1.99'], sinal:-1, tipo:'grupo'},
   {k:'iant', nome:'(−) Imposto antecipado (ICMS)',       pref:['4.1.4'], sinal:-1, tipo:'grupo'},
   {k:'ihold',nome:'(−) Imposto da Holding',              pref:['4.1.7'], sinal:-1, tipo:'grupo'},
-  {k:'rl',   nome:'= RECEITA LÍQUIDA',                    calc:['rb','ded','iant','ihold'], tipo:'total'},
+  {k:'devv', nome:'(−) Devolução de vendas',             pref:['4.1.8'], sinal:-1, tipo:'grupo'},
+  {k:'rl',   nome:'= RECEITA LÍQUIDA',                    calc:['rb','ded','iant','ihold','devv'], tipo:'total'},
   {k:'cmv',  nome:'(−) CMV — Custo das mercadorias vendidas (ERP)', manual:true, sinal:-1, tipo:'grupo'},
   {k:'cv',   nome:'(−) Custos variáveis de venda',        pref:['4.3','4.4','4.6','4.7'], sinal:-1, tipo:'grupo'},
   {k:'mc',   nome:'= MARGEM DE CONTRIBUIÇÃO',             calc:['rl','cmv','cv'], tipo:'total'},
