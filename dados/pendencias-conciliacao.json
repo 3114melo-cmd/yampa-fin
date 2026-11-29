@@ -1,5 +1,60 @@
 {
- "abertas": {},
+ "abertas": {
+  "valor_difere:-P7TGuoneJgArTOuiiVf": {
+   "id": "valor_difere:-P7TGuoneJgArTOuiiVf",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Gislany",
+    "pedido": 8434,
+    "valor": 90.0,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Renato",
+    "entregador": "Cooperativa",
+    "rota": "Norte"
+   },
+   "detalhe": "Comprovante mostra R$ 45,00\nMas o pedido foi lançado R$ 90,00 (verificar)",
+   "valor": 45.0,
+   "imagem": null,
+   "dia": "2026-11-28",
+   "pedido_k": "-P7TGuoneJgArTOuiiVf",
+   "comp_id": "-P7YFbBW0HpUOUtiFYtU",
+   "comp_dia": "2026-11-28",
+   "t_comp": 1795819080.0,
+   "foto_valor": 45.0,
+   "nomes": [
+    "Gislany",
+    "GISLANY MONICA DA MATA OLIVEIRA",
+    "Gislany"
+   ]
+  },
+  "valor_difere:-P7XR2hDWDASMMe3gRdm": {
+   "id": "valor_difere:-P7XR2hDWDASMMe3gRdm",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Pablo",
+    "pedido": 8492,
+    "valor": 100.0,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Renato",
+    "entregador": "Juninho",
+    "rota": "Norte"
+   },
+   "detalhe": "Comprovante mostra R$ 99,90\nMas o pedido foi lançado R$ 100,00 (verificar)",
+   "valor": 0.1,
+   "imagem": null,
+   "dia": "2026-11-28",
+   "pedido_k": "-P7XR2hDWDASMMe3gRdm",
+   "comp_id": "-P7YNwXHewbG7coG7Bnk",
+   "comp_dia": "2026-11-28",
+   "t_comp": 1795874280.0,
+   "foto_valor": 99.9,
+   "nomes": [
+    "Pablo",
+    "Pablo Santos da Cruz",
+    "Pablo"
+   ]
+  }
+ },
  "resolvidas": [
   {
    "id": "sem_comprovante:-P5q27SNRmrg8mKAFXZU",
@@ -524,7 +579,37 @@
   "2026-11-24",
   "2026-11-25",
   "2026-11-26",
-  "2026-11-27"
+  "2026-11-27",
+  "2026-11-28"
  ],
- "links_aguardando": {}
+ "links_aguardando": {
+  "-P7Yh5yuyU6FW9nzQcF6": {
+   "id": "link_nao_entrou:-P7Yh5yuyU6FW9nzQcF6",
+   "tipo": "link_nao_entrou",
+   "ficha": {
+    "cliente": "Angela",
+    "pedido": 8506,
+    "valor": 330.0,
+    "pag": "Dinheiro + Link",
+    "vendedor": "Soares",
+    "entregador": "Nathan",
+    "rota": "Norte"
+   },
+   "detalhe": "Link de R$ 285,75 (28/11 11:51) não caiu na Stone — pagador: Ângela Maria",
+   "valor": 285.75,
+   "imagem": null,
+   "dia": "2026-11-28",
+   "pedido_k": "-P7XfI7kx7TXeQKFiJOQ",
+   "comp_id": "-P7Yh5yuyU6FW9nzQcF6",
+   "comp_dia": "2026-11-28",
+   "t_comp": 1795877460.0,
+   "com_hora": true,
+   "prazo": 1796029200.0,
+   "foto_valor": 285.75,
+   "nomes": [
+    "Ângela",
+    "Ângela Maria"
+   ]
+  }
+ }
 }
