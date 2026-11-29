@@ -7478,11 +7478,12 @@ window._dreBase = window._dreBase || 'realizado'; // realizado | todos
 window._dreExp = window._dreExp || {};
 const DRE_LINHAS = [
   {k:'rb',   nome:'RECEITA BRUTA',                        pref:['3.1'], sinal:1,  tipo:'grupo'},
-  {k:'ded',  nome:'(−) Deduções / Impostos sobre vendas', pref:['4.1'], sinal:-1, tipo:'grupo'},
+  {k:'ded',  nome:'(−) Deduções / Impostos sobre vendas', pref:['4.1.1','4.1.5','4.1.6','4.1.99'], sinal:-1, tipo:'grupo'},
   {k:'rl',   nome:'= RECEITA LÍQUIDA',                    calc:['rb','ded'], tipo:'total'},
   {k:'cmv',  nome:'(−) CMV — Custo das mercadorias vendidas (ERP)', manual:true, sinal:-1, tipo:'grupo'},
+  {k:'iant', nome:'(−) Imposto antecipado (ICMS)',       pref:['4.1.4'], sinal:-1, tipo:'grupo'},
   {k:'cv',   nome:'(−) Custos variáveis de venda',        pref:['4.3','4.4','4.6','4.7'], sinal:-1, tipo:'grupo'},
-  {k:'mc',   nome:'= MARGEM DE CONTRIBUIÇÃO',             calc:['rl','cmv','cv'], tipo:'total'},
+  {k:'mc',   nome:'= MARGEM DE CONTRIBUIÇÃO',             calc:['rl','cmv','iant','cv'], tipo:'total'},
   {k:'dfin', nome:'(−) Despesas financeiras',             pref:['5.1','4.2.4'], sinal:-1, tipo:'grupo'},
   {k:'dadm', nome:'(−) Despesas administrativas',         pref:['5.2'], sinal:-1, tipo:'grupo'},
   {k:'dpes', nome:'(−) Despesas com pessoal',             pref:['5.3'], sinal:-1, tipo:'grupo'},
@@ -7561,7 +7562,7 @@ function dreBaseTx(){
   return TX.filter(t=>{
     if(!t.comp || !precisaComp(t)) return false;
     if(t.status==='ignorado' || t.status==='transferencia') return false;
-    if(window._dreBase==='realizado') return t.status==='conciliado';
+    if(window._dreBase==='realizado') return t.status==='conciliado' || (t.cat==='4.1.4' && t.previsto); // ICMS antecipado entra por competência mesmo antes de pagar
     return true;
   });
 }
