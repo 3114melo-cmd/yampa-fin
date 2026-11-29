@@ -7525,10 +7525,14 @@ function dreValor(t){
 // Saídas FIXAS na DRE (regra do Felipe de 29/11/2026): o valor fixo entra todo mês (competência) a partir de `desde`;
 // os pagamentos reais dessa conta NÃO entram na DRE (continuam só no caixa/fluxo de caixa).
 // Se o pago numa competência for diferente do fixo, a DRE mostra o aviso (e o sync avisa o Felipe).
+// cli (opcional) = só os lançamentos dessa categoria cujo cliente/descrição tem esse texto. valores = ajuste de um mês (competência).
 const DRE_FIXAS = [
   {cat:'5.2.11', nome:'Contador (SmartPlus)', valor:3565.88, desde:'2026-10'},
+  {cat:'4.1.1', cli:'DH HOLDING', nome:'Impostos DH Holding (PIS/COFINS)', valor:1464.81, desde:'2026-10', valores:{}},
 ];
-function dreFixa(t){ return DRE_FIXAS.find(f=>f.cat===t.cat && t.comp>=f.desde); }
+function dreFixaCasa(f,t){ return f.cat===t.cat && (!f.cli || String((t.cli||'')+' '+(t.desc||'')).toUpperCase().includes(f.cli)); }
+function dreFixaValor(f,comp){ return (f.valores && f.valores[comp]!==undefined) ? f.valores[comp] : f.valor; }
+function dreFixa(t){ return DRE_FIXAS.find(f=>dreFixaCasa(f,t) && t.comp>=f.desde); }
 // Base da DRE do ano (ou de um mês) já com as saídas fixas no lugar dos pagamentos
 function dreBaseComFixas(ano, mesSel){
   const limite = HOJE_SISTEMA.substring(0,7);
@@ -7537,7 +7541,7 @@ function dreBaseComFixas(ano, mesSel){
     for(let i=1;i<=12;i++){
       const comp = ano+'-'+String(i).padStart(2,'0');
       if(comp<f.desde || comp>limite || (mesSel && comp!==mesSel)) continue;
-      base.push({id:'fixa_'+f.cat+'_'+comp, cat:f.cat, comp, type:'DEBIT', amt:f.valor, status:'conciliado', fixa:true, desc:f.nome+' (fixo na DRE)'});
+      base.push({id:'fixa_'+f.cat+'_'+(f.cli||'')+'_'+comp, cat:f.cat, comp, type:'DEBIT', amt:dreFixaValor(f,comp), status:'conciliado', fixa:true, desc:f.nome+' (fixo na DRE)'});
     }
   });
   return base;
@@ -7547,8 +7551,8 @@ function dreFixasDiferencas(){
   const out = [];
   DRE_FIXAS.forEach(f=>{
     const pago = {};
-    TX.forEach(t=>{ if(t.cat===f.cat && t.status==='conciliado' && t.comp && t.comp>=f.desde) pago[t.comp]=(pago[t.comp]||0)+(t.type==='DEBIT'?t.amt:-t.amt); });
-    Object.keys(pago).sort().forEach(c=>{ if(Math.abs(pago[c]-f.valor)>0.009) out.push({nome:f.nome, comp:c, pago:pago[c], fixo:f.valor}); });
+    TX.forEach(t=>{ if(dreFixaCasa(f,t) && t.status==='conciliado' && t.comp && t.comp>=f.desde) pago[t.comp]=(pago[t.comp]||0)+(t.type==='DEBIT'?t.amt:-t.amt); });
+    Object.keys(pago).sort().forEach(c=>{ const fx=dreFixaValor(f,c); if(Math.abs(pago[c]-fx)>0.009) out.push({nome:f.nome, comp:c, pago:pago[c], fixo:fx}); });
   });
   return out;
 }
