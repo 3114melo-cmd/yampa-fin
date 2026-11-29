@@ -429,8 +429,8 @@ const CATS = [
   // ── 4 CUSTOS VARIÁVEIS ──
   {code:'4',    nome:'Custos Variáveis',             grupo:'Custos Variáveis',            nivel:1, cor:'#dc2626'},
   {code:'4.1',  nome:'Custos tributários ou financeiros', grupo:'Custos Tributários',    nivel:2, cor:'#e34948'},
-  {code:'4.1.1',nome:'IMPOSTO RECEITA FEDERAL',      grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
-  {code:'4.1.4',nome:'PIS / COFINS / ICMS',          grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
+  {code:'4.1.1',nome:'Imposto sobre as vendas',       grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
+  {code:'4.1.4',nome:'Imposto antecipado (ICMS)',      grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.5',nome:'Outros custos tributários',    grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.6',nome:'IMPOSTO SIMPLES COOPERATIVA',  grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.99',nome:'Outros custos financeiros',   grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
@@ -7190,8 +7190,8 @@ function renderCF(){
     // ── CUSTOS VARIÁVEIS ──
     {label:'Custos Variáveis',              key:'cv',    tipo:'-', nivel:1, calc:true},
     {label:'4.1 — Custos Tributários',      key:'trib',  tipo:'-', nivel:2},
-    {label:'  4.1.1 — Imposto RF',          key:'t411',  tipo:'-', nivel:3, sub:'4.1.1'},
-    {label:'  4.1.4 — PIS/COFINS/ICMS',     key:'t414',  tipo:'-', nivel:3, sub:'4.1.4'},
+    {label:'  4.1.1 — Imposto sobre as vendas', key:'t411',  tipo:'-', nivel:3, sub:'4.1.1'},
+    {label:'  4.1.4 — Imposto antecipado (ICMS)', key:'t414',  tipo:'-', nivel:3, sub:'4.1.4'},
     {label:'  4.1.99 — Outros trib.',       key:'t499',  tipo:'-', nivel:3, sub:'4.1.99'},
     {label:'4.2 — Fornecedores',            key:'forn',  tipo:'-', nivel:2, destaque:true},
     {label:'  4.2.1 — Fornecedores',        key:'f421',  tipo:'-', nivel:3, sub:'4.2.1'},
