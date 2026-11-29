@@ -2457,6 +2457,7 @@ const RAW = [
   {id:'df_brisarod_202702',date:'2027-02-15',hora:'--:--',desc:'BRISANET - Internet Rodrigo - ref. fev/27 - PARCELA 4/6',amt:22.99,type:'DEBIT',conta:'Stone',cat:'5.2.1',cli:'BRISANET',meio:'Boleto',previsto:true,comp:'2027-02',obs:'Internet do Rodrigo (Brisanet) · vencimento todo dia 15'},
   {id:'df_brisarod_202703',date:'2027-03-15',hora:'--:--',desc:'BRISANET - Internet Rodrigo - ref. mar/27 - PARCELA 5/6',amt:22.99,type:'DEBIT',conta:'Stone',cat:'5.2.1',cli:'BRISANET',meio:'Boleto',previsto:true,comp:'2027-03',obs:'Internet do Rodrigo (Brisanet) · vencimento todo dia 15'},
   {id:'df_brisarod_202704',date:'2027-04-15',hora:'--:--',desc:'BRISANET - Internet Rodrigo - ref. abr/27 - PARCELA 6/6',amt:22.99,type:'DEBIT',conta:'Stone',cat:'5.2.1',cli:'BRISANET',meio:'Boleto',previsto:true,comp:'2027-04',obs:'Internet do Rodrigo (Brisanet) · vencimento todo dia 15'},
+  {id:'df_brisaloja_202611',date:'2026-12-10',hora:'--:--',desc:'BRISANET - Internet da loja - ref. nov/26 (previsão)',amt:111.0,type:'DEBIT',conta:'Stone',cat:'5.2.1',cli:'BRISANET',meio:'PIX',previsto:true,dre:true,comp:'2026-11',obs:'Previsão pedida pelo Felipe em 29/11. Entra na DRE de nov/26 já. Quando o Pix da Brisanet (internet da loja, ~R$ 111) for pago em dez/26: dar baixa aqui e ajustar para o valor real.'},
   // NUTRATA: novo acordo (03/11/2026) substitui o saldo do acordo anterior (parcelas 2/6 restante a 6/6 = R$ 25.224,15),
   {id:'pvc_nutrata2_01',date:'2026-11-03',hora:'--:--',desc:'NUTRATA - NOVO ACORDO PARCELADO DOS TÍTULOS VENCIDOS - PARCELA 1/8',amt:3000.0,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'NUTRATA',meio:'Boleto',previsto:true,comp:'2026-11',obs:'Novo acordo Nutrata (03/11/2026): R$ 3.000,00 + 7 × R$ 3.354,22 = R$ 26.479,54 · substitui o saldo do acordo anterior'},
   {id:'pvc_nutrata2_02',date:'2026-11-18',hora:'--:--',desc:'NUTRATA - NOVO ACORDO PARCELADO DOS TÍTULOS VENCIDOS - PARCELA 2/8',amt:3354.22,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'NUTRATA',meio:'Boleto',previsto:true,comp:'2026-11',obs:'Novo acordo Nutrata (03/11/2026): R$ 3.000,00 + 7 × R$ 3.354,22 = R$ 26.479,54 · substitui o saldo do acordo anterior'},
@@ -7584,7 +7585,7 @@ function dreBaseTx(){
   return TX.filter(t=>{
     if(!t.comp || !precisaComp(t)) return false;
     if(t.status==='ignorado' || t.status==='transferencia') return false;
-    if(window._dreBase==='realizado') return t.status==='conciliado' || ((t.cat==='4.1.4' || t.cat==='4.4.2') && t.previsto); // ICMS antecipado e comissão entram por competência mesmo antes de pagar
+    if(window._dreBase==='realizado') return t.status==='conciliado' || ((t.cat==='4.1.4' || t.cat==='4.4.2' || t.dre) && t.previsto); // ICMS antecipado e comissão entram por competência mesmo antes de pagar
     return true;
   });
 }
