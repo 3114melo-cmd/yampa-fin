@@ -7540,7 +7540,7 @@ function dreValor(t){
 // cli (opcional) = só os lançamentos dessa categoria cujo cliente/descrição tem esse texto. valores = ajuste de um mês (competência).
 const DRE_FIXAS = [
   {cat:'5.2.11', nome:'Contador (SmartPlus)', valor:3565.88, desde:'2026-10'},
-  {cat:'4.1.1', nome:'Imposto sobre as vendas (previsão 11% da receita bruta)', pct:0.11, desde:'2026-10'},
+  {cat:'4.1.1', nome:'Imposto sobre as vendas (12% da receita bruta − imposto antecipado ICMS)', pct:0.12, menos:['4.1.4'], desde:'2026-10'},
   {cat:'5.3.1', nome:'Salários (fixo nov e dez/26)', valor:12775.65, desde:'2026-11', ate:'2026-12'},
   {cat:'4.1.7', cli:'DH HOLDING', nome:'Imposto da Holding (PIS/COFINS)', valor:1464.81, desde:'2026-10', valores:{}},
 ];
@@ -7558,7 +7558,8 @@ function dreBaseComFixas(ano, mesSel){
       let amt = dreFixaValor(f,comp);
       if(f.pct && !(f.valores && f.valores[comp]!==undefined)){ // % da receita bruta da competência
         const rb = base.filter(t=>t.comp===comp && !t.fixa && dreMatch(t.cat,['3.1'])).reduce((s,t)=>s+(t.type==='CREDIT'?t.amt:-t.amt),0);
-        amt = Math.round(rb*f.pct*100)/100;
+        const desc = (f.menos||[]).length ? base.filter(t=>t.comp===comp && !t.fixa && dreMatch(t.cat,f.menos)).reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0) : 0;
+        amt = Math.max(0, Math.round((rb*f.pct - desc)*100)/100);
       }
       base.push({id:'fixa_'+f.cat+'_'+(f.cli||'')+'_'+comp, cat:f.cat, comp, type:'DEBIT', amt, status:'conciliado', fixa:true, desc:f.nome+' (fixo na DRE)'});
     }
