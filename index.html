@@ -346,7 +346,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 28/11 · 14:54
+        Stone · 28/11 · 18:39
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -367,7 +367,7 @@ body,.main,.sb{height:100dvh}
         <div class="tipo-b" onclick="selTipo(this,'transf')"><div class="tipo-ic">🔄</div><div class="tipo-lb">Transferência</div></div>
       </div>
       <div class="fr fr2">
-        <div class="fg"><label>Data</label><input type="date" id="m-data" value="2026-11-28"></div>
+        <div class="fg"><label>Data</label><input type="date" id="m-data" value="2026-11-29"></div>
         <div class="fg"><label>Valor (R$)</label><input type="number" id="m-valor" placeholder="0,00" step="0.01" min="0"></div>
       </div>
       <div class="fr fr2" id="m-conta-row">
@@ -4498,7 +4498,24 @@ const RAW = [
   {id:'st_e4302302',date:'2026-11-28',hora:'13:21',desc:'Antecipação | Recebimento vendas',amt:165.57,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_6dac0165',date:'2026-11-28',hora:'13:22',desc:'Transferência | Pix | SILVANIA GOMES PINHEIRO',amt:45.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'026.155.734-38',meio:'PIX'},
   {id:'st_d876b5bd',date:'2026-11-28',hora:'14:50',desc:'Antecipação | Recebimento vendas',amt:61.5,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
-  {id:'st_c6a684f1',date:'2026-11-28',hora:'14:54',desc:'Transferência | Pix | Vanessa Henrique Varela',amt:65.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'100.952.234-52',meio:'PIX'}
+  {id:'st_c6a684f1',date:'2026-11-28',hora:'14:54',desc:'Transferência | Pix | Vanessa Henrique Varela',amt:65.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'100.952.234-52',meio:'PIX'},
+  // SYNC 29/11/2026 07:22
+  {id:'st_27f78454',date:'2026-11-28',hora:'15:13',desc:'Antecipação | Recebimento vendas',amt:162.18,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_4ad8a077',date:'2026-11-28',hora:'15:27',desc:'Transferência | Pix | ANDERSON SANTOS DE PAULA',amt:45.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'707.234.074-28',meio:'PIX'},
+  {id:'st_040b70c7',date:'2026-11-28',hora:'15:33',desc:'Antecipação | Recebimento vendas',amt:47.7,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_9a6531aa',date:'2026-11-28',hora:'15:52',desc:'Antecipação | Recebimento vendas',amt:104.94,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_bc7d90ca',date:'2026-11-28',hora:'16:23',desc:'Antecipação | Recebimento vendas',amt:74.31,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_044de4a0',date:'2026-11-28',hora:'16:53',desc:'Transferência | Pix | DENIS NASCIMENTO DA SILVA',amt:45.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'033.789.984-31',meio:'PIX'},
+  {id:'st_b3ae1e98',date:'2026-11-28',hora:'17:18',desc:'Antecipação | Recebimento vendas',amt:231.86,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_538ee6ed',date:'2026-11-28',hora:'17:22',desc:'Antecipação | Recebimento vendas',amt:113.44,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_99f288e8',date:'2026-11-28',hora:'17:34',desc:'Pix | Maquininha | MERIELE SILVESTRE DA ROCHA MELO',amt:318.4,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'050.034.844-88',meio:'PIX',obs:'Líquido: tarifa de R$ 1,60 abatida'},
+  {id:'st_805151d6',date:'2026-11-28',hora:'17:55',desc:'Pix | Maquininha | KARINA NUNES DE MACEDO',amt:124.38,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'096.665.614-84',meio:'PIX',obs:'Líquido: tarifa de R$ 0,62 abatida'},
+  {id:'st_fcbf031a',date:'2026-11-28',hora:'18:05',desc:'Antecipação | Recebimento vendas',amt:44.59,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_0d61f9e0',date:'2026-11-28',hora:'18:06',desc:'Pix | Maquininha | Alexsandro Batista Carneiro',amt:129.35,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'065.192.774-95',meio:'PIX',obs:'Líquido: tarifa de R$ 0,65 abatida'},
+  {id:'st_a47087b2',date:'2026-11-28',hora:'18:12',desc:'Antecipação | Recebimento vendas',amt:62.8,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_8224db0f',date:'2026-11-28',hora:'18:17',desc:'Antecipação | Recebimento vendas',amt:183.3,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_76d2a2aa',date:'2026-11-28',hora:'18:39',desc:'Antecipação | Recebimento vendas',amt:91.46,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_0de1395a',date:'2026-11-28',hora:'18:39',desc:'Antecipação | Recebimento vendas',amt:274.39,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'}
 ];
 
 // Estado
@@ -5504,7 +5521,7 @@ let _catPickerTxId = null;
 
 function abrirFiltroData(ev){
   ev.stopPropagation();
-  const hoje = '2026-11-28';
+  const hoje = '2026-11-29';
   const existente = document.getElementById('filtro-popover');
   if(existente) existente.remove();
   const rect = ev.target.getBoundingClientRect();
@@ -6085,7 +6102,7 @@ function aplicarFiltroColuna(campo){
 // ════════════════════════════════
 // STATUS GLOBAL + ORIGEM + CENTRO CUSTO (helpers globais)
 // ════════════════════════════════
-const HOJE_SISTEMA = '2026-11-28';
+const HOJE_SISTEMA = '2026-11-29';
 
 function getStatusTx(t){
   if(t.status==='conciliado') return 'realizado';
@@ -6733,7 +6750,7 @@ function renderJour(){
   const cfMes = window._cfFiltroMes;
   const cfCats = window._cfFiltroCats;
   const cfTipo = window._cfFiltroTipo;
-  const hoje = '2026-11-28';
+  const hoje = '2026-11-29';
 
   let txData;
   if(cfMes){
@@ -7645,7 +7662,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:5777.74, em:'28/11/2026 19:23'}, XP:{valor:14.02, em:'28/11/2026 19:23'}, 'Reserva de Emergência':{valor:141.0, em:'28/11/2026 19:23'}};
+const SALDO_BANCO = {Stone:{valor:469.86, em:'29/11/2026 07:22'}, XP:{valor:14.02, em:'29/11/2026 07:22'}, 'Reserva de Emergência':{valor:141.0, em:'29/11/2026 07:22'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
