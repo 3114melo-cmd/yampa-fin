@@ -6651,7 +6651,12 @@ function renderModalAvancado(){
 // ════════════════════════════════
 // SELETOR DE PERIODO (Fluxo de Caixa)
 // ════════════════════════════════
-window._cfPeriodo = window._cfPeriodo || {ano:2026, inicio:10, fim:12};
+// Período do fluxo de caixa: pode atravessar anos (ex.: nov/2026 a fev/2027). ini/fim = 'AAAA-MM'.
+window._cfPeriodo = window._cfPeriodo || {ini:'2026-10', fim:'2026-12'};
+function cfAbs(iso){ return (+iso.slice(0,4))*12 + (+iso.slice(5,7)) - 1; }
+function cfIso(a){ return Math.floor(a/12)+'-'+String(a%12+1).padStart(2,'0'); }
+function cfNomeMes(iso){ return ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][+iso.slice(5,7)-1]+'/'+iso.slice(0,4); }
+function cfPeriodoLabel(p){ return p.ini===p.fim ? cfNomeMes(p.ini) : cfNomeMes(p.ini)+' a '+cfNomeMes(p.fim); }
 window._cfPeriodoTemp = null;
 window._cfPeriodoAnoNav = 2026;
 
@@ -6669,7 +6674,7 @@ function fecharSeletorPeriodoOutside(e){
 function abrirSeletorPeriodo(ev){
   ev.stopPropagation();
   fecharSeletorPeriodo();
-  window._cfPeriodoAnoNav = window._cfPeriodo.ano;
+  window._cfPeriodoAnoNav = +window._cfPeriodo.ini.slice(0,4);
   window._cfPeriodoTemp = {inicio:null, fim:null};
   var rect = ev.currentTarget.getBoundingClientRect();
   var popW = 260;
@@ -6695,6 +6700,7 @@ function navAnoPeriodo(delta){
 
 function clicarMesPeriodo(mes){
   var t = window._cfPeriodoTemp;
+  mes = window._cfPeriodoAnoNav*12 + mes - 1; // índice absoluto (permite atravessar o ano)
   if(t.inicio===null){
     // primeiro clique: marca inicio e mostra "clique no fim ou clique de novo p/ selecionar so este mes"
     t.inicio = mes;
@@ -6705,7 +6711,7 @@ function clicarMesPeriodo(mes){
   // segundo clique: define o fim do intervalo
   if(mes >= t.inicio){ t.fim = mes; }
   else { t.fim = t.inicio; t.inicio = mes; }
-  window._cfPeriodo = {ano:window._cfPeriodoAnoNav, inicio:t.inicio, fim:t.fim};
+  window._cfPeriodo = {ini:cfIso(t.inicio), fim:cfIso(t.fim)};
   fecharSeletorPeriodo();
   render();
 }
@@ -6713,13 +6719,13 @@ function clicarMesPeriodo(mes){
 function confirmarMesUnico(){
   var t = window._cfPeriodoTemp;
   if(t.inicio===null) return;
-  window._cfPeriodo = {ano:window._cfPeriodoAnoNav, inicio:t.inicio, fim:t.inicio};
+  window._cfPeriodo = {ini:cfIso(t.inicio), fim:cfIso(t.inicio)};
   fecharSeletorPeriodo();
   render();
 }
 
 function limparPeriodo(){
-  window._cfPeriodo = {ano:2026, inicio:1, fim:12};
+  window._cfPeriodo = {ini:window._cfPeriodoAnoNav+'-01', fim:window._cfPeriodoAnoNav+'-12'};
   fecharSeletorPeriodo();
   render();
 }
@@ -6735,11 +6741,11 @@ function renderSeletorPeriodo(){
   html += '<span style="font-size:14px;font-weight:700">'+ano+'</span>';
   html += '<span onclick="event.stopPropagation();navAnoPeriodo(1)" style="cursor:pointer;font-size:16px;color:var(--tx3);padding:2px 8px">›</span>';
   html += '</div>';
-  var label = (t.inicio!==null) ? 'Clique no mês final (ou confirme abaixo p/ só este mês)' : 'Selecione o mês inicial';
+  var label = (t.inicio!==null) ? 'Início: '+cfNomeMes(cfIso(t.inicio))+' — clique no mês final (pode trocar de ano com ‹ ›)' : 'Selecione o mês inicial';
   html += '<div style="text-align:center;font-size:11px;color:var(--tx3);margin-bottom:10px">'+label+'</div>';
   html += '<div onclick="event.stopPropagation()" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px">';
   nomesMeses.forEach(function(nome, i){
-    var mes = i+1;
+    var mes = ano*12 + i; // índice absoluto
     var isRangeSel = false;
     var isEdge = false;
     if(t.inicio!==null){
@@ -6748,11 +6754,11 @@ function renderSeletorPeriodo(){
     }
     var bg = isEdge ? 'var(--sacc)' : (isRangeSel ? 'var(--acl)' : 'var(--sur2)');
     var color = isEdge ? '#fff' : (isRangeSel ? 'var(--sacc)' : 'var(--tx2)');
-    html += '<button type="button" onclick="event.stopPropagation();clicarMesPeriodo('+mes+')" style="padding:9px 4px;border-radius:8px;border:none;background:'+bg+';color:'+color+';font-size:12px;font-weight:'+(isEdge?'700':'500')+';cursor:pointer">'+nome+'</button>';
+    html += '<button type="button" onclick="event.stopPropagation();clicarMesPeriodo('+(i+1)+')" style="padding:9px 4px;border-radius:8px;border:none;background:'+bg+';color:'+color+';font-size:12px;font-weight:'+(isEdge?'700':'500')+';cursor:pointer">'+nome+'</button>';
   });
   html += '</div>';
   if(t.inicio!==null){
-    html += '<button type="button" onclick="event.stopPropagation();confirmarMesUnico()" style="width:100%;padding:9px;border:none;border-radius:8px;background:var(--sacc);color:#fff;font-size:12px;font-weight:700;cursor:pointer;margin-bottom:8px">✓ Aplicar só '+nomesMeses[t.inicio-1]+'</button>';
+    html += '<button type="button" onclick="event.stopPropagation();confirmarMesUnico()" style="width:100%;padding:9px;border:none;border-radius:8px;background:var(--sacc);color:#fff;font-size:12px;font-weight:700;cursor:pointer;margin-bottom:8px">✓ Aplicar só '+cfNomeMes(cfIso(t.inicio))+'</button>';
   }
   html += '<button type="button" onclick="event.stopPropagation();limparPeriodo()" style="width:100%;padding:8px;border:none;border-top:1px solid var(--bor);background:none;color:var(--tx3);font-size:12px;font-weight:600;cursor:pointer">Limpar / Ano todo</button>';
   pop.innerHTML = html;
@@ -7287,13 +7293,14 @@ function renderCF(){
   }))];
 
   // Meses a exibir (filtro por intervalo de período OU mes unico selecionado no drill-down)
-  const periodo = window._cfPeriodo || {ano:2026, inicio:1, fim:12};
+  let periodo = window._cfPeriodo || {ini:'2026-01', fim:'2026-12'};
+  if(!periodo.ini) periodo = window._cfPeriodo = {ini:(periodo.ano||2026)+'-'+String(periodo.inicio||1).padStart(2,'0'), fim:(periodo.ano||2026)+'-'+String(periodo.fim||12).padStart(2,'0')};
   const mesesExib = mesSel
     ? allMeses.filter(m=>m.iso===mesSel)
     : allMeses.filter(m=>{
         const mo = +m.iso.split('-')[1];
         const yr = +m.iso.split('-')[0];
-        return yr===periodo.ano && mo>=periodo.inicio && mo<=periodo.fim;
+        return m.iso>=periodo.ini && m.iso<=periodo.fim;
       });
 
   // Totais
@@ -7452,13 +7459,13 @@ function renderCF(){
 
     <!-- CONTROLES -->
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <span style="font-size:15px;font-weight:700">Fluxo de Caixa — ${['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][periodo.inicio]}${periodo.fim!==periodo.inicio?' a '+['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][periodo.fim]:''} ${periodo.ano}</span>
+      <span style="font-size:15px;font-weight:700">Fluxo de Caixa — ${cfPeriodoLabel(periodo)}</span>
       <span style="font-size:11px;color:var(--grn);background:var(--gbg);border:1px solid var(--gbr);border-radius:20px;padding:2px 9px">● Sicredi</span>
       <span style="font-size:11px;color:#0369a1;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:20px;padding:2px 9px">📅 Provisionado</span>
       <div style="margin-left:auto;display:flex;gap:6px">
         ${mesSel?`<button class="btn" onclick="window._cfMesSel=null;render()">← Todos os meses</button>`:''}
         <button class="btn" id="btn-periodo-cf" onclick="abrirSeletorPeriodo(event)" style="display:flex;align-items:center;gap:6px">
-          📅 ${LABELS_FUT.length&&periodo.inicio===1&&periodo.fim===12?'Jan '+periodo.ano+' - Dez '+periodo.ano:['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][periodo.inicio]+' - '+['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][periodo.fim]+' '+periodo.ano}
+          📅 ${cfPeriodoLabel(periodo)}
         </button>
         <button class="btn${cfExp.lvl===1?' pri':''}" onclick="cfExp.lvl=1;cfExp.c=false;cfExp.d=false;cfExp.n=false;render()">N1</button>
         <button class="btn${cfExp.lvl!==1?' pri':''}" onclick="cfExp.lvl=2;cfExp.c=true;cfExp.d=true;cfExp.n=true;render()">N2</button>
