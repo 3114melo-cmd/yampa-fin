@@ -4522,7 +4522,10 @@ const RAW = [
   {id:'st_0de1395a',date:'2026-11-28',hora:'18:39',desc:'Antecipação | Recebimento vendas',amt:274.39,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'pvcom_soares_202611',date:'2026-12-15',hora:'--:--',desc:'Comissão SOARES - vendas nov/26 (1%)',amt:561.44,type:'DEBIT',conta:'Stone',cat:'4.4.2',cli:'Soares',meio:'PIX',previsto:true,comp:'2026-11',obs:'1% sobre R$ 56.144,26 vendidos no Bling em nov/2026 (pedidos atendidos)'},
   {id:'pvcom_renato_202611',date:'2026-12-15',hora:'--:--',desc:'Comissão RENATO - vendas nov/26 (1%)',amt:558.94,type:'DEBIT',conta:'Stone',cat:'4.4.2',cli:'Renato',meio:'PIX',previsto:true,comp:'2026-11',obs:'1% sobre R$ 55.893,65 vendidos no Bling em nov/2026 (pedidos atendidos)'},
-  {id:'pvcom_soldado_202611',date:'2026-12-15',hora:'--:--',desc:'Comissão SOLDADO - vendas nov/26 (1%)',amt:536.73,type:'DEBIT',conta:'Stone',cat:'4.4.2',cli:'Soldado',meio:'PIX',previsto:true,comp:'2026-11',obs:'1% sobre R$ 53.673,01 vendidos no Bling em nov/2026 (pedidos atendidos)'}
+  {id:'pvcom_soldado_202611',date:'2026-12-15',hora:'--:--',desc:'Comissão SOLDADO - vendas nov/26 (1%)',amt:536.73,type:'DEBIT',conta:'Stone',cat:'4.4.2',cli:'Soldado',meio:'PIX',previsto:true,comp:'2026-11',obs:'1% sobre R$ 53.673,01 vendidos no Bling em nov/2026 (pedidos atendidos)'},
+  {id:'st_605e4f90',date:'2026-11-28',hora:'20:00',desc:'Fornecedor – Bodyaction NF 006.449 parcela 006449/8',banco:'Pagamento | RAINHA LABORATORIO NUTRACEUTIC',amt:5229.68,type:'DEBIT',status_fixo:'conciliado',conta:'Stone',cat:'4.2.1',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto',comp:'2026-11',obs:'Boleto de R$ 5.302,88 = parcela R$ 5.229,68 + juros R$ 73,20 (venc. 24/11, pago 28/11)'},
+  {id:'st_605e4f90_juros',date:'2026-11-28',hora:'20:00',desc:'Juros do boleto em atraso - Bodyaction 006449/8 (venc. 24/11)',amt:73.2,type:'DEBIT',conta:'Stone',cat:'4.2.4',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto',status_fixo:'conciliado',comp:'2026-11'},
+  {id:'st_2d749501',date:'2026-11-28',hora:'20:47',desc:'Transferência | Pix | Angela Maria da Cruz dos Santos',amt:5.0,type:'DEBIT',conta:'Stone',cli:'Angela Maria da Cruz dos Santos',meio:'PIX'}
 ];
 
 // Estado
@@ -4650,6 +4653,7 @@ const BAIXAS_PREV = {
   'pv_97085b6c': ['2026-11-16','st_dda927f7','Boleto Dr Peanut parc. 2/6 pago 16/11'],
   'df_beb2ba83': ['2026-11-16','st_68bfa432','Advogado parc. 2/16 pago por Pix 16/11'],
   'pvc_uniao_02': ['2026-11-16','st_1ce1fee1','Pix Biodis R$ 500 em 17/11'],
+  'pv_259412b7': ['2026-11-28','st_605e4f90','Boleto Rainha/Bodyaction R$ 5.302,88 em 28/11 (5.229,68 + 73,20 juros)'],
   'pvc_canibal_09': ['2026-11-27','st_c1ed16e8','Pix Canibal R$ 2.886,61 em 27/11 17:54'],
   'pvs_valdir_adi_20261115': ['2026-11-16','st_6669bf9b','Adiantamento Valdir: R$ 25 espécie + R$ 623 Pix'],
   'pvcom_renato_202610': ['2026-11-16','st_a13ddb7b','Comissão Renato: R$ 45 espécie + R$ 468,67 Pix'],
