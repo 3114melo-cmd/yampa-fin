@@ -431,6 +431,7 @@ const CATS = [
   {code:'4.1',  nome:'Custos tributários ou financeiros', grupo:'Custos Tributários',    nivel:2, cor:'#e34948'},
   {code:'4.1.1',nome:'Imposto sobre as vendas',       grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.4',nome:'Imposto antecipado (ICMS)',      grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
+  {code:'4.1.7',nome:'Imposto da Holding',           grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.5',nome:'Outros custos tributários',    grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.6',nome:'IMPOSTO SIMPLES COOPERATIVA',  grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
   {code:'4.1.99',nome:'Outros custos financeiros',   grupo:'Custos Tributários',          nivel:3, cor:'#e34948'},
@@ -4373,7 +4374,7 @@ const RAW = [
   {id:'m1795734727259',date:'2027-02-09',hora:'20:12',desc:'FITOWAY - NF 4858 - PARCELA 4/4',amt:2121.25,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'FITOWAY',meio:'Boleto',status_fixo:'previsto',comp:'2027-02'},
   {id:'m1795734755892',date:'2026-11-25',hora:'20:12',desc:'ICMS antecipado - NF 1065953, 4485 - SUPLEY/FITOWAY (guia GRI 2.513,07 venc 25/11; 4484/4486/4487 no lanc. FTW 2.132,56)',amt:380.51,type:'DEBIT',conta:'Stone',cat:'4.1.4',cli:'SEFAZ-RN',meio:'Boleto',status_fixo:'ignorado',comp:'2026-11',obs:'Duplicado: Supley 322,66 + Fitoway 4485 57,85 já estão na guia pvicms_ftw_20261130 (R$ 2.513,07).'},
   // SYNC 26/11/2026 20:28
-  {id:'st_3b3cd203',date:'2026-11-26',hora:'19:41',desc:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',amt:1464.81,type:'DEBIT',conta:'Stone',cat:'4.1.1',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX',status_fixo:'conciliado',comp:'2026-10',obs:'Imposto mensal da DH Holding - competência outubro/2026'},
+  {id:'st_3b3cd203',date:'2026-11-26',hora:'19:41',desc:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',amt:1464.81,type:'DEBIT',conta:'Stone',cat:'4.1.7',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX',status_fixo:'conciliado',comp:'2026-10',obs:'Imposto mensal da DH Holding - competência outubro/2026'},
   {id:'st_7398ce38',date:'2026-11-26',hora:'19:49',desc:'Transferência | Pix | Flavio Alves de Assis Junior',amt:400.0,type:'DEBIT',conta:'Stone',cat:'5.3.7',cli:'Flavio Alves de Assis Junior',meio:'PIX',status_fixo:'conciliado',comp:'2026-11',obs:'13º salário Flavio'},
   {id:'st_2375decc',date:'2026-11-26',hora:'19:56',desc:'Pagamento | SUPLEY LAB ALIM SUPL NUT LTDA',amt:3591.45,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA',meio:'Boleto'},
   // SYNC 27/11/2026 07:22
@@ -7077,9 +7078,10 @@ function renderCF(){
   const futEsp = MESES_FUT.map(m=>({
     rec:   txMes(m,null,'CREDIT',false),
     jur:   txMes(m,['3.3'],'CREDIT',false),
-    trib:  Math.abs(txMes(m,['4.1.1','4.1.4','4.1.5','4.1.6','4.1.99'],'DEBIT',false)),
+    trib:  Math.abs(txMes(m,['4.1.1','4.1.4','4.1.7','4.1.5','4.1.6','4.1.99'],'DEBIT',false)),
     t411:  Math.abs(txMes(m,['4.1.1'],'DEBIT',false)),
     t414:  Math.abs(txMes(m,['4.1.4'],'DEBIT',false)),
+    t417:  Math.abs(txMes(m,['4.1.7'],'DEBIT',false)),
     t499:  Math.abs(txMes(m,['4.1.99'],'DEBIT',false)),
     forn:  Math.abs(txMes(m,['4.2.1','4.2.4'],'DEBIT',false)),
     f421:  Math.abs(txMes(m,['4.2.1'],'DEBIT',false)),
@@ -7125,9 +7127,10 @@ function renderCF(){
   const futReal = MESES_FUT.map(m=>({
     rec:   txMes(m,null,'CREDIT',true),
     jur:   txMes(m,['3.3'],'CREDIT',true),
-    trib:  Math.abs(txMes(m,['4.1.1','4.1.4','4.1.5','4.1.6','4.1.99'],'DEBIT',true)),
+    trib:  Math.abs(txMes(m,['4.1.1','4.1.4','4.1.7','4.1.5','4.1.6','4.1.99'],'DEBIT',true)),
     t411:  Math.abs(txMes(m,['4.1.1'],'DEBIT',true)),
     t414:  Math.abs(txMes(m,['4.1.4'],'DEBIT',true)),
+    t417:  Math.abs(txMes(m,['4.1.7'],'DEBIT',true)),
     t499:  Math.abs(txMes(m,['4.1.99'],'DEBIT',true)),
     forn:  Math.abs(txMes(m,['4.2.1','4.2.4'],'DEBIT',true)),
     f421:  Math.abs(txMes(m,['4.2.1'],'DEBIT',true)),
@@ -7193,6 +7196,7 @@ function renderCF(){
     {label:'4.1 — Custos Tributários',      key:'trib',  tipo:'-', nivel:2},
     {label:'  4.1.1 — Imposto sobre as vendas', key:'t411',  tipo:'-', nivel:3, sub:'4.1.1'},
     {label:'  4.1.4 — Imposto antecipado (ICMS)', key:'t414',  tipo:'-', nivel:3, sub:'4.1.4'},
+    {label:'  4.1.7 — Imposto da Holding', key:'t417',  tipo:'-', nivel:3, sub:'4.1.7'},
     {label:'  4.1.99 — Outros trib.',       key:'t499',  tipo:'-', nivel:3, sub:'4.1.99'},
     {label:'4.2 — Fornecedores',            key:'forn',  tipo:'-', nivel:2, destaque:true},
     {label:'  4.2.1 — Fornecedores',        key:'f421',  tipo:'-', nivel:3, sub:'4.2.1'},
@@ -7285,7 +7289,7 @@ function renderCF(){
   // Renderizar célula
   const CAT_MAP = {
     rec:null, jur:['3.3'],
-    trib:['4.1.1','4.1.4','4.1.5','4.1.6','4.1.99'], t411:['4.1.1'], t414:['4.1.4'], t499:['4.1.99'],
+    trib:['4.1.1','4.1.4','4.1.7','4.1.5','4.1.6','4.1.99'], t411:['4.1.1'], t414:['4.1.4'], t417:['4.1.7'], t499:['4.1.99'],
     forn:['4.2.1','4.2.4'], f421:['4.2.1'], f424:['4.2.4'], emb:['4.3.1'],
     vend:['4.4.1','4.4.2','4.4.3','4.4.4','4.4.5','4.4.6','4.4.7'],
     v441:['4.4.1'], v442:['4.4.2'], v443:['4.4.3'], v444:['4.4.4'], v445:['4.4.5'], v446:['4.4.6'],
@@ -7391,7 +7395,7 @@ function renderCF(){
     }
     if(l.nivel===3){
       // N3 só aparece em modo N2 expandido
-      const cvKeys=['t411','t414','t499','f421','f424','v441','v442','v443','v444','v445','v446','m461','m462','m463','m464'];
+      const cvKeys=['t411','t414','t417','t499','f421','f424','v441','v442','v443','v444','v445','v446','m461','m462','m463','m464'];
       const dfKeys=['a521','a523','a5211','a5217','a5299','a5219','p531','p532','p535','p536','p537','p5312','p5313','n7213'];
       const noKeys=['n7213'];
       if(cvKeys.includes(l.key) && (!cfExp.c || cfExp.lvl===1)) return;
@@ -7480,7 +7484,8 @@ const DRE_LINHAS = [
   {k:'rb',   nome:'RECEITA BRUTA',                        pref:['3.1'], sinal:1,  tipo:'grupo'},
   {k:'ded',  nome:'(−) Deduções / Impostos sobre vendas', pref:['4.1.1','4.1.5','4.1.6','4.1.99'], sinal:-1, tipo:'grupo'},
   {k:'iant', nome:'(−) Imposto antecipado (ICMS)',       pref:['4.1.4'], sinal:-1, tipo:'grupo'},
-  {k:'rl',   nome:'= RECEITA LÍQUIDA',                    calc:['rb','ded','iant'], tipo:'total'},
+  {k:'ihold',nome:'(−) Imposto da Holding',              pref:['4.1.7'], sinal:-1, tipo:'grupo'},
+  {k:'rl',   nome:'= RECEITA LÍQUIDA',                    calc:['rb','ded','iant','ihold'], tipo:'total'},
   {k:'cmv',  nome:'(−) CMV — Custo das mercadorias vendidas (ERP)', manual:true, sinal:-1, tipo:'grupo'},
   {k:'cv',   nome:'(−) Custos variáveis de venda',        pref:['4.3','4.4','4.6','4.7'], sinal:-1, tipo:'grupo'},
   {k:'mc',   nome:'= MARGEM DE CONTRIBUIÇÃO',             calc:['rl','cmv','cv'], tipo:'total'},
@@ -7530,7 +7535,7 @@ function dreValor(t){
 // cli (opcional) = só os lançamentos dessa categoria cujo cliente/descrição tem esse texto. valores = ajuste de um mês (competência).
 const DRE_FIXAS = [
   {cat:'5.2.11', nome:'Contador (SmartPlus)', valor:3565.88, desde:'2026-10'},
-  {cat:'4.1.1', cli:'DH HOLDING', nome:'Impostos DH Holding (PIS/COFINS)', valor:1464.81, desde:'2026-10', valores:{}},
+  {cat:'4.1.7', cli:'DH HOLDING', nome:'Imposto da Holding (PIS/COFINS)', valor:1464.81, desde:'2026-10', valores:{}},
 ];
 function dreFixaCasa(f,t){ return f.cat===t.cat && (!f.cli || String((t.cli||'')+' '+(t.desc||'')).toUpperCase().includes(f.cli)); }
 function dreFixaValor(f,comp){ return (f.valores && f.valores[comp]!==undefined) ? f.valores[comp] : f.valor; }
