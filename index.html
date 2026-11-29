@@ -7540,6 +7540,7 @@ function dreValor(t){
 // cli (opcional) = só os lançamentos dessa categoria cujo cliente/descrição tem esse texto. valores = ajuste de um mês (competência).
 const DRE_FIXAS = [
   {cat:'5.2.11', nome:'Contador (SmartPlus)', valor:3565.88, desde:'2026-10'},
+  {cat:'4.1.1', nome:'Imposto sobre as vendas (previsão 11% da receita bruta)', pct:0.11, desde:'2026-10'},
   {cat:'5.3.1', nome:'Salários (fixo nov e dez/26)', valor:12775.65, desde:'2026-11', ate:'2026-12'},
   {cat:'4.1.7', cli:'DH HOLDING', nome:'Imposto da Holding (PIS/COFINS)', valor:1464.81, desde:'2026-10', valores:{}},
 ];
@@ -7554,7 +7555,12 @@ function dreBaseComFixas(ano, mesSel){
     for(let i=1;i<=12;i++){
       const comp = ano+'-'+String(i).padStart(2,'0');
       if(comp<f.desde || (f.ate ? comp>f.ate : comp>limite) || (mesSel && comp!==mesSel)) continue;
-      base.push({id:'fixa_'+f.cat+'_'+(f.cli||'')+'_'+comp, cat:f.cat, comp, type:'DEBIT', amt:dreFixaValor(f,comp), status:'conciliado', fixa:true, desc:f.nome+' (fixo na DRE)'});
+      let amt = dreFixaValor(f,comp);
+      if(f.pct && !(f.valores && f.valores[comp]!==undefined)){ // % da receita bruta da competência
+        const rb = base.filter(t=>t.comp===comp && !t.fixa && dreMatch(t.cat,['3.1'])).reduce((s,t)=>s+(t.type==='CREDIT'?t.amt:-t.amt),0);
+        amt = Math.round(rb*f.pct*100)/100;
+      }
+      base.push({id:'fixa_'+f.cat+'_'+(f.cli||'')+'_'+comp, cat:f.cat, comp, type:'DEBIT', amt, status:'conciliado', fixa:true, desc:f.nome+' (fixo na DRE)'});
     }
   });
   return base;
@@ -7563,6 +7569,7 @@ function dreBaseComFixas(ano, mesSel){
 function dreFixasDiferencas(){
   const out = [];
   DRE_FIXAS.forEach(f=>{
+    if(f.pct) return; // previsão percentual: sem aviso pago × fixo
     const pago = {};
     TX.forEach(t=>{ if(dreFixaCasa(f,t) && t.status==='conciliado' && t.comp && t.comp>=f.desde && (!f.ate || t.comp<=f.ate)) pago[t.comp]=(pago[t.comp]||0)+(t.type==='DEBIT'?t.amt:-t.amt); });
     Object.keys(pago).sort().forEach(c=>{ const fx=dreFixaValor(f,c); if(Math.abs(pago[c]-fx)>0.009) out.push({nome:f.nome, comp:c, pago:pago[c], fixo:fx}); });
@@ -7685,7 +7692,7 @@ function renderDRE(){
     +'</div>'
     +(pendSemComp ? '<div style="padding:9px 12px;border:1px solid var(--ybr,#fcd34d);background:var(--ybg);color:#92400e;border-radius:8px;font-size:12px;margin-bottom:12px;cursor:pointer" onclick="go(\'conc\',document.getElementById(\'ni-conc\'))">⚠ <strong>'+pendSemComp+'</strong> lançamento(s) ainda sem competência não aparecem na DRE ('+pendTot+' pendentes de conciliação). Clique para ir à Conciliação.</div>' : '')
     +(()=>{ const d=dreFixasDiferencas(); return d.length ? '<div style="padding:9px 12px;border:1px solid #fca5a5;background:#fef2f2;color:#991b1b;border-radius:8px;font-size:12px;margin-bottom:12px">⚠ <strong>Saída fixa com valor diferente do pago:</strong> '+d.map(x=>x.nome+' '+fmtComp(x.comp)+' — pago '+fmtR(x.pago)+' × fixo '+fmtR(x.fixo)).join(' · ')+'. A DRE usa o valor fixo.</div>' : ''; })()
-    +'<div style="font-size:11px;color:var(--tx3);margin-bottom:10px">📌 Fixos na DRE (o pagamento real fica só no fluxo de caixa): '+DRE_FIXAS.map(f=>f.nome+' '+fmtR(f.valor)+'/mês').join(' · ')+'</div>'
+    +'<div style="font-size:11px;color:var(--tx3);margin-bottom:10px">📌 Fixos na DRE (o pagamento real fica só no fluxo de caixa): '+DRE_FIXAS.map(f=>f.pct?f.nome:f.nome+' '+fmtR(f.valor)+'/mês').join(' · ')+'</div>'
     +'<div class="conc-kpis" style="margin-bottom:14px">'
     +kp('Receita bruta', rbTot, mesSel ? MESES_NOME[parseInt(window._dreMes,10)-1]+'/'+ano : 'ano '+ano, 'var(--grn)')
     +kp('Margem de contribuição', mc, pct(mc,rbTot)+' da receita', mc<0?'var(--red)':'var(--txt)')
