@@ -7071,6 +7071,8 @@ function renderCF(){
   // Meses futuros (Jul-Dez) — puxar do TX
   const MESES_FUT = ['2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
   const LABELS_FUT = ['Jul','Ago','Set','Out','Nov','Dez'];
+  // 2027 em diante (até 2028) — antes o fluxo parava em dez/2026
+  [2027,2028].forEach(y=>['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'].forEach((l,i)=>{ MESES_FUT.push(y+'-'+String(i+1).padStart(2,'0')); LABELS_FUT.push(l+'/'+String(y).slice(2)); }));
 
   function txMes(mesISO, cats, tipo, apenasRealizado){
     return TX.filter(t=>{
@@ -7335,7 +7337,7 @@ function renderCF(){
     const tipo = tipoDaChave(key);
     const onclick = `onclick="irDiario('${m.iso}',${serializeCats(cats)},${tipo?"'"+tipo+"'":'null'},'',false)"`;
     if(!v) return `<td style="text-align:right;color:var(--tx3);font-size:11px;cursor:pointer" ${onclick} title="Ver lançamentos esperados de ${m.lbl}">—</td>`;
-    return `<td style="text-align:right;font-size:11px;color:var(--tx2);cursor:pointer" ${onclick} title="Esperado ${m.lbl} — clique para ver lançamentos">${fmtR(v)}</td>`;
+    return `<td style="text-align:right;font-size:11px;color:var(--tx2);cursor:pointer" ${onclick} title="Esperado ${m.lbl} — clique para ver lançamentos">${v<0?'<span style="color:var(--red)">−'+fmtR(v)+'</span>':fmtR(v)}</td>`;
   }
   function celReal(m, key, isFut){
     const v = m.real[key]||0;
@@ -7345,7 +7347,7 @@ function renderCF(){
     if(!v && !isFut) return `<td style="text-align:right;color:var(--tx3);font-size:11px;cursor:pointer" ${onclick} title="Ver lançamentos realizados de ${m.lbl}">—</td>`;
     const c = isFut ? '#0369a1' : (v > (m.esp[key]||0)*1.1 ? 'var(--red)' : v > 0 ? 'var(--txt)' : 'var(--tx3)');
     const style = `text-align:right;font-size:11px;font-weight:${isFut?'400':'500'};color:${c};${isFut?'font-style:italic':''}`;
-    return `<td style="${style};cursor:pointer" ${onclick} title="Realizado ${m.lbl} — clique para ver lançamentos">${v?fmtR(v):'—'}</td>`;
+    return `<td style="${style};cursor:pointer" ${onclick} title="Realizado ${m.lbl} — clique para ver lançamentos">${v?(v<0?'<span style="color:var(--red)">−'+fmtR(v)+'</span>':fmtR(v)):'—'}</td>`;
   }
   function celAV(m, key){
     const esp = m.esp[key]||0;
@@ -7379,7 +7381,7 @@ function renderCF(){
   mesesExib.forEach(m=>{
     const bg = m.isFut ? '#f0f7ff' : 'var(--sur2)';
     const c = m.isFut ? '#0369a1' : 'var(--tx2)';
-    thHead += `<th colspan="3" style="text-align:center;padding:6px 8px;background:${bg};border-bottom:1px solid var(--bor);border-left:2px solid var(--bor2);font-size:12px;font-weight:700;color:${c}">${m.iso==='2026-10'?'<div style="display:inline-block;margin-bottom:3px;padding:2px 7px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;letter-spacing:.2px" title="O sistema começou em 01/10/2026 e outubro ainda tem lançamentos pendentes de conciliação. Os dados valem a partir de novembro/2026.">⚠️ dados incompletos</div><br>':''}${m.lbl}/26</th>`;
+    thHead += `<th colspan="3" style="text-align:center;padding:6px 8px;background:${bg};border-bottom:1px solid var(--bor);border-left:2px solid var(--bor2);font-size:12px;font-weight:700;color:${c}">${m.iso==='2026-10'?'<div style="display:inline-block;margin-bottom:3px;padding:2px 7px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;letter-spacing:.2px" title="O sistema começou em 01/10/2026 e outubro ainda tem lançamentos pendentes de conciliação. Os dados valem a partir de novembro/2026.">⚠️ dados incompletos</div><br>':''}${m.lbl.indexOf('/')>=0?m.lbl:m.lbl+'/'+m.iso.slice(2,4)}</th>`;
   });
   // Total
   thHead += `<th colspan="2" style="text-align:center;padding:6px 8px;background:var(--sur2);border-bottom:1px solid var(--bor);border-left:2px solid var(--bor2);font-size:12px;font-weight:700;color:var(--txt)">Total</th>`;
@@ -7431,12 +7433,12 @@ function renderCF(){
       tds += celAV(m, l.key);
     });
     // Total
-    const totEsp = allMeses.reduce((s,m)=>s+(m.esp[l.key]||0),0);
-    const totReal = allMeses.reduce((s,m)=>s+(m.real[l.key]||0),0);
+    const totEsp = mesesExib.reduce((s,m)=>s+(m.esp[l.key]||0),0);
+    const totReal = mesesExib.reduce((s,m)=>s+(m.real[l.key]||0),0);
     const totPct = totEsp?Math.round(totReal/totEsp*100):0;
     const totC = totPct>=95?'var(--grn)':totPct>=70?'var(--yel)':'var(--red)';
-    tds += `<td style="border-left:2px solid var(--bor2);text-align:right;font-size:11px;font-weight:600;padding:7px 8px">${totEsp?fmtR(totEsp):'—'}</td>`;
-    tds += `<td style="text-align:right;font-size:11px;font-weight:700;padding:7px 8px;color:${l.key==='res'?'#60a5fa':l.tipo==='-'?'var(--red)':'var(--grn)'}">${totReal?fmtR(totReal):'—'}</td>`;
+    tds += `<td style="border-left:2px solid var(--bor2);text-align:right;font-size:11px;font-weight:600;padding:7px 8px">${totEsp?(totEsp<0?'<span style="color:var(--red)">−'+fmtR(totEsp)+'</span>':fmtR(totEsp)):'—'}</td>`;
+    tds += `<td style="text-align:right;font-size:11px;font-weight:700;padding:7px 8px;color:${l.key==='res'?'#60a5fa':l.tipo==='-'?'var(--red)':'var(--grn)'}">${totReal?(totReal<0?'−'+fmtR(totReal):fmtR(totReal)):'—'}</td>`;
 
     rows += `<tr style="${rs}">
       <td style="padding:7px 10px;${ls};white-space:nowrap;position:sticky;left:0;z-index:1;${rs}">
@@ -7450,7 +7452,7 @@ function renderCF(){
 
     <!-- CONTROLES -->
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <span style="font-size:15px;font-weight:700">Fluxo de Caixa — Jan/Set 2026</span>
+      <span style="font-size:15px;font-weight:700">Fluxo de Caixa — ${['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][periodo.inicio]}${periodo.fim!==periodo.inicio?' a '+['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][periodo.fim]:''} ${periodo.ano}</span>
       <span style="font-size:11px;color:var(--grn);background:var(--gbg);border:1px solid var(--gbr);border-radius:20px;padding:2px 9px">● Sicredi</span>
       <span style="font-size:11px;color:#0369a1;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:20px;padding:2px 9px">📅 Provisionado</span>
       <div style="margin-left:auto;display:flex;gap:6px">
