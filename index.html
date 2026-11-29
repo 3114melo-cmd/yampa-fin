@@ -7675,8 +7675,8 @@ function renderDRE(){
     +kp('Resultado operacional', ro, pct(ro,rbTot)+' da receita', ro<0?'var(--red)':'var(--txt)')
     +kp('Resultado líquido', rl, pct(rl,rbTot)+' da receita', rl<0?'var(--red)':'var(--grn)')
     +'</div>'
-    +'<div style="border:1px solid var(--bor);border-radius:10px;overflow:auto;background:var(--sur)">'
-    +'<table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'
+    +'<div style="border:1px solid var(--bor);border-radius:10px;overflow:auto;background:var(--sur);'+(cols.length<=3?'width:fit-content;max-width:100%':'')+'">'
+    +'<table style="border-collapse:collapse;width:'+(cols.length<=3?'auto':'100%')+';font-size:13px"><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'
     +'<div style="font-size:11px;color:var(--tx3);margin-top:8px">Clique numa linha (▸) para abrir as contas · clique num valor para ver os lançamentos no Livro Diário. Valores entre parênteses são negativos.<br><strong>CMV:</strong> digite o valor do ERP em cada mês (campo amarelo). Pagamentos a fornecedores (4.2.1) não entram na DRE — eles aparecem no Fluxo de Caixa e em Fornecedores.</div>'
     +'</div>';
 }
