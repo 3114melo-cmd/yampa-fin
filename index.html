@@ -7788,7 +7788,7 @@ function renderDRE(){
       row += '<td style="'+tdS+';'+(click?'cursor:pointer;':'')+(isTot?'font-weight:700;':'')+(l.tipo==='final'?'color:#fff;border-bottom-color:#1e293b':'')+'"'+click+'>'+(l.tipo==='final'&&v<0?'<span style="color:#fca5a5">('+fmtR(v).replace('R$ ','')+')</span>':fmtV(v))+'</td>';
     });
     const T = tot(l.k);
-    row += '<td style="'+tdS+';font-weight:700;border-left:2px solid var(--bor2);'+(l.tipo==='final'?'color:#fff':'')+'">'+(l.tipo==='final'&&T<0?'<span style="color:#fca5a5">('+fmtR(T).replace('R$ ','')+')</span>':fmtV(T))+'</td><td style="'+tdS+';color:'+(l.tipo==='final'?'#cbd5e1':'var(--tx3)')+';font-size:11px">'+pct(T,rbTot)+'</td></tr>';
+    row += '<td style="'+tdS+';font-weight:700;border-left:2px solid var(--bor2);'+(l.tipo==='final'?'color:#fff':'')+'">'+(l.tipo==='final'&&T<0?'<span style="color:#fca5a5">('+fmtR(T).replace('R$ ','')+')</span>':fmtV(T))+'</td><td style="'+tdS+';'+(isTot ? 'font-size:13.5px;font-weight:800;color:'+(l.tipo==='final'?(T<0?'#fca5a5':'#86efac'):(T<0?'var(--red)':'var(--grn)')) : 'font-size:11.5px;color:var(--tx3)')+'" title="'+(isTot?'Quanto sobra da receita bruta neste ponto':'Quanto esta linha consome da receita bruta')+'">'+pct(T,rbTot)+(isTot&&l.k!=='rb'?' <span style="font-size:10px;font-weight:600;opacity:.8">sobra</span>':'')+'</td></tr>';
     body += row;
     if(exp && !isTot){
       contas.forEach(c=>{
