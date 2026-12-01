@@ -44,12 +44,12 @@
     "4 parcelas lançadas"
    ],
    "icms": {
-    "status": "pedido_enviado",
+    "status": "provisionado",
     "primeiro_pedido_em": "2026-11-26",
     "ultimo_envio_em": "2026-11-29",
-    "guia_valor": null,
-    "guia_vencimento": null,
-    "obs": "contador (27/11): pedir no 3º dia após emissão; pedido reenviado 29/11 com data limite 02/12; aguardando guia"
+    "guia_valor": 1707.73,
+    "guia_vencimento": "2026-12-07",
+    "obs": "guia GRI recebida 30/11 (nosso nº 01202600069557753): NF 4858 R$1.612,13 + NF 4862 R$95,60; provisionada em pvicms_ftw_4858_4862"
    }
   },
   {
@@ -60,12 +60,12 @@
    "boletos": [],
    "obs": "bonificação CFOP 6910, sem boleto",
    "icms": {
-    "status": "pedido_enviado",
+    "status": "provisionado",
     "primeiro_pedido_em": "2026-11-26",
     "ultimo_envio_em": "2026-11-29",
-    "guia_valor": null,
-    "guia_vencimento": null,
-    "obs": "contador (27/11): pedir no 3º dia após emissão; pedido reenviado 29/11 com data limite 02/12; aguardando guia"
+    "guia_valor": 1707.73,
+    "guia_vencimento": "2026-12-07",
+    "obs": "guia GRI recebida 30/11 (nosso nº 01202600069557753): NF 4858 R$1.612,13 + NF 4862 R$95,60; provisionada em pvicms_ftw_4858_4862"
    }
   },
   {
@@ -83,10 +83,45 @@
     "guia_valor": 4276.07,
     "guia_vencimento": "2026-12-05 (8414 R$4.210,60) / 2026-12-06 (8415 R$65,47)"
    }
+  },
+  {
+   "fornecedor": "DR PEANUT (BODY FOOD)",
+   "nf": "38471",
+   "faturado_em": "2026-11-30",
+   "valor": 1198.4,
+   "boletos": [
+    "5x 239,68 lançadas 01/12 (venc. 04/01 a 05/03/2027)"
+   ],
+   "icms": {
+    "status": "aguardando_5_dias",
+    "primeiro_pedido_em": null,
+    "ultimo_envio_em": null,
+    "guia_valor": null,
+    "guia_vencimento": null,
+    "obs": "5º dia = 05/12/2026 (contador pede a partir do 3º dia = 03/12); chave NF38471 32261128324667000401550010000384711980845499 / NF38497 32261128324667000401550010000384971631236604"
+   }
+  },
+  {
+   "fornecedor": "DR PEANUT (BODY FOOD)",
+   "nf": "38497",
+   "faturado_em": "2026-11-30",
+   "valor": 1576.96,
+   "boletos": [
+    "7x 225,35 lançadas 01/12 (venc. 04/01 a 05/03/2027)"
+   ],
+   "icms": {
+    "status": "aguardando_5_dias",
+    "primeiro_pedido_em": null,
+    "ultimo_envio_em": null,
+    "guia_valor": null,
+    "guia_vencimento": null,
+    "obs": "5º dia = 05/12/2026 (contador pede a partir do 3º dia = 03/12); chave NF38471 32261128324667000401550010000384711980845499 / NF38497 32261128324667000401550010000384971631236604"
+   }
   }
  ],
  "cobrancas_ignoradas": [],
  "cobrancas_perguntadas": [
-  "1a217b6dee02340b"
+  "1a217b6dee02340b",
+  "1a2312fdc93f623e"
  ]
 }
