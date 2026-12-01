@@ -5302,7 +5302,7 @@ function renderDash(){
           +'<div style="width:7px;height:7px;border-radius:50%;background:'+t.catInfo.cor+';flex-shrink:0"></div>'
           +'<div style="flex:1;min-width:0">'
             +'<div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+t.desc.replace('RECEBIMENTO PIX \\d+ ','').replace('PAGAMENTO PIX \\d+ ','').substring(0,55)+'</div>'
-            +'<div style="font-size:10px;color:'+t.catInfo.cor+';margin-top:1px">'+t.catInfo.code+' · '+(t.conta||'Sicredi')+'</div>'
+            +'<div style="font-size:10px;color:'+t.catInfo.cor+';margin-top:1px">'+t.catInfo.code+' · '+(t.conta||'Stone')+'</div>'
           +'</div>'
           +'<span style="font-size:12px;font-weight:700;color:'+(t.type==='CREDIT'?'var(--grn)':'var(--red)')+';white-space:nowrap">'+(t.type==='CREDIT'?'+':'-')+fmtR(t.amt)+'</span>'
           +'<span style="font-size:10px;padding:1px 6px;border-radius:8px;background:'+(t.status==='conciliado'?'var(--gbg)':'var(--ybg)')+';color:'+(t.status==='conciliado'?'var(--grn)':'var(--yel)')+'">'+t.status+'</span>'
@@ -5493,8 +5493,8 @@ function renderTransfPanel(t){
 
   let resumo = '';
   if(t._contaTransf){
-    const de = t.type==='CREDIT'?t._contaTransf:(t.conta||'Sicredi');
-    const para = t.type==='CREDIT'?(t.conta||'Sicredi'):t._contaTransf;
+    const de = t.type==='CREDIT'?t._contaTransf:(t.conta||'Stone');
+    const para = t.type==='CREDIT'?(t.conta||'Stone'):t._contaTransf;
     resumo = '<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--sur);border-radius:6px;border:1px solid var(--bor);margin-bottom:10px;font-size:12px">'
       +'<span style="color:var(--tx3)">De:</span> <strong>'+de+'</strong>'
       +' <span style="color:var(--tx3);margin:0 4px">→</span> <strong>'+para+'</strong>'
@@ -5592,7 +5592,7 @@ function txItem(t){
     +'<div class="tx-dot" style="background:'+dotColor+'"></div>'
     +'<div class="tx-body">'
     +'<div class="tx-desc" title="'+String(t.desc).replace(/"/g,'&quot;')+'">'+descCurta(t)+(semCat?'<span class="no-cat">⚠ classificar</span>':'')+'</div>'
-    +'<div class="tx-meta"><span>'+t.hora+'</span><span style="color:'+(t.conta&&t.conta.includes('Caixa')?'#16a34a':'#00a868')+';font-weight:600">'+( t.conta||'Sicredi')+'</span>'+metaSpans+'</div>'
+    +'<div class="tx-meta"><span>'+t.hora+'</span><span style="color:'+(t.conta&&t.conta.includes('Caixa')?'#16a34a':'#00a868')+';font-weight:600">'+( t.conta||'Stone')+'</span>'+metaSpans+'</div>'
     +'</div>'
     +'<button class="tx-plano" data-id="'+t.id+'" onclick="event.stopPropagation();abrirCatPicker(this.dataset.id)" title="Plano de contas: '+t.catInfo.code+' — '+String(t.catInfo.nome).replace(/"/g,'&quot;')+' (clique para trocar)" style="border-color:'+t.catInfo.cor+'55;background:'+t.catInfo.cor+'12">'
       +'<span style="font-weight:800;color:'+t.catInfo.cor+'">'+t.catInfo.code+'</span> <span class="tx-plano-nome">'+t.catInfo.nome+'</span></button>'
@@ -5867,7 +5867,7 @@ function confirmarTransf(btn){
   const t = TX.find(x=>x.id===id);
   if(!t||!t._contaTransf){ toast('Selecione a conta acima primeiro!','warn'); return; }
   const contaOrigem = t._contaTransf;
-  const contaDest = t.conta||'Sicredi';
+  const contaDest = t.conta||'Stone';
   t.status='transferencia';
   t.cat='transf';
   t._showTransf=false;
@@ -7382,7 +7382,6 @@ function renderCF(){
     {label:'  7.2.13 — Custos Empréstimos', key:'n7213', tipo:'-', nivel:3, sub:'7.2.13'},
     // ── RESULTADO ──
     {label:'Resultado Líquido',             key:'res',   tipo:'=', nivel:1, calc:true, destaque:true},
-    {label:'Saldo Final Sicredi',           key:'sf',    tipo:'=', nivel:1, calc:true},
   ];
 
   // Calcular valores por mês
@@ -7575,7 +7574,6 @@ function renderCF(){
     <!-- CONTROLES -->
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
       <span style="font-size:15px;font-weight:700">Fluxo de Caixa — ${cfPeriodoLabel(periodo)}</span>
-      <span style="font-size:13px;color:var(--grn);background:var(--gbg);border:1px solid var(--gbr);border-radius:20px;padding:2px 9px">● Sicredi</span>
       <span style="font-size:13px;color:#0369a1;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:20px;padding:2px 9px">📅 Provisionado</span>
       <div style="margin-left:auto;display:flex;gap:6px">
         ${mesSel?`<button class="btn" onclick="window._cfMesSel=null;render()">← Todos os meses</button>`:''}
