@@ -7613,6 +7613,8 @@ function renderCF(){
 // DRE — regime de competência
 // ════════════════════════════════
 window._dreAno = window._dreAno || parseInt(HOJE_SISTEMA.substring(0,4),10);
+// Abre sempre no mês atual; o Felipe troca manualmente para outro mês ou ano inteiro.
+if(window._dreMes===undefined) window._dreMes = HOJE_SISTEMA.substring(5,7);
 window._dreBase = window._dreBase || 'realizado'; // realizado | todos
 window._dreExp = window._dreExp || {};
 const DRE_LINHAS = [
