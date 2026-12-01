@@ -372,7 +372,7 @@ body,.main,.sb{height:100dvh}
         <div class="tipo-b" onclick="selTipo(this,'transf')"><div class="tipo-ic">🔄</div><div class="tipo-lb">Transferência</div></div>
       </div>
       <div class="fr fr2">
-        <div class="fg"><label>Data</label><input type="date" id="m-data" value="2026-11-30"></div>
+        <div class="fg"><label>Data</label><input type="date" id="m-data" value="2026-12-01"></div>
         <div class="fg"><label>Valor (R$)</label><input type="number" id="m-valor" placeholder="0,00" step="0.01" min="0"></div>
       </div>
       <div class="fr fr2" id="m-conta-row">
@@ -5652,7 +5652,7 @@ let _catPickerTxId = null;
 
 function abrirFiltroData(ev){
   ev.stopPropagation();
-  const hoje = '2026-11-30';
+  const hoje = '2026-12-01';
   const existente = document.getElementById('filtro-popover');
   if(existente) existente.remove();
   const rect = ev.target.getBoundingClientRect();
@@ -6233,7 +6233,7 @@ function aplicarFiltroColuna(campo){
 // ════════════════════════════════
 // STATUS GLOBAL + ORIGEM + CENTRO CUSTO (helpers globais)
 // ════════════════════════════════
-const HOJE_SISTEMA = '2026-11-30';
+const HOJE_SISTEMA = '2026-12-01';
 
 function getStatusTx(t){
   if(t.status==='conciliado') return 'realizado';
@@ -6887,7 +6887,7 @@ function renderJour(){
   const cfMes = window._cfFiltroMes;
   const cfCats = window._cfFiltroCats;
   const cfTipo = window._cfFiltroTipo;
-  const hoje = '2026-11-30';
+  const hoje = '2026-12-01';
 
   let txData;
   if(cfMes){
@@ -7866,7 +7866,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:1501.03, em:'30/11/2026 21:44'}, XP:{valor:62.02, em:'30/11/2026 21:44'}, 'Reserva de Emergência':{valor:150.76, em:'30/11/2026 21:44'}};
+const SALDO_BANCO = {Stone:{valor:1501.03, em:'01/12/2026 07:24'}, XP:{valor:62.02, em:'01/12/2026 07:24'}, 'Reserva de Emergência':{valor:150.76, em:'01/12/2026 07:24'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
