@@ -7638,7 +7638,7 @@ const DRE_LINHAS = [
 ];
 // CMV informado manualmente (valor do ERP), por competência 'AAAA-MM'. Valores fixos aqui valem em qualquer navegador;
 // o que for digitado na DRE fica salvo no navegador e tem prioridade.
-const CMV_ERP = {'2026-10':85810.00, '2026-11':114150.11}; // informados pelo Felipe na DRE em 30/11/2026
+const CMV_ERP = {'2026-11':114150.11}; // informados pelo Felipe na DRE em 30/11/2026
 function getCMV(comp){
   try{ const m = JSON.parse(localStorage.getItem('yf_cmv_manual')||'{}'); if(m[comp]!==undefined && m[comp]!==null && m[comp]!=='') return parseFloat(m[comp])||0; }catch(e){}
   return CMV_ERP[comp]||0;
