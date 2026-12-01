@@ -7671,7 +7671,7 @@ function dreValor(t){
 // cli (opcional) = só os lançamentos dessa categoria cujo cliente/descrição tem esse texto. valores = ajuste de um mês (competência).
 const DRE_FIXAS = [
   {cat:'5.2.11', nome:'Contador (SmartPlus)', valor:3565.88, desde:'2026-10'},
-  {cat:'4.1.1', nome:'Imposto sobre as vendas (12% da receita bruta − imposto antecipado ICMS)', pct:0.12, menos:['4.1.4'], desde:'2026-10'},
+  {cat:'4.1.1', nome:'Imposto sobre as vendas (12% da receita bruta − imposto antecipado ICMS)', pct:0.12, menos:['4.1.4'], desde:'2026-10', valores:{'2026-11':0}}, // nov/26 = 0 (Felipe 30/11: não teve imposto a pagar)
   {cat:'5.3.1', nome:'Salários (fixo nov e dez/26)', valor:12775.65, desde:'2026-11', ate:'2026-12'},
   {cat:'4.1.7', cli:'DH HOLDING', nome:'Imposto mensal da holding', valor:1464.81, desde:'2026-10', valores:{}},
 ];
