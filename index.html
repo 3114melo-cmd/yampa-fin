@@ -7191,6 +7191,10 @@ function renderCF(){
   // 2027 em diante (até 2028) — antes o fluxo parava em dez/2026
   [2027,2028].forEach(y=>['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'].forEach((l,i)=>{ MESES_FUT.push(y+'-'+String(i+1).padStart(2,'0')); LABELS_FUT.push(l+'/'+String(y).slice(2)); }));
 
+  function txMesRec(mesISO, apenasRealizado){
+    return TX.filter(t=>t.date.startsWith(mesISO) && t.type==='CREDIT' && String(t.cat).startsWith('3')
+      && (apenasRealizado ? (t.status==='conciliado'||t.status==='transferencia') : t.status!=='ignorado')).reduce((s,t)=>s+t.amt,0);
+  }
   function txMes(mesISO, cats, tipo, apenasRealizado){
     return TX.filter(t=>{
       const mesOk = t.date.startsWith(mesISO);
@@ -7205,7 +7209,7 @@ function renderCF(){
 
   // Esperado = TUDO que foi lançado (qualquer status, exceto ignorado)
   const futEsp = MESES_FUT.map(m=>({
-    rec:   txMes(m,null,'CREDIT',false),
+    rec:   txMesRec(m,false), // só receitas (3.x) — transferências, Strong e estornos ficam fora
     jur:   txMes(m,['3.3'],'CREDIT',false),
     trib:  Math.abs(txMes(m,['4.1.1','4.1.4','4.1.7','4.1.8','4.1.5','4.1.6','4.1.99'],'DEBIT',false)),
     t411:  Math.abs(txMes(m,['4.1.1'],'DEBIT',false)),
@@ -7255,7 +7259,7 @@ function renderCF(){
 
   // Realizado = SOMENTE o que já foi pago/recebido (conciliado ou transferência)
   const futReal = MESES_FUT.map(m=>({
-    rec:   txMes(m,null,'CREDIT',true),
+    rec:   txMesRec(m,true), // só receitas (3.x) — transferências, Strong e estornos ficam fora
     jur:   txMes(m,['3.3'],'CREDIT',true),
     trib:  Math.abs(txMes(m,['4.1.1','4.1.4','4.1.7','4.1.8','4.1.5','4.1.6','4.1.99'],'DEBIT',true)),
     t411:  Math.abs(txMes(m,['4.1.1'],'DEBIT',true)),
