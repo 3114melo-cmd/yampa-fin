@@ -4547,14 +4547,14 @@ const RAW = [
   {id:'st_6d80c091',date:'2026-11-30',hora:'11:13',desc:'Transferência | Pix | RAFAEL SOARES MARREIRO',amt:90.25,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'RAFAEL SOARES MARREIRO',meio:'PIX'},
   {id:'st_f9b4a16c',date:'2026-11-30',hora:'11:14',desc:'Transferência | Pix | Silvania Nogueira de Jesus Paula',amt:5.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Silvania Nogueira de Jesus Paula',meio:'PIX',transf:'Caixa (Dinheiro)',obs:'Troco em Pix (lançado no MotoRun) — transferência para o caixa'},
   {id:'st_bf0099e4',date:'2026-11-30',hora:'11:15',desc:'Transferência | Pix | Edwes Santos do Nascimento',amt:140.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Edwes Santos do Nascimento',meio:'PIX'},
-  {id:'st_95fa38d6',date:'2026-11-30',hora:'11:18',desc:'Transferência | Pix | DOM ACADEMIAS LTDA',amt:119.9,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'DOM ACADEMIAS LTDA',meio:'PIX'},
+  {id:'st_95fa38d6',date:'2026-11-30',hora:'11:18',desc:'Pró-labore – academia',banco:'Transferência | Pix | DOM ACADEMIAS LTDA',amt:119.9,type:'DEBIT',status_fixo:'conciliado',comp:'2026-11',conta:'Stone',cat:'5.3.2',cli:'DOM ACADEMIAS LTDA',meio:'PIX'},
   {id:'st_4af88dbb',date:'2026-11-30',hora:'11:25',desc:'Transferência | Pix | MARIA SANZIA GALVAO TEIXEIRA',amt:65.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'MARIA SANZIA GALVAO TEIXEIRA',meio:'PIX'},
   {id:'st_06d42edb',date:'2026-11-30',hora:'11:29',desc:'Transferência | Pix | ROBSON JOSE FERREIRA DE SOUSA',amt:95.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'ROBSON JOSE FERREIRA DE SOUSA',meio:'PIX'},
   {id:'st_a218d5e6',date:'2026-11-30',hora:'11:41',desc:'Pix | Maquininha | IZABEL VITORIA MACIEL DE OLIVEIRA TEIXEIRA',amt:44.78,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'IZABEL VITORIA MACIEL DE OLIVEIRA TEIXEIRA',meio:'PIX',obs:'Líquido: tarifa de R$ 0,22 abatida'},
   {id:'st_bb6133ea',date:'2026-11-30',hora:'11:42',desc:'Antecipação | Recebimento vendas',amt:94.61,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_cf514c0b',date:'2026-11-30',hora:'11:42',desc:'Transferência | Pix | PAGALI INSTITUICAO DE PAGAM...',amt:144.42,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'PAGALI INSTITUICAO DE PAGAMENTO S.A.',meio:'PIX'},
   {id:'st_1f474bfb',date:'2026-11-30',hora:'11:42',desc:'Transferência | Pix | PAGALI INSTITUICAO DE PAGAM...',amt:129.52,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'PAGALI INSTITUICAO DE PAGAMENTO S.A.',meio:'PIX'},
-  {id:'st_18fea0ed',date:'2026-11-30',hora:'11:44',desc:'Transferência | Pix | Gilberto Jose da Silva',amt:36.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Gilberto Jose da Silva',meio:'PIX'},
+  {id:'st_18fea0ed',date:'2026-11-30',hora:'11:44',desc:'Pró-labore',banco:'Transferência | Pix | Gilberto Jose da Silva',amt:36.0,type:'DEBIT',status_fixo:'conciliado',comp:'2026-11',conta:'Stone',cat:'5.3.2',cli:'Gilberto Jose da Silva',meio:'PIX'},
   {id:'st_a7834651',date:'2026-11-30',hora:'11:46',desc:'Antecipação | Recebimento vendas',amt:48.21,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_7f2ee13a',date:'2026-11-30',hora:'11:52',desc:'Transferência | Pix | D T SUPLEMENTOS DISTRIBUIDORA LTDA',amt:425.0,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'D T SUPLEMENTOS DISTRIBUIDORA LTDA',meio:'PIX'},
   {id:'st_224f8bc0',date:'2026-11-30',hora:'11:58',desc:'Pix | Maquininha | Kaline Maria Ribeiro Gomes',amt:343.18,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Kaline Maria Ribeiro Gomes',meio:'PIX',obs:'Líquido: tarifa de R$ 1,72 abatida'},
@@ -4632,9 +4632,9 @@ const RAW = [
   {id:'cx_20261130_entrada_2310',date:'2026-11-30',hora:'21:42',desc:'Vendas em espécie (dinheiro no caixa)',amt:2310.0,type:'CREDIT',conta:'Caixa (Dinheiro)',cat:'3.1.8',cli:'Vendas no balcão',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-11',obs:'Entrada em espécie informada pelo Felipe em 30/11/2026'},
   // SYNC 30/11/2026 21:44
   {id:'st_d6c656f6',date:'2026-11-30',hora:'19:42',desc:'Transferência | Pix | DHFIT NUTRICAO ESPORTIVA LTDA',amt:112.04,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'DHFIT NUTRICAO ESPORTIVA LTDA',meio:'PIX'},
-  {id:'st_4d509c98',date:'2026-11-30',hora:'19:48',desc:'Pagamento | DARF/DARF-SIMPLES 0385',amt:381.41,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'DARF/DARF-SIMPLES 0385',meio:'Boleto'},
+  {id:'st_4d509c98',date:'2026-11-30',hora:'19:48',desc:'Parcelamento de imposto federal (DARF)',banco:'Pagamento | DARF/DARF-SIMPLES 0385',amt:381.41,type:'DEBIT',status_fixo:'conciliado',comp:'2026-09',conta:'Stone',cat:'4.1.1',cli:'DARF/DARF-SIMPLES 0385',meio:'Boleto'},
   {id:'st_668d2b4d',date:'2026-11-30',hora:'20:17',desc:'Pix | Maquininha | MOSEIS FAUSTO DA SILVA JERONIMO',amt:89.55,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'MOSEIS FAUSTO DA SILVA JERONIMO',meio:'PIX',obs:'Líquido: tarifa de R$ 0,45 abatida'},
-  {id:'st_6c31801c',date:'2026-11-30',hora:'20:17',desc:'Transferência | Pix | PET CENTER COMERCIO E PARTICIPACOES S/A',amt:126.99,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'PET CENTER COMERCIO E PARTICIPACOES S.A.',meio:'PIX'}
+  {id:'st_6c31801c',date:'2026-11-30',hora:'20:17',desc:'Pró-labore – pet shop',banco:'Transferência | Pix | PET CENTER COMERCIO E PARTICIPACOES S/A',amt:126.99,type:'DEBIT',status_fixo:'conciliado',comp:'2026-11',conta:'Stone',cat:'5.3.2',cli:'PET CENTER COMERCIO E PARTICIPACOES S.A.',meio:'PIX'}
 ];
 
 // Estado
