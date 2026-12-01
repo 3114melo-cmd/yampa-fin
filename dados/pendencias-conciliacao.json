@@ -580,36 +580,8 @@
   "2026-11-25",
   "2026-11-26",
   "2026-11-27",
-  "2026-11-28"
+  "2026-11-28",
+  "2026-11-30"
  ],
- "links_aguardando": {
-  "-P7Yh5yuyU6FW9nzQcF6": {
-   "id": "link_nao_entrou:-P7Yh5yuyU6FW9nzQcF6",
-   "tipo": "link_nao_entrou",
-   "ficha": {
-    "cliente": "Angela",
-    "pedido": 8506,
-    "valor": 330.0,
-    "pag": "Dinheiro + Link",
-    "vendedor": "Soares",
-    "entregador": "Nathan",
-    "rota": "Norte"
-   },
-   "detalhe": "Link de R$ 285,75 (28/11 11:51) não caiu na Stone — pagador: Ângela Maria",
-   "valor": 285.75,
-   "imagem": null,
-   "dia": "2026-11-28",
-   "pedido_k": "-P7XfI7kx7TXeQKFiJOQ",
-   "comp_id": "-P7Yh5yuyU6FW9nzQcF6",
-   "comp_dia": "2026-11-28",
-   "t_comp": 1795877460.0,
-   "com_hora": true,
-   "prazo": 1796029200.0,
-   "foto_valor": 285.75,
-   "nomes": [
-    "Ângela",
-    "Ângela Maria"
-   ]
-  }
- }
+ "links_aguardando": {}
 }
