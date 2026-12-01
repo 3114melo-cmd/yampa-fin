@@ -290,6 +290,11 @@ body,.main,.sb{height:100dvh}
     <span class="sc-txt">Dinheiro Guardado</span>
     <span class="sc-saldo" id="sb-saldo-dg">R$ 0,00</span>
   </div>
+  <div class="sc-live" style="margin-top:6px;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28)" title="Soma de todas as contas: Stone + Caixa + XP + Reserva + Dinheiro Guardado">
+    <div class="sc-dot" style="background:#fff"></div>
+    <span class="sc-txt" style="font-weight:800">TOTAL</span>
+    <span class="sc-saldo" id="sb-saldo-total" style="font-weight:800">R$ 0,00</span>
+  </div>
   <nav class="snav">
     <div class="ng">Controle</div>
     <button class="ni act" id="ni-dash" onclick="go('dash',this)">
@@ -341,7 +346,7 @@ body,.main,.sb{height:100dvh}
   <div class="topbar">
     <div>
       <div class="pt" id="pt">Painel</div>
-      <div class="ps" id="ps">Sicredi Empresas · 04/07/2026</div>
+      <div class="ps" id="ps">Visão geral do negócio</div>
     </div>
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
@@ -4992,6 +4997,9 @@ function updateSaldoBadges(){
   const sg = TX.filter(t=>t.conta==='Dinheiro Guardado'&&(t.status==='conciliado'||t.status==='transferencia'));
   const elG = document.getElementById('sb-saldo-dg');
   if(elG){ elG.textContent = fmtS(calcS(sg)); elG.style.color = calcS(sg)<-0.004?'#f87171':''; }
+  const tot = calcS(sm)+calcS(sd)+calcS(sx)+calcS(sr)+calcS(sg);
+  const elT = document.getElementById('sb-saldo-total');
+  if(elT){ elT.textContent = fmtS(tot); elT.style.color = tot<-0.004?'#f87171':''; }
 }
 
 function updateBadge(){
