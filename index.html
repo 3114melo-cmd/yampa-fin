@@ -346,7 +346,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 30/11 · 19:10
+        Stone · 30/11 · 20:17
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -4615,7 +4615,7 @@ const RAW = [
   {id:'st_78583b5b',date:'2026-11-30',hora:'18:15',desc:'Transferência | Pix | RICHARD EDUARDO GOMES CORTEZ',amt:99.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'RICHARD EDUARDO GOMES CORTEZ',meio:'PIX'},
   {id:'st_677c9ce7',date:'2026-11-30',hora:'18:22',desc:'Transferência | Pix | WINARA GOMES DA SILVA',amt:45.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'WINARA GOMES DA SILVA',meio:'PIX'},
   {id:'st_78076da4',date:'2026-11-30',hora:'18:29',desc:'Pix | Maquininha | WEUDES TEIXEIRA DA ROCHA',amt:34.83,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'WEUDES TEIXEIRA DA ROCHA',meio:'PIX',obs:'Líquido: tarifa de R$ 0,17 abatida'},
-  {id:'st_88761204',date:'2026-11-30',hora:'18:30',desc:'Pagamento | RN TRIBUTACAO ICMS',amt:1368.01,type:'DEBIT',conta:'Stone',cat:'4.1.4',cli:'RN TRIBUTACAO ICMS',meio:'Boleto'},
+  {id:'st_88761204',date:'2026-11-30',hora:'18:30',desc:'REFIS ICMS (SEFAZ/RN) - parcela 1/10',banco:'Pagamento | RN TRIBUTACAO ICMS',amt:1368.01,type:'DEBIT',status_fixo:'conciliado',comp:'2025-12',conta:'Stone',cat:'4.1.4',cli:'RN TRIBUTACAO ICMS',meio:'Boleto'},
   {id:'st_f32e2925',date:'2026-11-30',hora:'18:33',desc:'Pagamento | SUPLEY LAB ALIM SUPL NUT LTDA',amt:5903.47,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA',meio:'Boleto'},
   {id:'st_79549dad',date:'2026-11-30',hora:'18:36',desc:'Antecipação | Recebimento vendas',amt:132.36,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_162b6da5',date:'2026-11-30',hora:'18:40',desc:'Pix | Maquininha | Iago Caetano de Lima',amt:199.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Iago Caetano de Lima',meio:'PIX',obs:'Líquido: tarifa de R$ 1,00 abatida'},
@@ -4629,7 +4629,12 @@ const RAW = [
   {id:'xp_ac81b1bc',date:'2026-11-30',hora:'14:46',desc:'Pix recebido de Jose Maria Vieira de Brito Filho',amt:12.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'JOSE MARIA VIEIRA DE BRITO FILHO',meio:'PIX'},
   {id:'xp_5b61dc09',date:'2026-11-30',hora:'17:45',desc:'Pix recebido de Ivonize Januario Barbosa',amt:8.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'Ivonize Januario Barbosa',meio:'PIX'},
   {id:'pb_2340bd34',date:'2026-11-30',hora:'12:57',desc:'Vendas - Disponivel DEBITO MASTERCARD',amt:9.76,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'},
-  {id:'cx_20261130_entrada_2310',date:'2026-11-30',hora:'21:42',desc:'Vendas em espécie (dinheiro no caixa)',amt:2310.0,type:'CREDIT',conta:'Caixa (Dinheiro)',cat:'3.1.8',cli:'Vendas no balcão',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-11',obs:'Entrada em espécie informada pelo Felipe em 30/11/2026'}
+  {id:'cx_20261130_entrada_2310',date:'2026-11-30',hora:'21:42',desc:'Vendas em espécie (dinheiro no caixa)',amt:2310.0,type:'CREDIT',conta:'Caixa (Dinheiro)',cat:'3.1.8',cli:'Vendas no balcão',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-11',obs:'Entrada em espécie informada pelo Felipe em 30/11/2026'},
+  // SYNC 30/11/2026 21:44
+  {id:'st_d6c656f6',date:'2026-11-30',hora:'19:42',desc:'Transferência | Pix | DHFIT NUTRICAO ESPORTIVA LTDA',amt:112.04,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'DHFIT NUTRICAO ESPORTIVA LTDA',meio:'PIX'},
+  {id:'st_4d509c98',date:'2026-11-30',hora:'19:48',desc:'Pagamento | DARF/DARF-SIMPLES 0385',amt:381.41,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'DARF/DARF-SIMPLES 0385',meio:'Boleto'},
+  {id:'st_668d2b4d',date:'2026-11-30',hora:'20:17',desc:'Pix | Maquininha | MOSEIS FAUSTO DA SILVA JERONIMO',amt:89.55,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'MOSEIS FAUSTO DA SILVA JERONIMO',meio:'PIX',obs:'Líquido: tarifa de R$ 0,45 abatida'},
+  {id:'st_6c31801c',date:'2026-11-30',hora:'20:17',desc:'Transferência | Pix | PET CENTER COMERCIO E PARTICIPACOES S/A',amt:126.99,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'PET CENTER COMERCIO E PARTICIPACOES S.A.',meio:'PIX'}
 ];
 
 // Estado
@@ -4757,6 +4762,7 @@ const BAIXAS_PREV = {
   'pv_97085b6c': ['2026-11-16','st_dda927f7','Boleto Dr Peanut parc. 2/6 pago 16/11'],
   'df_beb2ba83': ['2026-11-16','st_68bfa432','Advogado parc. 2/16 pago por Pix 16/11'],
   'pvc_uniao_02': ['2026-11-16','st_1ce1fee1','Pix Biodis R$ 500 em 17/11'],
+  'pvrefis_202611_01': ['2026-11-30','st_88761204','Boleto REFIS ICMS R$ 1.368,01 pago 30/11 18:30'],
   'pv_259412b7': ['2026-11-28','st_605e4f90','Boleto Rainha/Bodyaction R$ 5.302,88 em 28/11 (5.229,68 + 73,20 juros)'],
   'pvc_canibal_09': ['2026-11-27','st_c1ed16e8','Pix Canibal R$ 2.886,61 em 27/11 17:54'],
   'pvs_valdir_adi_20261115': ['2026-11-16','st_6669bf9b','Adiantamento Valdir: R$ 25 espécie + R$ 623 Pix'],
@@ -7847,7 +7853,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:1807.84, em:'30/11/2026 19:22'}, XP:{valor:62.02, em:'30/11/2026 19:22'}, 'Reserva de Emergência':{valor:150.76, em:'30/11/2026 19:22'}};
+const SALDO_BANCO = {Stone:{valor:1501.03, em:'30/11/2026 21:44'}, XP:{valor:62.02, em:'30/11/2026 21:44'}, 'Reserva de Emergência':{valor:150.76, em:'30/11/2026 21:44'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
