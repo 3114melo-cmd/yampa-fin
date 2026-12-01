@@ -6903,7 +6903,7 @@ function renderJour(){
       && (f.modo==='hoje' ? t.date===HOJE_SISTEMA : f.modo==='atrasados' ? t.date<HOJE_SISTEMA : t.date<=HOJE_SISTEMA));
   }
   if(window._jourCompFiltro){
-    txData = TX.filter(t=>t.comp===window._jourCompFiltro && (!window._jourCompCats || window._jourCompCats.includes(t.cat)) && t.status!=='ignorado' && t.status!=='transferencia' && (window._dreBase!=='realizado' || t.status==='conciliado'));
+    txData = TX.filter(t=>t.comp===window._jourCompFiltro && (!window._jourCompCats || window._jourCompCats.includes(t.cat)) && t.status!=='ignorado' && t.status!=='transferencia' && (window._dreBase!=='realizado' || t.status==='conciliado' || ((t.cat==='4.1.4' || t.cat==='4.4.2' || t.dre) && t.previsto)));
   }
   const filtroContaJour = window._jourConta || 'todas';
   if(filtroContaJour!=='todas') txData = txData.filter(t=>t.conta===filtroContaJour);
