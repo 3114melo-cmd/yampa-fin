@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 01/12 · 19:11
+        Stone · 02/12 · 03:17
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -4741,7 +4741,12 @@ const RAW = [
   {id:'cx_20261201_forn_dt',date:'2026-12-01',hora:'19:36',desc:'Compra de mercadorias (fornecedor DT Suplementos)',amt:2000.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'4.2.1',cli:'D T SUPLEMENTOS DISTRIBUIDORA LTDA',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12',obs:'Pago em espécie — informado pelo Felipe em 01/12/2026'},
   {id:'cx_20261201_alim_nathan',date:'2026-12-01',hora:'19:36',desc:'Alimentação motoboy – Nathan',amt:400.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.13',cli:'Nathan',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12',obs:'Parcela 4/4 da alimentação dos motoboys, paga em espécie'},
   {id:'cx_20261201_alim_rodrigo',date:'2026-12-01',hora:'19:36',desc:'Alimentação motoboy – Rodrigo',amt:400.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.13',cli:'Rodrigo',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12',obs:'Parcela 4/4 da alimentação dos motoboys, paga em espécie'},
-  {id:'cx_20261201_microondas',date:'2026-12-01',hora:'19:36',desc:'Venda de um micro-ondas',amt:50.0,type:'CREDIT',conta:'Caixa (Dinheiro)',cat:'7.1.99',cli:'Venda de bem da loja',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12',obs:'Entrada não operacional — informado pelo Felipe em 01/12/2026'}
+  {id:'cx_20261201_microondas',date:'2026-12-01',hora:'19:36',desc:'Venda de um micro-ondas',amt:50.0,type:'CREDIT',conta:'Caixa (Dinheiro)',cat:'7.1.99',cli:'Venda de bem da loja',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12',obs:'Entrada não operacional — informado pelo Felipe em 01/12/2026'},
+  // SYNC 02/12/2026 11:10
+  {id:'st_82899850',date:'2026-12-01',hora:'19:55',desc:'Antecipação | Recebimento vendas',amt:279.1,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_af24d513',date:'2026-12-01',hora:'20:43',desc:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',amt:200.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX'},
+  {id:'st_25dadc66',date:'2026-12-01',hora:'22:17',desc:'Transferência | Pix | Joao Maria Moura De Melo Elias',amt:95.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Joao Maria Moura De Melo Elias',meio:'PIX'},
+  {id:'st_450be4d6',date:'2026-12-02',hora:'03:17',desc:'Antecipação | Crédito | Recebimento vendas',amt:183.51,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'}
 ];
 
 // Estado
@@ -7970,7 +7975,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:1193.7, em:'02/12/2026 07:22'}, XP:{valor:200.02, em:'02/12/2026 07:22'}, 'Reserva de Emergência':{valor:468.55, em:'02/12/2026 07:22'}};
+const SALDO_BANCO = {Stone:{valor:1193.7, em:'02/12/2026 11:10'}, XP:{valor:200.02, em:'02/12/2026 07:22'}, 'Reserva de Emergência':{valor:468.55, em:'02/12/2026 07:22'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
