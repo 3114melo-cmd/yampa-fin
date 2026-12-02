@@ -53,6 +53,58 @@
     "Pablo Santos da Cruz",
     "Pablo"
    ]
+  },
+  "sem_comprovante:-P7nKeXfoujMNAiNk3sQ": {
+   "id": "sem_comprovante:-P7nKeXfoujMNAiNk3sQ",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Rafael",
+    "pedido": 8700,
+    "valor": 139.9,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Soares",
+    "entregador": "Nathan",
+    "rota": "Norte"
+   },
+   "detalhe": "",
+   "valor": 139.9,
+   "imagem": null,
+   "dia": "2026-12-01",
+   "pedido_k": "-P7nKeXfoujMNAiNk3sQ",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Rafael"
+   ]
+  },
+  "cartao_nao_entrou:-P7mzhkwhPwZvUmqmTe3": {
+   "id": "cartao_nao_entrou:-P7mzhkwhPwZvUmqmTe3",
+   "tipo": "cartao_nao_entrou",
+   "ficha": {
+    "cliente": "Kel",
+    "pedido": 8644,
+    "valor": 245.0,
+    "pag": "PIX Pago ✅ + Cartão 3x",
+    "vendedor": "Renato",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "Crédito de R$ 115,00 3x (01/12 12:19) não caiu na Stone",
+   "valor": 115.0,
+   "imagem": null,
+   "dia": "2026-12-01",
+   "pedido_k": "-P7laTup6smbu7z2WQ23",
+   "comp_id": "-P7mzhkwhPwZvUmqmTe3",
+   "comp_dia": "2026-12-01",
+   "t_comp": 1796138340.0,
+   "foto_valor": 115.0,
+   "nomes": [
+    "Kel",
+    "KEL",
+    "Kel"
+   ]
   }
  },
  "resolvidas": [
@@ -581,7 +633,8 @@
   "2026-11-26",
   "2026-11-27",
   "2026-11-28",
-  "2026-11-30"
+  "2026-11-30",
+  "2026-12-01"
  ],
  "links_aguardando": {}
 }
