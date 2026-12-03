@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 02/12 · 19:16
+        Stone · 03/12 · 00:20
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -372,7 +372,7 @@ body,.main,.sb{height:100dvh}
         <div class="tipo-b" onclick="selTipo(this,'transf')"><div class="tipo-ic">🔄</div><div class="tipo-lb">Transferência</div></div>
       </div>
       <div class="fr fr2">
-        <div class="fg"><label>Data</label><input type="date" id="m-data" value="2026-12-02"></div>
+        <div class="fg"><label>Data</label><input type="date" id="m-data" value="2026-12-03"></div>
         <div class="fg"><label>Valor (R$)</label><input type="number" id="m-valor" placeholder="0,00" step="0.01" min="0"></div>
       </div>
       <div class="fr fr2" id="m-conta-row">
@@ -4828,7 +4828,12 @@ const RAW = [
   {id:'pb_4ccf6921',date:'2026-12-02',hora:'01:58',desc:'Vendas - Disponivel PIX',amt:4.95,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
   {id:'pb_45154d7d',date:'2026-12-02',hora:'05:42',desc:'Vendas - Disponivel DEBITO ELO',amt:4.85,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'},
   {id:'pb_400b7068',date:'2026-12-02',hora:'05:54',desc:'Vendas - Disponivel DEBITO MASTERCARD',amt:7.32,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'},
-  {id:'pb_5ed6f94c',date:'2026-12-02',hora:'07:58',desc:'Vendas - Disponivel PIX',amt:4.95,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'}
+  {id:'pb_5ed6f94c',date:'2026-12-02',hora:'07:58',desc:'Vendas - Disponivel PIX',amt:4.95,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
+  // SYNC 03/12/2026 07:22
+  {id:'st_668b5b62',date:'2026-12-02',hora:'19:32',desc:'Pix | Maquininha | RAFAEL COSTA DO NASCIMENTO',amt:59.7,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'074.678.274-82',meio:'PIX',obs:'Líquido: tarifa de R$ 0,30 abatida'},
+  {id:'st_9b87cf12',date:'2026-12-02',hora:'19:47',desc:'Pix | Maquininha | ADRIANO GONZAGA GOMES',amt:64.68,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'103.582.584-80',meio:'PIX',obs:'Líquido: tarifa de R$ 0,32 abatida'},
+  {id:'st_13b6f2b6',date:'2026-12-02',hora:'20:09',desc:'Transferência | Pix | Leandro Cosmo Silva',amt:49.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'065.455.924-40',meio:'PIX'},
+  {id:'st_7c8df4c8',date:'2026-12-03',hora:'00:20',desc:'Transferência | Pix | Joao Maria Moura De Melo Elias',amt:55.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'108.416.134-60',meio:'PIX'}
 ];
 
 // Estado
@@ -5843,7 +5848,7 @@ let _catPickerTxId = null;
 
 function abrirFiltroData(ev){
   ev.stopPropagation();
-  const hoje = '2026-12-02';
+  const hoje = '2026-12-03';
   const existente = document.getElementById('filtro-popover');
   if(existente) existente.remove();
   const rect = ev.target.getBoundingClientRect();
@@ -6424,7 +6429,7 @@ function aplicarFiltroColuna(campo){
 // ════════════════════════════════
 // STATUS GLOBAL + ORIGEM + CENTRO CUSTO (helpers globais)
 // ════════════════════════════════
-const HOJE_SISTEMA = '2026-12-02';
+const HOJE_SISTEMA = '2026-12-03';
 
 function getStatusTx(t){
   if(t.status==='conciliado') return 'realizado';
@@ -7078,7 +7083,7 @@ function renderJour(){
   const cfMes = window._cfFiltroMes;
   const cfCats = window._cfFiltroCats;
   const cfTipo = window._cfFiltroTipo;
-  const hoje = '2026-12-02';
+  const hoje = '2026-12-03';
 
   let txData;
   if(cfMes){
@@ -8057,7 +8062,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:547.75, em:'02/12/2026 19:21'}, XP:{valor:90.52, em:'02/12/2026 19:21'}, 'Reserva de Emergência':{valor:490.62, em:'02/12/2026 19:21'}};
+const SALDO_BANCO = {Stone:{valor:667.03, em:'03/12/2026 07:22'}, XP:{valor:90.52, em:'03/12/2026 07:22'}, 'Reserva de Emergência':{valor:490.62, em:'03/12/2026 07:22'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
