@@ -78,33 +78,6 @@
    "nomes": [
     "Rafael"
    ]
-  },
-  "cartao_nao_entrou:-P7mzhkwhPwZvUmqmTe3": {
-   "id": "cartao_nao_entrou:-P7mzhkwhPwZvUmqmTe3",
-   "tipo": "cartao_nao_entrou",
-   "ficha": {
-    "cliente": "Kel",
-    "pedido": 8644,
-    "valor": 245.0,
-    "pag": "PIX Pago ✅ + Cartão 3x",
-    "vendedor": "Renato",
-    "entregador": "Rodrigo",
-    "rota": "Sul"
-   },
-   "detalhe": "Crédito de R$ 115,00 3x (01/12 12:19) não caiu na Stone",
-   "valor": 115.0,
-   "imagem": null,
-   "dia": "2026-12-01",
-   "pedido_k": "-P7laTup6smbu7z2WQ23",
-   "comp_id": "-P7mzhkwhPwZvUmqmTe3",
-   "comp_dia": "2026-12-01",
-   "t_comp": 1796138340.0,
-   "foto_valor": 115.0,
-   "nomes": [
-    "Kel",
-    "KEL",
-    "Kel"
-   ]
   }
  },
  "resolvidas": [
@@ -611,6 +584,35 @@
    ],
    "resolvido_em": "2026-11-27",
    "motivo": "Felipe enviou o comprovante: PIX R$ 85,00 de Jessica Maria Silva em 26/11 16:45, caiu na Stone 26/11 16:45:47"
+  },
+  {
+   "id": "cartao_nao_entrou:-P7mzhkwhPwZvUmqmTe3",
+   "tipo": "cartao_nao_entrou",
+   "ficha": {
+    "cliente": "Kel",
+    "pedido": 8644,
+    "valor": 245.0,
+    "pag": "PIX Pago ✅ + Cartão 3x",
+    "vendedor": "Renato",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "Crédito de R$ 115,00 3x (01/12 12:19) não caiu na Stone",
+   "valor": 115.0,
+   "imagem": null,
+   "dia": "2026-12-01",
+   "pedido_k": "-P7laTup6smbu7z2WQ23",
+   "comp_id": "-P7mzhkwhPwZvUmqmTe3",
+   "comp_dia": "2026-12-01",
+   "t_comp": 1796138340.0,
+   "foto_valor": 115.0,
+   "nomes": [
+    "Kel",
+    "KEL",
+    "Kel"
+   ],
+   "resolvido_em": "2026-12-02",
+   "motivo": "cartão caiu na Stone (01/12 12:37, R$ 233,09)"
   }
  ],
  "enviados": [
@@ -634,7 +636,8 @@
   "2026-11-27",
   "2026-11-28",
   "2026-11-30",
-  "2026-12-01"
+  "2026-12-01",
+  "2026-12-02"
  ],
  "links_aguardando": {}
 }
