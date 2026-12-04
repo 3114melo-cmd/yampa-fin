@@ -8321,7 +8321,7 @@ function renderMetas(){
       const a = real(c.code), pv = prev(c.code), m = metaDe(c.code)||0, nota = notaMeta(c.code);
       // ao passar o mouse no Previsto: lista do que compõe o valor do mês
       const itens = TX.filter(t=>casa(t,c.code) && t.status!=='ignorado' && t.status!=='transferencia').sort((x,y)=>x.date.localeCompare(y.date));
-      const dicaPv = itens.length ? itens.map(t=>t.date.slice(8,10)+'/'+t.date.slice(5,7)+'  '+(t.status==='conciliado'?'✓ ':'· ')+t.desc+' — '+fmtR(t.amt)).join('\n') : '';
+      const dicaPv = itens.length ? itens.map(t=>'📅 '+t.date.slice(8,10)+'/'+t.date.slice(5,7)+(t.status==='conciliado'?'  ✓ pago':'  · a pagar')+'\n'+t.desc+'\n'+fmtR(t.amt)).join('\n────────────\n')+'\n════════════\nTOTAL: '+fmtR(itens.reduce((x,t)=>x+(t.type==='DEBIT'?t.amt:-t.amt),0)) : '';
       linhas += `<tr><td style="padding:8px 10px 8px 26px;color:var(--txt)">${c.nome}</td>
         <td class="n rl">${a?fmtR(a):'<span style="color:var(--tx3)">—</span>'}</td>
         <td class="n pv" ${dicaPv?`title="${_escAttr(dicaPv)}" style="cursor:help;text-decoration:underline dotted;text-underline-offset:3px"`:''}>${pv?fmtR(pv):'<span style="color:var(--tx3)">—</span>'}</td>
