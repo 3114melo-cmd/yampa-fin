@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 04/12 · 19:19
+        Stone · 04/12 · 19:58
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -4996,7 +4996,10 @@ const RAW = [
   {id:'pb_392ac4b8',date:'2026-12-04',hora:'11:31',desc:'Vendas - Disponivel PIX',amt:4.95,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
   {id:'pv_balcao_rafael',date:'2026-12-04',hora:'--:--',desc:'Pagamento do balcão – Rafael',amt:1000.0,type:'DEBIT',conta:'Stone',cat:'7.2.99',cli:'Rafael (balcão)',meio:'PIX',previsto:true,comp:'2026-12',obs:'Provisionado a pedido do Felipe em 04/12/2026 — outras saídas não operacionais'},
   {id:'cx_20261204_prolabore_090',date:'2026-12-04',hora:'20:02',desc:'Pró-labore',amt:90.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.2',cli:'Felipe',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12',obs:'Pró-labore em espécie informado pelo Felipe em 04/12/2026'},
-  {id:'cx_20261204_sal_rodrigo',date:'2026-12-04',hora:'20:22',desc:'Salário – Rodrigo (saldo de novembro)',amt:1296.8,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.1',cli:'Rodrigo',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-11',obs:'Pago em espécie — informado pelo Felipe em 04/12/2026 (previsão era 07/12)'}
+  {id:'cx_20261204_sal_rodrigo',date:'2026-12-04',hora:'20:22',desc:'Salário – Rodrigo (saldo de novembro)',amt:1296.8,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.1',cli:'Rodrigo',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-11',obs:'Pago em espécie — informado pelo Felipe em 04/12/2026 (previsão era 07/12)'},
+  // SYNC 04/12/2026 20:26
+  {id:'st_31d8efaf',date:'2026-12-04',hora:'19:52',desc:'Pix | Maquininha | JOAO HENRIQUE SILVA FERREIRA',amt:99.41,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'JOAO HENRIQUE SILVA FERREIRA',meio:'PIX',obs:'Líquido: tarifa de R$ 0,49 abatida'},
+  {id:'st_5903ac28',date:'2026-12-04',hora:'19:58',desc:'Pix | Maquininha | Gregory Macrym Ribeiro Mafra',amt:44.78,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Gregory Macrym Ribeiro Mafra',meio:'PIX',obs:'Líquido: tarifa de R$ 0,22 abatida'}
 ];
 
 // Estado
@@ -8233,7 +8236,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:797.69, em:'04/12/2026 19:21'}, XP:{valor:65.02, em:'04/12/2026 19:21'}, 'Reserva de Emergência':{valor:545.07, em:'04/12/2026 19:21'}};
+const SALDO_BANCO = {Stone:{valor:941.88, em:'04/12/2026 20:26'}, XP:{valor:65.02, em:'04/12/2026 20:26'}, 'Reserva de Emergência':{valor:545.07, em:'04/12/2026 20:26'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
