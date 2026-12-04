@@ -8274,15 +8274,15 @@ function renderMetas(){
     const S = subs(g); if(!S.length) return;
     const gA = real(g.code), gP = prev(g.code); const gM = S.reduce((s,c)=>s+(metaDe(c.code)||0),0);
     totA += gA; totP += gP; totM += gM;
-    linhas += `<tr style="background:var(--sur2)"><td style="font-weight:700;padding:9px 12px">${g.nome}</td>
+    linhas += `<tr style="background:var(--sur2)"><td style="font-weight:800;padding:10px 10px;font-size:14.5px">${g.nome}</td>
       <td class="n" style="font-weight:700">${fmtR(gA)}</td><td class="n" style="font-weight:700">${fmtR(gP)}</td><td class="n" style="font-weight:700">${gM?fmtR(gM):'—'}</td>
       <td class="n" style="font-weight:700;color:${cor(gP,gM)}">${gM?(gM-gP<0?'−':'')+fmtR(Math.abs(gM-gP)):'—'}</td>
       <td class="n" style="font-weight:700;color:${cor(gP,gM)}">${pctTxt(gP,gM)}${barra(gP,gM)}</td></tr>`;
     S.forEach(c=>{
       const a = real(c.code), pv = prev(c.code), m = metaDe(c.code)||0;
-      linhas += `<tr><td style="padding:7px 12px 7px 28px;color:var(--tx2)">${c.nome}</td>
-        <td class="n">${a?fmtR(a):'—'}</td>
-        <td class="n" style="color:var(--tx2)">${pv?fmtR(pv):'—'}</td>
+      linhas += `<tr><td style="padding:8px 10px 8px 26px;color:var(--txt)">${c.nome}</td>
+        <td class="n rl">${a?fmtR(a):'<span style="color:var(--tx3)">—</span>'}</td>
+        <td class="n pv">${pv?fmtR(pv):'<span style="color:var(--tx3)">—</span>'}</td>
         <td class="n"><input type="text" inputmode="decimal" value="${m?m.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''}" placeholder="definir meta"
           onchange="salvarMeta('${c.code}',this.value)" onkeydown="if(event.key==='Enter')this.blur()"
           style="width:120px;text-align:right;padding:5px 8px;border:1px solid var(--bor);border-radius:6px;background:var(--sur);color:var(--txt);font:inherit"></td>
@@ -8298,9 +8298,9 @@ function renderMetas(){
       <select onchange="metasMudarMes(this.value)" style="padding:6px 10px;border:1px solid var(--bor);border-radius:8px;background:var(--sur);color:var(--txt);font:inherit">
         ${opcoes.map(c=>`<option value="${c}" ${c===mes?'selected':''}>${lbl(c)}</option>`).join('')}</select>
     </div>
-    <style>.mt .n{text-align:right;padding:7px 10px;white-space:nowrap}.mt tbody td{border-bottom:1px solid var(--bor)}</style><div style="overflow-x:auto"><table class="mt" style="width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums">
+    <style>.mt{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;max-width:920px;width:100%}.mt .n{text-align:right;padding:8px 10px;white-space:nowrap;width:118px}.mt th{position:sticky;top:0;background:var(--sur);z-index:1;border-bottom:2px solid var(--bor)}.mt tbody td{border-bottom:1px solid var(--bor)}.mt tbody tr:hover td{background:rgba(37,99,235,.05)}.mt .rl{font-weight:600;color:var(--txt)}.mt .pv{color:var(--tx2)}.mt input{width:104px!important;font-weight:600}.mt input:focus{outline:2px solid var(--acc,#2563eb);border-color:transparent}</style><div style="overflow-x:auto"><table class="mt">
       <thead><tr style="text-align:left;color:var(--tx3);font-size:11px;text-transform:uppercase;letter-spacing:.04em">
-        <th style="padding:8px 12px">Categoria</th><th class="n" style="padding:8px">Realizado</th><th class="n" style="padding:8px">Previsto</th><th class="n" style="padding:8px">Meta</th><th class="n" style="padding:8px">Sobra / Estouro</th><th class="n" style="padding:8px;width:110px">% da meta</th></tr></thead>
+        <th style="padding:8px 12px">Categoria</th><th class="n" style="padding:8px">Realizado</th><th class="n" style="padding:8px">Previsto</th><th class="n" style="padding:8px">Meta</th><th class="n" style="padding:8px">Sobra / Estouro</th><th class="n" style="padding:8px;width:96px">% da meta</th></tr></thead>
       <tbody>${linhas}</tbody>
       <tfoot><tr style="border-top:2px solid var(--bor)"><td style="font-weight:800;padding:10px 12px">TOTAL DESPESAS</td>
         <td class="n" style="font-weight:800">${fmtR(totA)}</td><td class="n" style="font-weight:800">${fmtR(totP)}</td><td class="n" style="font-weight:800">${totM?fmtR(totM):'—'}</td>
