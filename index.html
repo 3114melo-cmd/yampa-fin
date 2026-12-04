@@ -8265,6 +8265,33 @@ function salvarMeta(cat, txt){
   render();
 }
 function metaDe(cat){ return METAS[cat.replace(/\./g,'_')]; }
+function notaMeta(cat){ return METAS['nota_'+cat.replace(/\./g,'_')]||''; }
+function _salvarMetasNuvem(){
+  try{ localStorage.setItem('yf_metas', JSON.stringify(METAS)); }catch(e){}
+  fetch(METAS_URL,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.keys(METAS).length?METAS:null)}).catch(()=>{});
+}
+// Nota da meta (o que é cada gasto) — editável, aparece ao passar o mouse
+function editarNotaMeta(cat, nome){
+  document.getElementById('nota-meta-pop')?.remove();
+  const d = document.createElement('div'); d.id='nota-meta-pop';
+  d.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:9999;display:flex;align-items:center;justify-content:center';
+  d.innerHTML = `<div style="background:var(--sur);border:1px solid var(--bor);border-radius:12px;padding:16px;width:min(440px,92vw);box-shadow:0 10px 30px rgba(0,0,0,.25)">
+    <div style="font-weight:700;margin-bottom:4px">📝 ${nome}</div>
+    <div style="font-size:12px;color:var(--tx3);margin-bottom:8px">Descreva o que é cada gasto desta meta (um por linha). Aparece ao passar o mouse.</div>
+    <textarea id="nota-meta-txt" rows="9" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--bor);border-radius:8px;background:var(--sur2);color:var(--txt);font:13px/1.45 inherit;resize:vertical"></textarea>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+      <button onclick="document.getElementById('nota-meta-pop').remove()" style="padding:7px 14px;border:1px solid var(--bor);border-radius:8px;background:var(--sur);color:var(--txt);cursor:pointer">Cancelar</button>
+      <button id="nota-meta-ok" style="padding:7px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer">Salvar</button></div></div>`;
+  document.body.appendChild(d);
+  const ta = document.getElementById('nota-meta-txt'); ta.value = notaMeta(cat); ta.focus();
+  d.addEventListener('click', e=>{ if(e.target===d) d.remove(); });
+  document.getElementById('nota-meta-ok').onclick = ()=>{
+    const k='nota_'+cat.replace(/\./g,'_'); const v=ta.value.trim();
+    if(v) METAS[k]=v; else delete METAS[k];
+    _salvarMetasNuvem(); d.remove(); render();
+  };
+}
+const _escAttr = t => String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function metasMudarMes(v){ window._metaMes = v; render(); }
 function renderMetas(){
   const mes = window._metaMes || HOJE_SISTEMA.substring(0,7);
@@ -8291,13 +8318,17 @@ function renderMetas(){
       <td class="n" style="font-weight:700;color:${cor(gP,gM)}">${gM?(gM-gP<0?'−':'')+fmtR(Math.abs(gM-gP)):'—'}</td>
       <td class="n" style="font-weight:700;color:${cor(gP,gM)}">${pctTxt(gP,gM)}${barra(gP,gM)}</td></tr>`;
     S.forEach(c=>{
-      const a = real(c.code), pv = prev(c.code), m = metaDe(c.code)||0;
+      const a = real(c.code), pv = prev(c.code), m = metaDe(c.code)||0, nota = notaMeta(c.code);
+      // ao passar o mouse no Previsto: lista do que compõe o valor do mês
+      const itens = TX.filter(t=>casa(t,c.code) && t.status!=='ignorado' && t.status!=='transferencia').sort((x,y)=>x.date.localeCompare(y.date));
+      const dicaPv = itens.length ? itens.map(t=>t.date.slice(8,10)+'/'+t.date.slice(5,7)+'  '+(t.status==='conciliado'?'✓ ':'· ')+t.desc+' — '+fmtR(t.amt)).join('\n') : '';
       linhas += `<tr><td style="padding:8px 10px 8px 26px;color:var(--txt)">${c.nome}</td>
         <td class="n rl">${a?fmtR(a):'<span style="color:var(--tx3)">—</span>'}</td>
-        <td class="n pv">${pv?fmtR(pv):'<span style="color:var(--tx3)">—</span>'}</td>
+        <td class="n pv" ${dicaPv?`title="${_escAttr(dicaPv)}" style="cursor:help;text-decoration:underline dotted;text-underline-offset:3px"`:''}>${pv?fmtR(pv):'<span style="color:var(--tx3)">—</span>'}</td>
         <td class="n"><input type="text" inputmode="decimal" value="${m?m.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''}" placeholder="definir meta"
           onchange="salvarMeta('${c.code}',this.value)" onkeydown="if(event.key==='Enter')this.blur()"
-          style="width:120px;text-align:right;padding:5px 8px;border:1px solid var(--bor);border-radius:6px;background:var(--sur);color:var(--txt);font:inherit"></td>
+          style="width:120px;text-align:right;padding:5px 8px;border:1px solid ${nota?'#f59e0b':'var(--bor)'};border-radius:6px;background:${nota?'rgba(245,158,11,.08)':'var(--sur)'};color:var(--txt);font:inherit" ${nota?`title="${_escAttr(nota)}"`:''}>
+          <span onclick="editarNotaMeta('${c.code}','${c.nome.replace(/'/g,"\\'")}')" title="${nota?_escAttr(nota)+'\n\n(clique para editar)':'Adicionar descrição do que é cada gasto'}" style="cursor:pointer;margin-left:4px;font-size:14px;opacity:${nota?1:.35}">📝</span></td>
         <td class="n" style="color:${cor(pv,m)}">${m?(m-pv<0?'−':'')+fmtR(Math.abs(m-pv)):'—'}</td>
         <td class="n" style="color:${cor(pv,m)}">${pctTxt(pv,m)}${barra(pv,m)}</td></tr>`;
     });
@@ -8306,7 +8337,7 @@ function renderMetas(){
   return `<div class="gc" style="padding:16px 18px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
       <div><div style="font-size:15px;font-weight:700">Metas de despesas fixas</div>
-        <div style="font-size:12px;color:var(--tx3)">Mesmo critério do Fluxo de Caixa (data do pagamento). Realizado = já pago · Previsto = tudo do mês (pago + a pagar). Digite a meta e aperte Enter — fica salva para todos os meses.</div></div>
+        <div style="font-size:12px;color:var(--tx3)">Mesmo critério do Fluxo de Caixa (data do pagamento). Realizado = já pago · Previsto = tudo do mês (pago + a pagar). Digite a meta e aperte Enter — fica salva para todos os meses. 📝 = descrição do que é cada gasto (passe o mouse para ver, clique para editar). Passe o mouse no Previsto para ver os lançamentos.</div></div>
       <select onchange="metasMudarMes(this.value)" style="padding:6px 10px;border:1px solid var(--bor);border-radius:8px;background:var(--sur);color:var(--txt);font:inherit">
         ${opcoes.map(c=>`<option value="${c}" ${c===mes?'selected':''}>${lbl(c)}</option>`).join('')}</select>
     </div>
