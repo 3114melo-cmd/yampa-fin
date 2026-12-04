@@ -78,6 +78,32 @@
    "nomes": [
     "Rafael"
    ]
+  },
+  "valor_difere:-P7quaCtcSPCg08arr_G": {
+   "id": "valor_difere:-P7quaCtcSPCg08arr_G",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Andrezza",
+    "pedido": 8727,
+    "valor": 55.0,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Renato",
+    "entregador": "Nathan",
+    "rota": "Sul"
+   },
+   "detalhe": "Comprovante mostra R$ 60,00\nMas o pedido foi lançado R$ 55,00 (verificar)",
+   "valor": 5.0,
+   "imagem": null,
+   "dia": "2026-12-03",
+   "pedido_k": "-P7quaCtcSPCg08arr_G",
+   "comp_id": "-P7skRvW9YWs_nK4FBm7",
+   "comp_dia": "2026-12-02",
+   "t_comp": 1796248555.79,
+   "foto_valor": 60.0,
+   "nomes": [
+    "Alessandro Gregório",
+    "Andrezza"
+   ]
   }
  },
  "resolvidas": [
@@ -637,7 +663,8 @@
   "2026-11-28",
   "2026-11-30",
   "2026-12-01",
-  "2026-12-02"
+  "2026-12-02",
+  "2026-12-03"
  ],
  "links_aguardando": {}
 }
