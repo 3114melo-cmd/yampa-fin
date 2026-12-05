@@ -8395,10 +8395,8 @@ function renderMetas(){
   // Realizado = já pago (conciliado); Previsto = tudo do mês (pago + a pagar), igual ao "Esperado" do fluxo.
   const casa = (t,code) => t.date.startsWith(mes) && (t.cat===code || String(t.cat).indexOf(code+'.')===0);
   const soma = (code, soReal) => TX.filter(t=>casa(t,code) && (soReal ? t.status==='conciliado' : (t.status!=='ignorado' && t.status!=='transferencia'))).reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
-  // Realizado = REGIME DA DRE (competência, igual à DRE: fixos no lugar dos pagamentos, previstos de comissão/ICMS/dre:true)
-  const _bk = window._dreBase; window._dreBase='realizado';
-  const baseDRE = dreBaseComFixas(mes.slice(0,4), mes).filter(t=>!dreExcluido(t));
-  window._dreBase = _bk;
+  // Realizado = competência do mês (regime da DRE), mas SÓ o que já foi PAGO (conciliado) — sem valores fixos da DRE e sem previsões (Felipe 04/12)
+  const baseDRE = TX.filter(t=>t.comp===mes && t.status==='conciliado' && !t.previsto && !dreExcluido(t));
   const real = code => baseDRE.filter(t=>t.cat===code || String(t.cat).indexOf(code+'.')===0).reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
   const prev = code => soma(code,false);
   const grupos = CATS.filter(c=>c.nivel===2 && c.code.indexOf('5.')===0);
@@ -8460,7 +8458,7 @@ function renderMetas(){
   return `<div class="gc" style="padding:16px 18px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
       <div><div style="font-size:15px;font-weight:700">Metas de despesas fixas</div>
-        <div style="font-size:12px;color:var(--tx3)">Realizado = regime da DRE (competência do mês, mesmo valor da DRE) · Previsto = critério do Fluxo de Caixa (data do pagamento: tudo do mês, pago + a pagar). Digite a meta e aperte Enter — fica salva para todos os meses. 📝 = descrição do que é cada gasto (passe o mouse para ver, clique para editar). Passe o mouse no Previsto para ver os lançamentos.</div></div>
+        <div style="font-size:12px;color:var(--tx3)">Realizado = só o que já foi PAGO, pela competência do mês (regime da DRE) · Previsto = critério do Fluxo de Caixa (data do pagamento: tudo do mês, pago + a pagar). Digite a meta e aperte Enter — fica salva para todos os meses. 📝 = descrição do que é cada gasto (passe o mouse para ver, clique para editar). Passe o mouse no Previsto para ver os lançamentos.</div></div>
       <select onchange="metasMudarMes(this.value)" style="padding:6px 10px;border:1px solid var(--bor);border-radius:8px;background:var(--sur);color:var(--txt);font:inherit">
         ${opcoes.map(c=>`<option value="${c}" ${c===mes?'selected':''}>${lbl(c)}</option>`).join('')}</select>
     </div>
