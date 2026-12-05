@@ -8412,7 +8412,7 @@ function renderMetas(){
     linhas += `<tr style="background:var(--sur2)"><td style="font-weight:800;padding:10px 10px;font-size:14.5px">${g.nome}</td>
       <td class="n" style="font-weight:700">${fmtR(gA)}</td><td class="n" style="font-weight:700">${fmtR(gP)}</td><td class="n" style="font-weight:700">${gM?fmtR(gM):'—'}</td>
       <td class="n" style="font-weight:700;color:${cor(gP,gM)}">${gM?(gM-gP<0?'−':'')+fmtR(Math.abs(gM-gP)):'—'}</td>
-      <td class="n" style="font-weight:700;color:${cor(gP,gM)}">${pctTxt(gP,gM)}${barra(gP,gM)}</td></tr>`;
+      <td class="n" style="font-weight:700;color:${cor(gA,gM)}">${pctTxt(gA,gM)}${barra(gA,gM)}</td></tr>`;
     S.forEach(c=>{
       const a = real(c.code), pv = prev(c.code), m = metaDe(c.code)||0, nota = notaMeta(c.code);
       // ao passar o mouse no Previsto: lista do que compõe o valor do mês
@@ -8426,7 +8426,7 @@ function renderMetas(){
           style="width:120px;text-align:right;padding:5px 8px;border:1px solid ${nota?'#f59e0b':'var(--bor)'};border-radius:6px;background:${nota?'rgba(245,158,11,.08)':'var(--sur)'};color:var(--txt);font:inherit" ${nota?`title="${_escAttr(nota)}"`:''}>
           <span onclick="editarNotaMeta('${c.code}','${c.nome.replace(/'/g,"\\'")}')" title="${nota?_escAttr(nota)+'\n\n(clique para editar)':'Adicionar descrição do que é cada gasto'}" style="cursor:pointer;margin-left:4px;font-size:14px;opacity:${nota?1:.35}">📝</span></td>
         <td class="n" style="color:${cor(pv,m)}">${m?(m-pv<0?'−':'')+fmtR(Math.abs(m-pv)):'—'}</td>
-        <td class="n" style="color:${cor(pv,m)}">${pctTxt(pv,m)}${barra(pv,m)}</td></tr>`;
+        <td class="n" style="color:${cor(a,m)}">${pctTxt(a,m)}${barra(a,m)}</td></tr>`;
     });
   });
   // Meta = soma das metas das categorias. TETO = limite máximo total digitado pelo Felipe (chave TOTAL_DESP)
@@ -8436,8 +8436,9 @@ function renderMetas(){
       style="width:${w}px;text-align:right;padding:4px 8px;border:1px solid ${teto?'var(--red)':'var(--bor)'};border-radius:6px;background:var(--sur);color:var(--txt);font:inherit;font-weight:700">`;
   const corTeto = !teto ? 'var(--tx3)' : totP<=teto*0.9 ? 'var(--grn)' : totP<=teto ? '#f59e0b' : 'var(--red)';
   const lbl = c => nomesMes[+c.slice(5,7)-1]+'/'+c.slice(0,4);
-  const pctTot = totM ? Math.min(100,Math.round(totP/totM*100)) : 0;
-  const pctTeto = teto ? Math.min(100,Math.round(totP/teto*100)) : 0;
+  const pctTot = totM ? Math.min(100,Math.round(totA/totM*100)) : 0; // barra pelo REALIZADO
+  const pctTeto = teto ? Math.min(100,Math.round(totA/teto*100)) : 0;
+  const corTetoA = !teto ? 'var(--tx3)' : totA<=teto*0.9 ? 'var(--grn)' : totA<=teto ? '#f59e0b' : 'var(--red)';
   const cx = (t,v,c) => `<div><div style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em">${t}</div><div style="font-size:17px;font-weight:800;${c?'color:'+c:''}">${v}</div></div>`;
   const cartaoTotal = `<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:12px 14px;margin-bottom:14px;border:1px solid var(--bor);border-radius:10px;background:var(--sur2);max-width:920px">
       ${cx('Meta (soma das categorias)', totM?fmtR(totM):'—')}
@@ -8446,8 +8447,8 @@ function renderMetas(){
       ${cx('Previsto', fmtR(totP))}
       ${cx(totM && totM-totP<0?'Estouro da meta':'Sobra da meta', totM?fmtR(Math.abs(totM-totP)):'—', cor(totP,totM))}
       ${teto?cx(teto-totP<0?'Passou do teto':'Folga até o teto', fmtR(Math.abs(teto-totP)), corTeto):''}
-      <div style="flex:1;min-width:160px"><div style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em">${teto?pctTeto+'% do teto usado':totM?pctTot+'% da meta usada':'defina as metas'}</div>
-        <div style="height:8px;background:var(--sur);border-radius:4px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${teto?pctTeto:pctTot}%;background:${teto?corTeto:cor(totP,totM)}"></div></div></div>
+      <div style="flex:1;min-width:160px"><div style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em">${teto?pctTeto+'% do teto (realizado)':totM?pctTot+'% da meta (realizado)':'defina as metas'}</div>
+        <div style="height:8px;background:var(--sur);border-radius:4px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${teto?pctTeto:pctTot}%;background:${teto?corTetoA:cor(totA,totM)}"></div></div></div>
     </div>`;
   return `<div class="gc" style="padding:16px 18px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
@@ -8464,9 +8465,9 @@ function renderMetas(){
       <tfoot><tr style="border-top:2px solid var(--bor)"><td style="font-weight:800;padding:10px 12px">TOTAL DESPESAS</td>
         <td class="n" style="font-weight:800">${fmtR(totA)}</td><td class="n" style="font-weight:800">${fmtR(totP)}</td><td class="n" style="font-weight:800">${totM?fmtR(totM):'—'}<div style="font-size:10.5px;color:var(--tx3);font-weight:500;margin:4px 0 2px">teto</div>${inpTeto(110)}</td>
         <td class="n" style="font-weight:800;color:${cor(totP,totM)}">${totM?(totM-totP<0?'−':'')+fmtR(Math.abs(totM-totP)):'—'}</td>
-        <td class="n" style="font-weight:800;color:${cor(totP,totM)}">${pctTxt(totP,totM)}${barra(totP,totM)}</td></tr></tfoot>
+        <td class="n" style="font-weight:800;color:${cor(totA,totM)}">${pctTxt(totA,totM)}${barra(totA,totM)}</td></tr></tfoot>
     </table></div>
-    <div style="font-size:11px;color:var(--tx3);margin-top:10px">Verde = dentro da meta · amarelo = até 10% acima · vermelho = estourou. Sobra/Estouro = meta − previsto.</div>
+    <div style="font-size:11px;color:var(--tx3);margin-top:10px">Verde = dentro da meta · amarelo = até 10% acima · vermelho = estourou. Sobra/Estouro = meta − previsto · % da meta e a barra = realizado ÷ meta.</div>
   </div>`;
 }
 
