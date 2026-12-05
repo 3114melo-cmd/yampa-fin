@@ -8418,7 +8418,7 @@ function renderMetas(){
     totA += gA; totP += gP; totM += gM;
     linhas += `<tr style="background:var(--sur2)"><td style="font-weight:800;padding:10px 10px;font-size:14.5px">${g.nome}</td>
       <td class="n" style="font-weight:700">${fmtR(gA)}</td><td class="n" style="font-weight:700">${fmtR(gP)}</td><td class="n" style="font-weight:700">${gM?fmtR(gM):'—'}</td>
-      <td class="n" style="font-weight:700">${est(gP,gM)}</td>
+      <td class="n" style="font-weight:700">${est(gA,gM)}</td>
       <td class="n" style="font-weight:700;color:${cor(gA,gM)}">${pctTxt(gA,gM)}${barra(gA,gM)}</td></tr>`;
     S.forEach(c=>{
       const a = real(c.code), pv = prev(c.code), m = metaDe(c.code)||0, nota = notaMeta(c.code);
@@ -8432,7 +8432,7 @@ function renderMetas(){
           onchange="salvarMeta('${c.code}',this.value)" onkeydown="if(event.key==='Enter')this.blur()"
           style="width:120px;text-align:right;padding:5px 8px;border:1px solid ${nota?'#f59e0b':'var(--bor)'};border-radius:6px;background:${nota?'rgba(245,158,11,.08)':'var(--sur)'};color:var(--txt);font:inherit" ${nota?`title="${_escAttr(nota)}"`:''}>
           <span onclick="editarNotaMeta('${c.code}','${c.nome.replace(/'/g,"\\'")}')" title="${nota?_escAttr(nota)+'\n\n(clique para editar)':'Adicionar descrição do que é cada gasto'}" style="cursor:pointer;margin-left:4px;font-size:14px;opacity:${nota?1:.35}">📝</span></td>
-        <td class="n">${est(pv,m)}</td>
+        <td class="n">${est(a,m)}</td>
         <td class="n" style="color:${cor(a,m)}">${pctTxt(a,m)}${barra(a,m)}</td></tr>`;
     });
   });
@@ -8452,7 +8452,7 @@ function renderMetas(){
       <div><div style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em">Teto de despesas</div>${inpTeto(120)}</div>
       ${cx('Realizado (DRE)', fmtR(totA))}
       ${cx('Previsto', fmtR(totP))}
-      ${totM && totP>totM+0.009 ? cx('Estouro da meta', '−'+fmtR(totP-totM), 'var(--red)') : ''}
+      ${totM && totA>totM+0.009 ? cx('Estouro da meta', '−'+fmtR(totA-totM), 'var(--red)') : ''}
       ${teto?cx(teto-totP<0?'Passou do teto':'Folga até o teto', fmtR(Math.abs(teto-totP)), corTeto):''}
       <div style="flex:1;min-width:160px"><div style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em">${teto?pctTeto+'% do teto (realizado)':totM?pctTot+'% da meta (realizado)':'defina as metas'}</div>
         <div style="height:8px;background:var(--sur);border-radius:4px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${teto?pctTeto:pctTot}%;background:${teto?corTetoA:cor(totA,totM)}"></div></div></div>
@@ -8471,10 +8471,10 @@ function renderMetas(){
       <tbody>${linhas}</tbody>
       <tfoot><tr style="border-top:2px solid var(--bor)"><td style="font-weight:800;padding:10px 12px">TOTAL DESPESAS</td>
         <td class="n" style="font-weight:800">${fmtR(totA)}</td><td class="n" style="font-weight:800">${fmtR(totP)}</td><td class="n" style="font-weight:800">${totM?fmtR(totM):'—'}<div style="font-size:10.5px;color:var(--tx3);font-weight:500;margin:4px 0 2px">teto</div>${inpTeto(110)}</td>
-        <td class="n" style="font-weight:800">${est(totP,totM)}</td>
+        <td class="n" style="font-weight:800">${est(totA,totM)}</td>
         <td class="n" style="font-weight:800;color:${cor(totA,totM)}">${pctTxt(totA,totM)}${barra(totA,totM)}</td></tr></tfoot>
     </table></div>
-    <div style="font-size:11px;color:var(--tx3);margin-top:10px">Verde = dentro da meta · amarelo = até 10% acima · vermelho = estourou. Estouro = quanto o previsto passou da meta (só aparece quando passa) · % da meta e a barra = realizado ÷ meta.</div>
+    <div style="font-size:11px;color:var(--tx3);margin-top:10px">Verde = dentro da meta · amarelo = até 10% acima · vermelho = estourou. Estouro = quanto o REALIZADO passou da meta (só aparece quando passa) · % da meta e a barra = realizado ÷ meta.</div>
   </div>`;
 }
 
