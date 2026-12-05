@@ -8397,14 +8397,17 @@ function renderMetas(){
   const real = code => baseDRE.filter(t=>t.cat===code || String(t.cat).indexOf(code+'.')===0).reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
   const prev = code => soma(code,false);
   const grupos = CATS.filter(c=>c.nivel===2 && c.code.indexOf('5.')===0);
-  const subs = g => CATS.filter(c=>c.nivel===3 && c.code.indexOf(g.code+'.')===0);
+  // Só na tela de Metas: categorias de outros grupos mostradas dentro de um grupo (Felipe 04/12/2026: Motoboy cooperativa em Despesas com pessoal)
+  const EXTRA_META = {'5.3':[{code:'4.4.6', nome:'Motoboy Cooperativa (terceirizado)'}]};
+  const subs = g => CATS.filter(c=>c.nivel===3 && c.code.indexOf(g.code+'.')===0).concat(EXTRA_META[g.code]||[]);
   const cor = (atual, meta) => !meta ? 'var(--tx3)' : atual<=meta ? 'var(--grn)' : atual<=meta*1.1 ? '#f59e0b' : 'var(--red)';
   const pctTxt = (atual, meta) => meta ? Math.round(atual/meta*100)+'%' : '—';
   const barra = (atual, meta) => { if(!meta) return ''; const p=Math.min(100,Math.round(atual/meta*100)); return `<div style="height:5px;background:var(--sur2);border-radius:3px;margin-top:3px;overflow:hidden"><div style="height:100%;width:${p}%;background:${cor(atual,meta)}"></div></div>`; };
   let totA=0, totP=0, totM=0, linhas='';
   grupos.forEach(g=>{
     const S = subs(g); if(!S.length) return;
-    const gA = real(g.code), gP = prev(g.code); const gM = S.reduce((s,c)=>s+(metaDe(c.code)||0),0);
+    const ext = EXTRA_META[g.code]||[];
+    const gA = real(g.code)+ext.reduce((x,c)=>x+real(c.code),0), gP = prev(g.code)+ext.reduce((x,c)=>x+prev(c.code),0); const gM = S.reduce((s,c)=>s+(metaDe(c.code)||0),0);
     totA += gA; totP += gP; totM += gM;
     linhas += `<tr style="background:var(--sur2)"><td style="font-weight:800;padding:10px 10px;font-size:14.5px">${g.nome}</td>
       <td class="n" style="font-weight:700">${fmtR(gA)}</td><td class="n" style="font-weight:700">${fmtR(gP)}</td><td class="n" style="font-weight:700">${gM?fmtR(gM):'—'}</td>
