@@ -117,6 +117,14 @@ def trocos_do_dia(d):
             _troco_cache[d] = [round(float(v['troco']), 2) for v in j.values() if isinstance(v, dict) and v.get('troco')]
         except Exception:
             _troco_cache[d] = []
+        # também os trocos que a equipe lança na aba "💸 Saídas" (desc com "troco", Pix) — regra do Felipe 05/12/2026
+        try:
+            out = subprocess.check_output(['curl', '-sS', '-m', '20', f'https://delivery-dhfit-4a399-default-rtdb.firebaseio.com/saidas/{d}.json']).decode()
+            j = json.loads(out or 'null') or {}
+            _troco_cache[d] += [round(float(v.get('valor') or 0), 2) for v in j.values()
+                                if isinstance(v, dict) and 'troco' in str(v.get('desc', '')).lower() and str(v.get('forma', '')).lower().startswith('pix')]
+        except Exception:
+            pass
     return _troco_cache[d]
 # trocos já usados por transferências existentes no mesmo dia
 def _usados(d):
