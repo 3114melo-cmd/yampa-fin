@@ -104,6 +104,137 @@
     "Alessandro Gregório",
     "Andrezza"
    ]
+  },
+  "valor_difere:-P80TyY-X6WwA9Vv-q-7": {
+   "id": "valor_difere:-P80TyY-X6WwA9Vv-q-7",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Magna",
+    "pedido": 8881,
+    "valor": 110.0,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "Comprovante mostra R$ 109,90\nMas o pedido foi lançado R$ 110,00 (verificar)",
+   "valor": 0.1,
+   "imagem": null,
+   "dia": "2026-12-05",
+   "pedido_k": "-P80TyY-X6WwA9Vv-q-7",
+   "comp_id": "-P86Bc1_4aaPTJZe4mpN",
+   "comp_dia": "2026-12-05",
+   "t_comp": 1796478540.0,
+   "foto_valor": 109.9,
+   "nomes": [
+    "Magna",
+    "Francimagna Gomes Calixto Martins",
+    "Magna"
+   ]
+  },
+  "valor_difere:-P815fdKHvl7vLQSr7-B": {
+   "id": "valor_difere:-P815fdKHvl7vLQSr7-B",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Erelim",
+    "pedido": 8898,
+    "valor": 139.9,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "Comprovante mostra R$ 189,80\nMas o pedido foi lançado R$ 139,90 (verificar)",
+   "valor": 49.9,
+   "imagem": null,
+   "dia": "2026-12-05",
+   "pedido_k": "-P815fdKHvl7vLQSr7-B",
+   "comp_id": "-P86yZTpQVBHNpvRmcbI",
+   "comp_dia": "2026-12-05",
+   "t_comp": 1796499720.0,
+   "foto_valor": 189.8,
+   "nomes": [
+    "Erlim",
+    "Hamana Erelim Brito da Nóbrega",
+    "Erelim"
+   ]
+  },
+  "sem_comprovante:-P817veTRlQqd33sFndc": {
+   "id": "sem_comprovante:-P817veTRlQqd33sFndc",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Erelim",
+    "pedido": 8899,
+    "valor": 190.0,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "",
+   "valor": 190.0,
+   "imagem": null,
+   "dia": "2026-12-05",
+   "pedido_k": "-P817veTRlQqd33sFndc",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Erelim"
+   ]
+  },
+  "sem_comprovante:-P86KO0gzsKwYWSAsUEz": {
+   "id": "sem_comprovante:-P86KO0gzsKwYWSAsUEz",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Jader",
+    "pedido": 8969,
+    "valor": 315.0,
+    "pag": "PIX Pendente ⏳ + Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Juninho",
+    "rota": "Norte"
+   },
+   "detalhe": "",
+   "valor": 315.0,
+   "imagem": null,
+   "dia": "2026-12-05",
+   "pedido_k": "-P86KO0gzsKwYWSAsUEz",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Jader"
+   ]
+  },
+  "pix_nao_entrou:-P86yrj6P_cp9qezL6oA": {
+   "id": "pix_nao_entrou:-P86yrj6P_cp9qezL6oA",
+   "tipo": "pix_nao_entrou",
+   "ficha": {
+    "cliente": "Selma",
+    "pedido": 8965,
+    "valor": 75.0,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "PIX de R$ 75,00 do comprovante (05/12 14:44) não entrou na Stone — pagador: Manassés Nóbrega Lucas",
+   "valor": 75.0,
+   "imagem": null,
+   "dia": "2026-12-05",
+   "pedido_k": "-P864b-emIrGrgABS8NZ",
+   "comp_id": "-P86yrj6P_cp9qezL6oA",
+   "comp_dia": "2026-12-05",
+   "t_comp": 1796492640.0,
+   "foto_valor": 75.0,
+   "nomes": [
+    "Selma",
+    "Manassés Nóbrega Lucas",
+    "Selma"
+   ]
   }
  },
  "resolvidas": [
@@ -665,7 +796,8 @@
   "2026-12-01",
   "2026-12-02",
   "2026-12-03",
-  "2026-12-04"
+  "2026-12-04",
+  "2026-12-05"
  ],
  "links_aguardando": {}
 }
