@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 05/12 · 17:38
+        Stone · 06/12 · 10:31
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -5070,6 +5070,14 @@ const RAW = [
   {id:'xp_f7b61a4a',date:'2026-12-05',hora:'16:02',desc:'Pró-labore',banco:'Pix enviado para e H M Diniz',amt:19.99,type:'DEBIT',conta:'XP',cat:'5.3.2',cli:'E H M DINIZ',meio:'PIX',status_fixo:'conciliado',comp:'2026-12'},
   {id:'pb_9e344016',date:'2026-12-05',hora:'05:46',desc:'Vendas - Disponivel DEBITO MASTERCARD',amt:9.76,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'},
   {id:'cx_20261205_eletrica300',date:'2026-12-05',hora:'19:34',desc:'Manutenção da parte elétrica da loja (espécie)',amt:300.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.2.19',cli:'Manutenção elétrica',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12'},
+  // SYNC 06/12/2026 19:21
+  {id:'st_09e075a0',date:'2026-12-05',hora:'19:33',desc:'Transferência | Pix | Natanel Santana Gomes',amt:1128.22,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Natanel Santana Gomes',meio:'PIX'},
+  {id:'st_707f9b62',date:'2026-12-05',hora:'19:35',desc:'Transferência | Pix | Joao Maria Moura De Melo Elias',amt:60.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'108.416.134-60',meio:'PIX'},
+  {id:'st_86d0f1ce',date:'2026-12-05',hora:'19:35',desc:'Transferência | Pix | Joao Maria Moura De Melo Elias',amt:75.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'108.416.134-60',meio:'PIX'},
+  {id:'st_a9616548',date:'2026-12-05',hora:'20:13',desc:'Transferência | Pix | FACEBOOK SERVICOS ONLINE DO BRASIL LTDA.',amt:250.0,type:'DEBIT',conta:'Stone',cat:'5.8.1',cli:'FACEBOOK SERVICOS ONLINE DO BRASIL LTDA.',meio:'PIX'},
+  {id:'st_f7e4a936',date:'2026-12-06',hora:'10:31',desc:'Transferência | Pix | Holderlin Andrew Guedes Barbosa',amt:133.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'098.826.524-92',meio:'PIX'},
+  {id:'xp_7c1e09ab',date:'2026-12-05',hora:'20:45',desc:'Pix enviado para Maria Clara da Conceição',amt:45.0,type:'DEBIT',conta:'XP',cat:'5.2.99',cli:'702.673.064-90',meio:'PIX'},
+  {id:'pb_fcadf985',date:'2026-12-05',hora:'14:05',desc:'Cartão Valor Reservado - Valor reservado',amt:300.0,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão'}
 ];
 
 // Estado
@@ -8309,7 +8317,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:4.76, em:'06/12/2026 07:22'}, XP:{valor:0.63, em:'06/12/2026 07:22'}, 'Reserva de Emergência':{valor:254.83, em:'06/12/2026 07:22'}};
+const SALDO_BANCO = {Stone:{valor:137.76, em:'06/12/2026 19:21'}, XP:{valor:0.63, em:'06/12/2026 19:21'}, 'Reserva de Emergência':{valor:254.83, em:'06/12/2026 19:21'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
