@@ -5149,7 +5149,8 @@ const RAW = [
   {id:'pb_cc02228d',date:'2026-12-07',hora:'12:15',desc:'Investimento no PagBank (CDB automático 130%)',banco:'Renda Fixa - CDB Automático 130%',amt:4.95,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'},
   {id:'cx_20261208_prolabore21',date:'2026-12-08',hora:'00:03',desc:'Pró-labore (espécie)',amt:21.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.2',cli:'Felipe',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12'},
   {id:'cx_20261208_desinfetante15',date:'2026-12-08',hora:'00:04',desc:'Desinfetante (material de limpeza) – espécie',amt:15.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.2.99',cli:'Material de limpeza',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12'},
-{id:'pvr_strongtx_20261207',date:'2026-12-07',hora:'--:--',desc:'Taxas de entrega STRONGEST - semana 30/11 a 05/12',amt:53.0,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'STRONGEST BRAZIL LTDA',meio:'PIX',previsto:true,comp:'2026-12',obs:'Fechamento semanal: R$ 243,00 de taxa DHFIT − R$ 190,00 abatidos pelos clientes na XP'}
+{id:'pvr_strongtx_20261207',date:'2026-12-07',hora:'--:--',desc:'Taxas de entrega STRONGEST - semana 30/11 a 05/12',amt:53.0,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'STRONGEST BRAZIL LTDA',meio:'PIX',previsto:true,comp:'2026-12',obs:'Fechamento semanal: R$ 243,00 de taxa DHFIT − R$ 190,00 abatidos pelos clientes na XP'},
+  {id:'cx_20261208_salario_flavio',date:'2026-12-08',hora:'12:22',desc:'Salário – Flávio (ref. nov/26) em espécie',amt:810.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.1',cli:'Flavio',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-11'},
 ];
 
 // Estado
@@ -5289,6 +5290,7 @@ const BAIXAS_PREV = {
   'pvs_nathan_20261207': ['2026-12-05','st_09e075a0','Salário pago por Pix'],
   'pvs_valdir_20261207': ['2026-12-07','st_1707d165','Salário pago por Pix'],
   'pvs_soares_20261207': ['2026-12-07','st_e61c1e3c','Salário pago por Pix'],
+  'pvs_flavio_20261207': ['2026-12-08','cx_20261208_salario_flavio','Salário pago em espécie'],
   'pv_2fc6ba85': ['2026-12-01','st_c86827a3','Boleto Rainha/Bodyaction R$ 5.965,47 em 01/12 (5.883,09 + 82,38 juros)'],
   'pv_c55d866c': ['2026-12-01','st_729fa9be','Boleto Supley/Probiótica R$ 2.050,42 em 01/12 (2.008,91 + 41,51 juros)'],
   'pv_fc8a477a': ['2026-11-30','st_f32e2925','Boleto Supley (Max Titanium) R$ 5.903,47 pago 30/11 18:33'],
