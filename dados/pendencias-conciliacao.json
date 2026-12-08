@@ -159,31 +159,6 @@
     "Erelim"
    ]
   },
-  "sem_comprovante:-P817veTRlQqd33sFndc": {
-   "id": "sem_comprovante:-P817veTRlQqd33sFndc",
-   "tipo": "sem_comprovante",
-   "ficha": {
-    "cliente": "Erelim",
-    "pedido": 8899,
-    "valor": 190.0,
-    "pag": "Cartão 3x",
-    "vendedor": "Soares",
-    "entregador": "Rodrigo",
-    "rota": "Sul"
-   },
-   "detalhe": "",
-   "valor": 190.0,
-   "imagem": null,
-   "dia": "2026-12-05",
-   "pedido_k": "-P817veTRlQqd33sFndc",
-   "comp_id": null,
-   "comp_dia": null,
-   "t_comp": null,
-   "foto_valor": null,
-   "nomes": [
-    "Erelim"
-   ]
-  },
   "sem_comprovante:-P86KO0gzsKwYWSAsUEz": {
    "id": "sem_comprovante:-P86KO0gzsKwYWSAsUEz",
    "tipo": "sem_comprovante",
@@ -234,6 +209,60 @@
     "Selma",
     "Manassés Nóbrega Lucas",
     "Selma"
+   ]
+  },
+  "valor_difere:-P8G_WVI1CE0vfWiKCTx": {
+   "id": "valor_difere:-P8G_WVI1CE0vfWiKCTx",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Geyson",
+    "pedido": 9017,
+    "valor": 109.9,
+    "pag": "PIX Pago ✅",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "Comprovante mostra R$ 108,90\nMas o pedido foi lançado R$ 109,90 (verificar)",
+   "valor": 1.0,
+   "imagem": null,
+   "dia": "2026-12-07",
+   "pedido_k": "-P8G_WVI1CE0vfWiKCTx",
+   "comp_id": "-P8HeWDrNSqnbiFuq14a",
+   "comp_dia": "2026-12-07",
+   "t_comp": 1796664000.0,
+   "foto_valor": 99.0,
+   "nomes": [
+    "Geyson",
+    "Geyson Jefferson Lima de Araújo",
+    "Geyson"
+   ]
+  },
+  "valor_difere:-P8GpM5rOEZ2pHZ-Qwe4": {
+   "id": "valor_difere:-P8GpM5rOEZ2pHZ-Qwe4",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Adriana",
+    "pedido": 9024,
+    "valor": 100.0,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "Comprovante mostra R$ 99,00\nMas o pedido foi lançado R$ 100,00 (verificar)",
+   "valor": 1.0,
+   "imagem": null,
+   "dia": "2026-12-07",
+   "pedido_k": "-P8GpM5rOEZ2pHZ-Qwe4",
+   "comp_id": "-P8HeESw59stWk1uHpWh",
+   "comp_dia": "2026-12-07",
+   "t_comp": 1796677560.0,
+   "foto_valor": 99.0,
+   "nomes": [
+    "Adriana",
+    "Adriana C Costa Dias",
+    "Adriana"
    ]
   }
  },
@@ -770,6 +799,33 @@
    ],
    "resolvido_em": "2026-12-02",
    "motivo": "cartão caiu na Stone (01/12 12:37, R$ 233,09)"
+  },
+  {
+   "id": "sem_comprovante:-P817veTRlQqd33sFndc",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Erelim",
+    "pedido": 8899,
+    "valor": 190.0,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "",
+   "valor": 190.0,
+   "imagem": null,
+   "dia": "2026-12-05",
+   "pedido_k": "-P817veTRlQqd33sFndc",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Erelim"
+   ],
+   "resolvido_em": "2026-12-07",
+   "motivo": "comprovante localizado (lançado em 05/12 17:52 por Soares)"
   }
  ],
  "enviados": [
@@ -797,7 +853,8 @@
   "2026-12-02",
   "2026-12-03",
   "2026-12-04",
-  "2026-12-05"
+  "2026-12-05",
+  "2026-12-07"
  ],
  "links_aguardando": {}
 }
