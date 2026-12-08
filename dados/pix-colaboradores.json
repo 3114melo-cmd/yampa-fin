@@ -1,0 +1,11 @@
+{
+  "_obs": "Chaves Pix da equipe para pagamento de salário/adiantamento. Atualizar quando o Felipe mandar uma chave nova. Onde o tipo é 'cpf' a chave veio do extrato da Stone (Pix de nov/2026), não confirmada pelo funcionário.",
+  "Renato":  {"tipo": "cpf", "chave": "111.939.604-28", "banco": "PicPay"},
+  "Soares":  {"tipo": "cpf", "chave": "017.497.984-33", "banco": "Bradesco"},
+  "Soldado": {"tipo": "cpf", "chave": "129.314.944-61", "banco": "Mercado Pago", "nome": "André dos Santos Ribeiro"},
+  "Flavio":  {"tipo": "cpf", "chave": "102.820.954-11", "banco": "Mercado Pago"},
+  "Valdir":  {"tipo": "celular", "chave": "84992175790", "atualizado": "2026-12-08 (Felipe)"},
+  "Sonic":   {"tipo": "cpf", "chave": "130.209.994-99", "nome": "Jonathan Matheus de França Silva"},
+  "Nathan":  {"tipo": "cpf", "chave": "707.066.744-21", "banco": "PagBank", "nome": "Natanel Santana Gomes"},
+  "Rodrigo": {"tipo": "especie", "chave": null, "obs": "recebe em dinheiro (Caixa) até dez/2026"}
+}
