@@ -5352,7 +5352,7 @@ const PARES_ANULADOS = new Set(['st_50b9a840','st_06a0a1d2','st_fd04a895','st_c7
 // Contas a pagar (previstas) já pagas: id do previsto -> [data do pagamento, id do lançamento do extrato]
 // Dias de atraso até o boleto ir para protesto/cartório, por fornecedor (usado no relatório diário do WhatsApp). Ex.: 'FITOWAY': 5
 const PROTESTO_DIAS = {
-  'BODYACTION': 5,   // NF 6449/5 venc. 25/10 → último dia no banco 30/10
+  'BODYACTION': 7,   // 7 dias corridos após o vencimento (Felipe 09/12/2026; antes 5)
 };
 const BAIXAS_PREV = {
   'pvc_underlabz_20261203a': ['2026-12-03','st_7ded26e2','Boleto Underlabz (J.A. Hard Nutrition) parc. 2/5 pago 03/12'],
