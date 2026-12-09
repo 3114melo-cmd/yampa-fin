@@ -4807,7 +4807,8 @@ const RAW = [
   {id:'st_db7d92b1',date:'2026-12-02',hora:'12:12',desc:'Antecipação | Recebimento vendas',amt:74.31,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_e3c54d11',date:'2026-12-02',hora:'12:13',desc:'Transferência | Pix | PLUXEE BENEFICIOS BRASIL S A',amt:18.16,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'PLUXEE BENEFICIOS BRASIL S.A.',meio:'PIX'},
   {id:'st_267a8de8',date:'2026-12-02',hora:'12:16',desc:'Transferência | Pix | YANE KALINE GOMES DO NASCIMENTO',amt:59.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'066.145.564-52',meio:'PIX'},
-  {id:'st_5b8dde34',date:'2026-12-02',hora:'12:49',desc:'Pagamento | LEADER CONSULTORIA EMPRESARIAL LTDA',amt:874.54,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'LEADER CONSULTORIA EMPRESARIAL LTDA',meio:'Boleto'},
+  {id:'st_5b8dde34',date:'2026-12-02',hora:'12:49',desc:'Fornecedor – DUX renegociação parc. 2/3 R$ 795,68',banco:'Pagamento | LEADER CONSULTORIA EMPRESARIAL LTDA',amt:795.68,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'LEADER CONSULTORIA EMPRESARIAL LTDA',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12',obs:'Boleto R$ 874,54 = DUX parc. 2/3 R$ 795,68 + juros R$ 78,86'},
+  {id:'st_5b8dde34_juros',date:'2026-12-02',hora:'12:49',desc:'Juros do boleto em atraso - DUX renegociação parc. 2/3 (venc. 01/12)',amt:78.86,type:'DEBIT',conta:'Stone',cat:'4.2.4',cli:'LEADER CONSULTORIA EMPRESARIAL LTDA',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12',obs:'Parte de juros do pagamento st_5b8dde34'},
   {id:'st_afc75db3',date:'2026-12-02',hora:'12:53',desc:'Antecipação | Recebimento vendas',amt:38.78,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_1a01fe2e',date:'2026-12-02',hora:'13:00',desc:'Transferência | Pix | Fabiele Brenda de Souza Damasceno',amt:275.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'FABIELE BRENDA DE SOUZA DAMASCENO',meio:'PIX'},
   {id:'st_299b1105',date:'2026-12-02',hora:'13:14',desc:'Pix | Maquininha | TIAGO SOARES DOS SANTOS',amt:99.41,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'069.058.014-29',meio:'PIX',obs:'Líquido: tarifa de R$ 0,49 abatida'},
@@ -5416,7 +5417,7 @@ const BAIXAS_PREV = {
   'pvs_valdir_20261109': ['2026-11-07','st_35178f4d','Pix Valdir 07/11 13:20'], // SALÁRIO VALDIR out/26
   'pvs_rodrigo_20261109': ['2026-11-07','cx_20261107_sal_rodrigo','Pago em dinheiro R$ 1.226,56 (desconto de R$ 70,24 de 1 dia de férias)'], // SALÁRIO RODRIGO out/26
   'pvs_soldado_20261109': ['2026-11-06','st_1e80123f','Pix André (Soldado) 06/11 21:06'], // SALÁRIO SOLDADO out/26
-  'pv_8cf5d5f4': ['2026-12-02','st_5b8dde34','Boleto Leader Consultoria R$ 874,54 pago 02/12 12:49 (previsto R$ 795,68)'], // DUX 2/3
+  'pv_8cf5d5f4': ['2026-12-02','st_5b8dde34','Boleto Leader Consultoria pago 02/12 12:49 com juros R$ 78,86'], // DUX 2/3
   'pv_3a2b07ea': ['2026-11-06','st_99be7560','Boleto Leader Consultoria R$ 795,68 pago 06/11 17:18'], // DUX 1/3
   'pv_79872155': ['2026-11-06','st_66a69011','Pix Stone R$ 3.080,00 via DH Holding 06/11 16:22 (parcela R$ 3.079,87)'], // FITOWAY acordo 4/5
   'pv_fcaaabf0': ['2026-11-05','st_03770bad','Boleto Stone pago 05/11 21:47 (Body Food R$ 1.533,11)'], // DR PEANUT nfe 37.487 1/6
