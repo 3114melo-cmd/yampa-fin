@@ -5172,7 +5172,7 @@ const RAW = [
   {id:'st_f7220899',date:'2026-12-08',hora:'10:27',desc:'Antecipação | Recebimento vendas',amt:329.03,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_aa0d2b78',date:'2026-12-08',hora:'10:29',desc:'Pix | Maquininha | CIDRONIO FERREIRA DE LIMA NETO',amt:59.7,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'CIDRONIO FERREIRA DE LIMA NETO',meio:'PIX',obs:'Líquido: tarifa de R$ 0,30 abatida'},
   {id:'st_b7ad586e',date:'2026-12-08',hora:'10:48',desc:'Antecipação | Recebimento vendas',amt:135.16,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
-  {id:'st_e102ecf6',date:'2026-12-08',hora:'10:59',desc:'Transferência | Pix | COMPANHIA DE AGUAS E ESGOTOS DO RIO GRANDE DO NORTE',amt:361.29,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'COMPANHIA DE AGUAS E ESGOTOS DO RIO GRANDE DO NORTE',meio:'PIX'},
+  {id:'st_e102ecf6',date:'2026-12-08',hora:'10:59',desc:'Água (CAERN) – Matriz',banco:'Transferência | Pix | COMPANHIA DE AGUAS E ESGOTOS DO RIO GRANDE DO NORTE',amt:361.29,type:'DEBIT',conta:'Stone',cat:'5.2.17',cli:'COMPANHIA DE AGUAS E ESGOTOS DO RIO GRANDE DO NORTE',meio:'PIX',status_fixo:'conciliado',comp:'2026-11',obs:'Pix QR Code CAERN R$ 361,29 (previsto R$ 50,00, parc. 18/54) — Felipe confirmou em 09/12/2026'},
   {id:'st_c3da58d7',date:'2026-12-08',hora:'11:14',desc:'Pix | Maquininha | RICARDO LUIZ DE BRITO BARBOSA FILHO',amt:74.63,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'RICARDO LUIZ DE BRITO BARBOSA FILHO',meio:'PIX',obs:'Líquido: tarifa de R$ 0,37 abatida'},
   {id:'st_9db28533',date:'2026-12-08',hora:'11:39',desc:'Transferência | Pix | MARIA SUELI OVIDIO',amt:135.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'MARIA SUELI OVIDIO',meio:'PIX'},
   {id:'st_a8c8ce87',date:'2026-12-08',hora:'11:54',desc:'Pix | Maquininha | André Luís Félix Dantas',amt:60.6,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'André Luís Félix Dantas',meio:'PIX',obs:'Líquido: tarifa de R$ 0,30 abatida'},
@@ -5417,6 +5417,7 @@ const BAIXAS_PREV = {
   'pvs_valdir_20261109': ['2026-11-07','st_35178f4d','Pix Valdir 07/11 13:20'], // SALÁRIO VALDIR out/26
   'pvs_rodrigo_20261109': ['2026-11-07','cx_20261107_sal_rodrigo','Pago em dinheiro R$ 1.226,56 (desconto de R$ 70,24 de 1 dia de férias)'], // SALÁRIO RODRIGO out/26
   'pvs_soldado_20261109': ['2026-11-06','st_1e80123f','Pix André (Soldado) 06/11 21:06'], // SALÁRIO SOLDADO out/26
+  'df_1efe379c': ['2026-12-08','st_e102ecf6','Pix QR Code CAERN R$ 361,29 em 08/12 10:59'], // CAERN 18/54
   'pv_7794f52c': ['2026-11-18','st_19b965a8','Quitada: boleto Leader Consultoria R$ 874,54 pago 18/11 17:38 (Felipe 09/12: não há mais boleto da DUX)'], // DUX 3/3
   'pv_8cf5d5f4': ['2026-12-02','st_5b8dde34','Boleto Leader Consultoria pago 02/12 12:49 com juros R$ 78,86'], // DUX 2/3
   'pv_3a2b07ea': ['2026-11-06','st_99be7560','Boleto Leader Consultoria R$ 795,68 pago 06/11 17:18'], // DUX 1/3
