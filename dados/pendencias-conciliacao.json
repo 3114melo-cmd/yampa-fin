@@ -264,6 +264,131 @@
     "Adriana C Costa Dias",
     "Adriana"
    ]
+  },
+  "sem_comprovante:-P8LXOx0c60sk8MWDkDG": {
+   "id": "sem_comprovante:-P8LXOx0c60sk8MWDkDG",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Devanete",
+    "pedido": 9086,
+    "valor": 75.0,
+    "pag": "Cartão 3x",
+    "vendedor": "Renato",
+    "entregador": "Nathan",
+    "rota": "Sul"
+   },
+   "detalhe": "",
+   "valor": 75.0,
+   "imagem": null,
+   "dia": "2026-12-08",
+   "pedido_k": "-P8LXOx0c60sk8MWDkDG",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Devanete"
+   ]
+  },
+  "sem_comprovante:-P8LdknaGvDfCz1col7I": {
+   "id": "sem_comprovante:-P8LdknaGvDfCz1col7I",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Flávio",
+    "pedido": 9090,
+    "valor": 160.0,
+    "pag": "Cartão 4x",
+    "vendedor": "Renato",
+    "entregador": "Nathan",
+    "rota": "Sul"
+   },
+   "detalhe": "",
+   "valor": 160.0,
+   "imagem": null,
+   "dia": "2026-12-08",
+   "pedido_k": "-P8LdknaGvDfCz1col7I",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Flávio"
+   ]
+  },
+  "sem_comprovante:-P8Lir9Sj0A-DGfqT4AS": {
+   "id": "sem_comprovante:-P8Lir9Sj0A-DGfqT4AS",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Eliseu",
+    "pedido": 9096,
+    "valor": 55.0,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Soares",
+    "entregador": "Nathan",
+    "rota": "Sul"
+   },
+   "detalhe": "",
+   "valor": 55.0,
+   "imagem": null,
+   "dia": "2026-12-08",
+   "pedido_k": "-P8Lir9Sj0A-DGfqT4AS",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Eliseu"
+   ]
+  },
+  "sem_comprovante:-P8LkqNHtBJ5SwaLWDHn": {
+   "id": "sem_comprovante:-P8LkqNHtBJ5SwaLWDHn",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Vanessa",
+    "pedido": 9097,
+    "valor": 155.0,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Nathan",
+    "rota": "Sul"
+   },
+   "detalhe": "",
+   "valor": 155.0,
+   "imagem": null,
+   "dia": "2026-12-08",
+   "pedido_k": "-P8LkqNHtBJ5SwaLWDHn",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Vanessa"
+   ]
+  },
+  "sem_comprovante:-P8MfiL_dP6xr9khqrH-": {
+   "id": "sem_comprovante:-P8MfiL_dP6xr9khqrH-",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Geane",
+    "pedido": 9128,
+    "valor": 106.0,
+    "pag": "PIX Pago ✅",
+    "vendedor": "Soares",
+    "entregador": "Cooperativa",
+    "rota": "Norte"
+   },
+   "detalhe": "",
+   "valor": 106.0,
+   "imagem": null,
+   "dia": "2026-12-08",
+   "pedido_k": "-P8MfiL_dP6xr9khqrH-",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Geane"
+   ]
   }
  },
  "resolvidas": [
@@ -854,7 +979,8 @@
   "2026-12-03",
   "2026-12-04",
   "2026-12-05",
-  "2026-12-07"
+  "2026-12-07",
+  "2026-12-08"
  ],
  "links_aguardando": {}
 }
