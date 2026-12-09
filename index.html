@@ -5154,7 +5154,7 @@ const RAW = [
   {id:'cx_20261208_salario_flavio',date:'2026-12-08',hora:'12:22',desc:'Salário – Flávio (ref. nov/26) em espécie',amt:810.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.1',cli:'Flavio',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-11'},
   {id:'cx_20261208_dt440',date:'2026-12-08',hora:'17:44',desc:'Compra de mercadorias (fornecedor DT Suplementos) em espécie',amt:440.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'4.2.1',cli:'D T SUPLEMENTOS DISTRIBUIDORA LTDA',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12'},
   // SYNC 08/12/2026 19:21
-  {id:'st_4e25833a',date:'2026-12-07',hora:'19:22',desc:'Pagamento | BODY FOOD FABR DE AL S LTDA ME',amt:1533.11,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'BODY FOOD FABRICANTES DE ALIMENTOS SAUDAVEIS LTDA.',meio:'Boleto'},
+  {id:'st_4e25833a',date:'2026-12-07',hora:'19:22',desc:'Fornecedor – Dr Peanut nfe 37.487 parc. 4/6',banco:'Pagamento | BODY FOOD FABR DE AL S LTDA ME',amt:1533.11,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'BODY FOOD FABRICANTES DE ALIMENTOS SAUDAVEIS LTDA.',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12'},
   {id:'st_edcbd1bc',date:'2026-12-07',hora:'19:34',desc:'Pix | Maquininha | JHONES SOARES DA SILVA',amt:99.41,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'JHONES SOARES DA SILVA',meio:'PIX',obs:'Líquido: tarifa de R$ 0,49 abatida'},
   {id:'st_7a0c26a4',date:'2026-12-07',hora:'23:57',desc:'Transferência | Pix | FACEBOOK SERVICOS ONLINE DO BRASIL LTDA.',amt:600.0,type:'DEBIT',conta:'Stone',cat:'5.8.1',cli:'FACEBOOK SERVICOS ONLINE DO BRASIL LTDA.',meio:'PIX'},
   {id:'st_a75e4877',date:'2026-12-08',hora:'08:36',desc:'Pix | Maquininha | Maria Willene Bilro da Silva Morais',amt:148.66,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Maria Willene Bilro da Silva Morais',meio:'PIX',obs:'Líquido: tarifa de R$ 0,74 abatida'},
@@ -5197,7 +5197,8 @@ const RAW = [
   {id:'st_47d414c8',date:'2026-12-08',hora:'15:06',desc:'Pix | Maquininha | PAMELLA JESSICA FREIRE DA SILVA',amt:70.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'PAMELLA JESSICA FREIRE DA SILVA',meio:'PIX',obs:'Líquido: tarifa de R$ 0,35 abatida'},
   {id:'st_d6e4af5c',date:'2026-12-08',hora:'15:40',desc:'Antecipação | Recebimento vendas',amt:969.66,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_1d45ac17',date:'2026-12-08',hora:'15:41',desc:'Transferência | Pix | JACKELINY KELLY FREIRE PINHEIRO',amt:75.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'JACKELINY KELLY FREIRE PINHEIRO',meio:'PIX'},
-  {id:'st_d634fa71',date:'2026-12-08',hora:'15:46',desc:'Pagamento | SUPLEY LABORATORIO DE ALIMENTOS E SUPLEM',amt:5476.72,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA',meio:'Boleto'},
+  {id:'st_d634fa71',date:'2026-12-08',hora:'15:46',desc:'Fornecedor – Max Titanium nfe 1.062.053 parc. 3/9',banco:'Pagamento | SUPLEY LABORATORIO DE ALIMENTOS E SUPLEM',amt:5364.08,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12',obs:'Boleto R$ 5.476,72 = Max Titanium parc. 3/9 R$ 5.364,08 + juros R$ 112,64'},
+  {id:'st_d634fa71_juros',date:'2026-12-08',hora:'15:46',desc:'Juros do boleto em atraso - Max Titanium parc. 3/9 (venc. 05/12)',amt:112.64,type:'DEBIT',conta:'Stone',cat:'4.2.4',cli:'SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12',obs:'Parte de juros do pagamento st_d634fa71'},
   {id:'st_5db3cd3f',date:'2026-12-08',hora:'15:49',desc:'Pix | Maquininha | JULIANA FERNANDES DE MEDEIROS',amt:51.99,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'JULIANA FERNANDES DE MEDEIROS',meio:'PIX',obs:'Líquido: tarifa de R$ 0,26 abatida'},
   {id:'st_4ab98e31',date:'2026-12-08',hora:'15:52',desc:'Transferência | Pix | CLEIBSON CAIO SILVA DE AGUIAR',amt:70.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'CLEIBSON CAIO SILVA DE AGUIAR',meio:'PIX'},
   {id:'st_7d925fed',date:'2026-12-08',hora:'16:11',desc:'Antecipação | Recebimento vendas',amt:94.52,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
@@ -5418,6 +5419,8 @@ const BAIXAS_PREV = {
   'pvs_valdir_20261109': ['2026-11-07','st_35178f4d','Pix Valdir 07/11 13:20'], // SALÁRIO VALDIR out/26
   'pvs_rodrigo_20261109': ['2026-11-07','cx_20261107_sal_rodrigo','Pago em dinheiro R$ 1.226,56 (desconto de R$ 70,24 de 1 dia de férias)'], // SALÁRIO RODRIGO out/26
   'pvs_soldado_20261109': ['2026-11-06','st_1e80123f','Pix André (Soldado) 06/11 21:06'], // SALÁRIO SOLDADO out/26
+  'pv_c198cbcf': ['2026-12-07','st_4e25833a','Boleto Body Food R$ 1.533,11 pago 07/12 19:22'], // DR PEANUT nfe 37.487 4/6
+  'pv_9b39133a': ['2026-12-08','st_d634fa71','Boleto Supley pago 08/12 15:46 com juros R$ 112,64'], // MAX TITANIUM nfe 1.062.053 3/9
   'pvc_adailton_202611': ['2026-12-04','st_d8c122b0','Pix Adailton R$ 2.744,45 em 04/12 17:22'], // ADAILTON ref. nov/26 1/14
   'df_1efe379c': ['2026-12-08','st_e102ecf6','Pix QR Code CAERN R$ 361,29 em 08/12 10:59'], // CAERN 18/54
   'pv_7794f52c': ['2026-11-18','st_19b965a8','Quitada: boleto Leader Consultoria R$ 874,54 pago 18/11 17:38 (Felipe 09/12: não há mais boleto da DUX)'], // DUX 3/3
