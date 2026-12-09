@@ -4998,7 +4998,7 @@ const RAW = [
   {id:'st_acaa1583',date:'2026-12-04',hora:'16:52',desc:'Fornecedor – Underlabz parcela 2/5',banco:'Pagamento | J.A. HARD NUTRITION LTDA',amt:240.0,type:'DEBIT',status_fixo:'conciliado',comp:'2026-12',conta:'Stone',cat:'4.2.1',cli:'J.A. HARD NUTRITION LTDA',meio:'Boleto'},
   {id:'st_acaa1583_juros',date:'2026-12-04',hora:'16:52',desc:'Juros do boleto em atraso - Underlabz parc. 2/5 (venc. 03/12)',amt:5.11,type:'DEBIT',conta:'Stone',cat:'4.2.4',cli:'J.A. HARD NUTRITION LTDA',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12'},
   {id:'st_fab4aee5',date:'2026-12-04',hora:'17:08',desc:'Pix | Maquininha | Iranildo Domicio de Lima',amt:154.23,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'707.095.484-00',meio:'PIX',obs:'Líquido: tarifa de R$ 0,77 abatida'},
-  {id:'st_d8c122b0',date:'2026-12-04',hora:'17:22',desc:'Transferência | Pix | ADAILTON RIBEIRO DA SILVA',amt:2744.45,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'706.747.724-74',meio:'PIX'},
+  {id:'st_d8c122b0',date:'2026-12-04',hora:'17:22',desc:'Pagamento saída da sociedade DHFIT - ADAILTON - ref. nov/26 (parcela 1/14)',banco:'Transferência | Pix | ADAILTON RIBEIRO DA SILVA',amt:2744.45,type:'DEBIT',conta:'Stone',cat:'7.2.99',cli:'ADAILTON RIBEIRO DA SILVA',meio:'PIX',status_fixo:'conciliado',comp:'2026-11',obs:'Felipe confirmou em 09/12/2026 (comprovante Pix 04/12 17:22)'},
   {id:'st_d2873218',date:'2026-12-04',hora:'17:24',desc:'Antecipação | Recebimento vendas',amt:47.6,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_778423df',date:'2026-12-04',hora:'17:28',desc:'Pix | Maquininha | 64 744 226 JOSAILTON JOSE DE LIRA FILHO',amt:36.82,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'64.744.226 JOSAILTON JOSE DE LIRA FILHO',meio:'PIX',obs:'Líquido: tarifa de R$ 0,18 abatida'},
   {id:'st_eaa685f8',date:'2026-12-04',hora:'17:45',desc:'Transferência | Pix | ROGERIO VIEIRA DA COSTA',amt:195.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'025.027.154-07',meio:'PIX'},
@@ -5418,6 +5418,7 @@ const BAIXAS_PREV = {
   'pvs_valdir_20261109': ['2026-11-07','st_35178f4d','Pix Valdir 07/11 13:20'], // SALÁRIO VALDIR out/26
   'pvs_rodrigo_20261109': ['2026-11-07','cx_20261107_sal_rodrigo','Pago em dinheiro R$ 1.226,56 (desconto de R$ 70,24 de 1 dia de férias)'], // SALÁRIO RODRIGO out/26
   'pvs_soldado_20261109': ['2026-11-06','st_1e80123f','Pix André (Soldado) 06/11 21:06'], // SALÁRIO SOLDADO out/26
+  'pvc_adailton_202611': ['2026-12-04','st_d8c122b0','Pix Adailton R$ 2.744,45 em 04/12 17:22'], // ADAILTON ref. nov/26 1/14
   'df_1efe379c': ['2026-12-08','st_e102ecf6','Pix QR Code CAERN R$ 361,29 em 08/12 10:59'], // CAERN 18/54
   'pv_7794f52c': ['2026-11-18','st_19b965a8','Quitada: boleto Leader Consultoria R$ 874,54 pago 18/11 17:38 (Felipe 09/12: não há mais boleto da DUX)'], // DUX 3/3
   'pv_8cf5d5f4': ['2026-12-02','st_5b8dde34','Boleto Leader Consultoria pago 02/12 12:49 com juros R$ 78,86'], // DUX 2/3
