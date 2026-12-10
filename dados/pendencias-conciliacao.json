@@ -184,33 +184,6 @@
     "Jader"
    ]
   },
-  "pix_nao_entrou:-P86yrj6P_cp9qezL6oA": {
-   "id": "pix_nao_entrou:-P86yrj6P_cp9qezL6oA",
-   "tipo": "pix_nao_entrou",
-   "ficha": {
-    "cliente": "Selma",
-    "pedido": 8965,
-    "valor": 75.0,
-    "pag": "Cartão 3x",
-    "vendedor": "Soares",
-    "entregador": "Rodrigo",
-    "rota": "Sul"
-   },
-   "detalhe": "PIX de R$ 75,00 do comprovante (05/12 14:44) não entrou na Stone — pagador: Manassés Nóbrega Lucas",
-   "valor": 75.0,
-   "imagem": null,
-   "dia": "2026-12-05",
-   "pedido_k": "-P864b-emIrGrgABS8NZ",
-   "comp_id": "-P86yrj6P_cp9qezL6oA",
-   "comp_dia": "2026-12-05",
-   "t_comp": 1796492640.0,
-   "foto_valor": 75.0,
-   "nomes": [
-    "Selma",
-    "Manassés Nóbrega Lucas",
-    "Selma"
-   ]
-  },
   "valor_difere:-P8G_WVI1CE0vfWiKCTx": {
    "id": "valor_difere:-P8G_WVI1CE0vfWiKCTx",
    "tipo": "valor_difere",
@@ -951,6 +924,35 @@
    ],
    "resolvido_em": "2026-12-07",
    "motivo": "comprovante localizado (lançado em 05/12 17:52 por Soares)"
+  },
+  {
+   "id": "pix_nao_entrou:-P86yrj6P_cp9qezL6oA",
+   "tipo": "pix_nao_entrou",
+   "ficha": {
+    "cliente": "Selma",
+    "pedido": 8965,
+    "valor": 75.0,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "PIX de R$ 75,00 do comprovante (05/12 14:44) não entrou na Stone — pagador: Manassés Nóbrega Lucas",
+   "valor": 75.0,
+   "imagem": null,
+   "dia": "2026-12-05",
+   "pedido_k": "-P864b-emIrGrgABS8NZ",
+   "comp_id": "-P86yrj6P_cp9qezL6oA",
+   "comp_dia": "2026-12-05",
+   "t_comp": 1796492640.0,
+   "foto_valor": 75.0,
+   "nomes": [
+    "Selma",
+    "Manassés Nóbrega Lucas",
+    "Selma"
+   ],
+   "resolvido_em": "2026-12-09",
+   "motivo": "PIX localizado na Stone (05/12 14:44)"
   }
  ],
  "enviados": [
@@ -980,7 +982,8 @@
   "2026-12-04",
   "2026-12-05",
   "2026-12-07",
-  "2026-12-08"
+  "2026-12-08",
+  "2026-12-09"
  ],
  "links_aguardando": {}
 }
