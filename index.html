@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 09/12 · 19:22
+        Stone · 10/12 · 03:17
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -5256,10 +5256,10 @@ const RAW = [
   {id:'st_36bdbb56',date:'2026-12-09',hora:'09:57',desc:'Pix | Maquininha | JULIANA KELLY DA SILVA FLORENCIO',amt:74.63,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'089.218.714-03',meio:'PIX',obs:'Líquido: tarifa de R$ 0,37 abatida'},
   {id:'st_b7adf214',date:'2026-12-09',hora:'10:05',desc:'Transferência | Pix | Thayrone Pires de Souza',amt:45.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'705.675.294-28',meio:'PIX'},
   {id:'st_e0e5c1ad',date:'2026-12-09',hora:'10:08',desc:'Pix | Maquininha | MICHAEL DAMONNE ARAUJO DE OLIVEIRA',amt:99.5,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'700.522.424-80',meio:'PIX',obs:'Líquido: tarifa de R$ 0,50 abatida'},
-  {id:'st_e1b8ed10',date:'2026-12-09',hora:'10:10',desc:'Transferência | Pix | 99 TECNOLOGIA LTDA',amt:10.98,type:'DEBIT',conta:'Stone',cat:'4.4.6',cli:'99 TECNOLOGIA LTDA',meio:'PIX'},
+  {id:'st_e1b8ed10',date:'2026-12-09',hora:'10:10',desc:'Corrida 99 para entregar pedido',banco:'Transferência | Pix | 99 TECNOLOGIA LTDA',amt:10.98,type:'DEBIT',conta:'Stone',cat:'4.4.7',cli:'99 TECNOLOGIA LTDA',meio:'PIX',status_fixo:'conciliado',comp:'2026-12'},
   {id:'st_2974dcce',date:'2026-12-09',hora:'10:18',desc:'Antecipação | Recebimento vendas',amt:154.48,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
-  {id:'st_16fe3aae',date:'2026-12-09',hora:'10:21',desc:'Devolução | Pix | 99 TECNOLOGIA LTDA',amt:10.98,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'99 TECNOLOGIA LTDA',meio:'PIX'},
-  {id:'st_0ff0af25',date:'2026-12-09',hora:'10:22',desc:'Transferência | Pix | 99 TECNOLOGIA LTDA',amt:11.52,type:'DEBIT',conta:'Stone',cat:'4.4.6',cli:'99 TECNOLOGIA LTDA',meio:'PIX'},
+  {id:'st_16fe3aae',date:'2026-12-09',hora:'10:21',desc:'Devolução de corrida 99 (entrega de pedido)',banco:'Devolução | Pix | 99 TECNOLOGIA LTDA',amt:10.98,type:'CREDIT',conta:'Stone',cat:'4.4.7',cli:'99 TECNOLOGIA LTDA',meio:'PIX',status_fixo:'conciliado',comp:'2026-12'},
+  {id:'st_0ff0af25',date:'2026-12-09',hora:'10:22',desc:'Corrida 99 para entregar pedido',banco:'Transferência | Pix | 99 TECNOLOGIA LTDA',amt:11.52,type:'DEBIT',conta:'Stone',cat:'4.4.7',cli:'99 TECNOLOGIA LTDA',meio:'PIX',status_fixo:'conciliado',comp:'2026-12'},
   {id:'st_1a05f194',date:'2026-12-09',hora:'11:09',desc:'Antecipação | Recebimento vendas',amt:45.62,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_b286de4e',date:'2026-12-09',hora:'11:22',desc:'Pix | Maquininha | SAMUEL OLIVEIRA DA SILVA',amt:164.08,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'011.672.584-28',meio:'PIX',obs:'Líquido: tarifa de R$ 0,82 abatida'},
   {id:'st_4ec40ff5',date:'2026-12-09',hora:'11:31',desc:'Antecipação | Recebimento vendas',amt:64.4,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
@@ -5271,7 +5271,7 @@ const RAW = [
   {id:'st_9084aafe',date:'2026-12-09',hora:'11:59',desc:'Transferência | Pix | RAYNARA THAYSE MEDEIROS DA SILVA',amt:19.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'702.398.774-62',meio:'PIX'},
   {id:'st_67b90579',date:'2026-12-09',hora:'12:17',desc:'Pix | Maquininha | EXPEDITO DA SILVA',amt:37.81,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'025.048.514-13',meio:'PIX',obs:'Líquido: tarifa de R$ 0,19 abatida'},
   {id:'st_db2f9ee8',date:'2026-12-09',hora:'12:22',desc:'Transferência | Pix | IRACI FERREIRA CAVALCANTE',amt:245.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'029.155.364-81',meio:'PIX'},
-  {id:'st_9fe7df67',date:'2026-12-09',hora:'12:27',desc:'Pagamento | SUPLEY LAB ALIM SUPL NUT LTDA',amt:3591.45,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA',meio:'Boleto'},
+  {id:'st_9fe7df67',date:'2026-12-09',hora:'12:27',desc:'Fornecedor – Probiótica nfe 1.062.387 parc. 3/7',banco:'Pagamento | SUPLEY LAB ALIM SUPL NUT LTDA',amt:3591.45,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12'},
   {id:'st_f5230b04',date:'2026-12-09',hora:'12:29',desc:'Antecipação | Recebimento vendas',amt:314.26,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_159375c5',date:'2026-12-09',hora:'12:31',desc:'Transferência | Pix | MARIA JUCILAIDE RIBEIRO DA SILVA',amt:49.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'MARIA JUCILAIDE RIBEIRO DA SILVA',meio:'PIX'},
   {id:'st_c2366f23',date:'2026-12-09',hora:'12:31',desc:'Transferência | Pix | SAMUEL FABRICIO DE MELO',amt:105.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'017.652.174-74',meio:'PIX'},
@@ -5321,7 +5321,13 @@ const RAW = [
   {id:'pb_4c2c38f8',date:'2026-12-09',hora:'00:06',desc:'Investimento no PagBank (CDB Cofrinho Turbinado 130%)',banco:'Renda Fixa - CDB Cofrinho Turbinado 130%',amt:24.01,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'},
   {id:'pb_00d6cb32',date:'2026-12-09',hora:'06:22',desc:'Vendas - Disponivel DEBITO VISA',amt:14.45,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'},
   {id:'pb_74a5b02c',date:'2026-12-09',hora:'07:40',desc:'Vendas - Disponivel PIX',amt:4.95,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
-  {id:'pb_1e809aee',date:'2026-12-09',hora:'12:14',desc:'Investimento no PagBank (CDB automático 130%)',banco:'Renda Fixa - CDB Automático 130%',amt:19.4,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'}
+  {id:'pb_1e809aee',date:'2026-12-09',hora:'12:14',desc:'Investimento no PagBank (CDB automático 130%)',banco:'Renda Fixa - CDB Automático 130%',amt:19.4,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'},
+  // SYNC 10/12/2026 11:37
+  {id:'st_e96ad1ef',date:'2026-12-09',hora:'19:23',desc:'Fornecedor – Bodyaction NF 006.449/9 (venc. 04/12)',banco:'Pagamento | RAINHA LABORATORIO NUTRACEUTIC',amt:5229.68,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12',obs:'Boleto de R$ 5.290,68 = parcela R$ 5.229,68 + juros/multa R$ 61,00'},
+  {id:'st_e96ad1ef_juros',date:'2026-12-09',hora:'19:23',desc:'Juros/multa em atraso – Bodyaction NF 006.449/9 (venc. 04/12)',banco:'Pagamento | RAINHA LABORATORIO NUTRACEUTIC',amt:61.0,type:'DEBIT',conta:'Stone',cat:'4.2.4',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12'},
+  {id:'st_6acb06ca',date:'2026-12-09',hora:'19:56',desc:'Corrida 99 para entregar pedido',banco:'Transferência | Pix | 99 TECNOLOGIA LTDA',amt:15.6,type:'DEBIT',conta:'Stone',cat:'4.4.7',cli:'99 TECNOLOGIA LTDA',meio:'PIX',status_fixo:'conciliado',comp:'2026-12'},
+  {id:'st_bf000f0e',date:'2026-12-09',hora:'20:06',desc:'Antecipação | Recebimento vendas',amt:58.22,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_7bd7e609',date:'2026-12-10',hora:'03:17',desc:'Antecipação | Crédito | Recebimento vendas',amt:46.13,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'}
 ];
 
 // Estado
@@ -5462,6 +5468,7 @@ const BAIXAS_PREV = {
   'pvs_valdir_20261207': ['2026-12-07','st_1707d165','Salário pago por Pix'],
   'pvs_soares_20261207': ['2026-12-07','st_e61c1e3c','Salário pago por Pix'],
   'pvs_flavio_20261207': ['2026-12-08','cx_20261208_salario_flavio','Salário pago em espécie'],
+  'pv_5944b235': ['2026-12-09','st_e96ad1ef','Boleto Rainha pago 09/12 19:23 com juros R$ 61,00'], // BODYACTION NF 006.449/9
   'pv_2fc6ba85': ['2026-12-01','st_c86827a3','Boleto Rainha/Bodyaction R$ 5.965,47 em 01/12 (5.883,09 + 82,38 juros)'],
   'pv_c55d866c': ['2026-12-01','st_729fa9be','Boleto Supley/Probiótica R$ 2.050,42 em 01/12 (2.008,91 + 41,51 juros)'],
   'pv_fc8a477a': ['2026-11-30','st_f32e2925','Boleto Supley (Max Titanium) R$ 5.903,47 pago 30/11 18:33'],
@@ -8572,7 +8579,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:311.4, em:'10/12/2026 07:22'}, XP:{valor:70.63, em:'10/12/2026 07:22'}, 'Reserva de Emergência':{valor:0.0, em:'10/12/2026 07:22'}};
+const SALDO_BANCO = {Stone:{valor:1620.54, em:'10/12/2026 11:37'}, XP:{valor:70.63, em:'10/12/2026 11:37'}, 'Reserva de Emergência':{valor:0.0, em:'10/12/2026 11:37'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
