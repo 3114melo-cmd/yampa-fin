@@ -117,6 +117,24 @@
     "guia_vencimento": "2026-12-11",
     "obs": "5º dia = 05/12/2026 (contador pede a partir do 3º dia = 03/12); chave NF38471 32261128324667000401550010000384711980845499 / NF38497 32261128324667000401550010000384971631236604 | pedido enviado 05/12 (thread 1a245e3ec42505b2), data limite 09/12; reforço a cada 2 dias | reforço enviado 08/12 (sem resposta do contador) | guia recebida 08/12 (nosso nº 01202600072833395), provisionada em pvicms_bodyfood_20261211"
    }
+  },
+  {
+   "fornecedor": "DR PEANUT (BODY FOOD)",
+   "nf": "38681",
+   "faturado_em": "2026-12-10",
+   "valor": 8624.0,
+   "boletos": [
+    "7x (6x 1.232,37 + 1x 1.229,78) lançadas 11/12 (venc. 14/01 a 15/03/2027; 24/01 domingo e 13/02 sábado mantidos)"
+   ],
+   "obs": "chave NFe 32261228324667000401550010000386811273559131; 50 CX 16 pasta amendoim doce de leite 250g a 172,48/cx",
+   "icms": {
+    "status": "aguardando_5_dias",
+    "obs": "pedir ao contador a partir de 15/12/2026 (5º dia)"
+   },
+   "precificacao": {
+    "status": "aguardando_aprovacao",
+    "enviado_em": "2026-12-11"
+   }
   }
  ],
  "cobrancas_ignoradas": [],
@@ -126,6 +144,7 @@
   "1a2555363c913c19",
   "1a2503304d7e7385",
   "1a25a769c1885a50",
-  "1a25559653463189"
+  "1a25559653463189",
+  "1a264c4c5926b310"
  ]
 }
