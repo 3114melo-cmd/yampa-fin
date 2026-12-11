@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 10/12 · 18:52
+        Stone · 10/12 · 20:17
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -372,7 +372,7 @@ body,.main,.sb{height:100dvh}
         <div class="tipo-b" onclick="selTipo(this,'transf')"><div class="tipo-ic">🔄</div><div class="tipo-lb">Transferência</div></div>
       </div>
       <div class="fr fr2">
-        <div class="fg"><label>Data</label><input type="date" id="m-data" value="2026-12-10"></div>
+        <div class="fg"><label>Data</label><input type="date" id="m-data" value="2026-12-11"></div>
         <div class="fg"><label>Valor (R$)</label><input type="number" id="m-valor" placeholder="0,00" step="0.01" min="0"></div>
       </div>
       <div class="fr fr2" id="m-conta-row">
@@ -5386,6 +5386,8 @@ const RAW = [
   {id:'pb_909cbc84',date:'2026-12-10',hora:'11:45',desc:'Vendas - Disponivel PIX',amt:4.95,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
   {id:'pb_00682bde',date:'2026-12-10',hora:'12:13',desc:'Investimento no PagBank (CDB automático 130%)',banco:'Renda Fixa - CDB Automático 130%',amt:5.9,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'},
   {id:'cx_20261210_dt708',date:'2026-12-10',hora:'23:43',desc:'Compra de mercadorias (fornecedor DT Suplementos) em espécie',amt:708.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'4.2.1',cli:'D T SUPLEMENTOS DISTRIBUIDORA LTDA',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12'},
+  // SYNC 11/12/2026 07:22
+  {id:'st_4fa87bc1',date:'2026-12-10',hora:'20:17',desc:'Gasolina',banco:'Transferência | Pix | M M COMERCIAL DE COMBUSTIVEIS PLANALTO LTDA',amt:70.62,type:'DEBIT',conta:'Stone',cat:'4.6.1',cli:'M M COMERCIAL DE COMBUSTIVEIS PLANALTO LTDA',meio:'PIX',status_fixo:'conciliado'}
 ];
 
 // Estado
@@ -6425,7 +6427,7 @@ let _catPickerTxId = null;
 
 function abrirFiltroData(ev){
   ev.stopPropagation();
-  const hoje = '2026-12-10';
+  const hoje = '2026-12-11';
   const existente = document.getElementById('filtro-popover');
   if(existente) existente.remove();
   const rect = ev.target.getBoundingClientRect();
@@ -7006,7 +7008,7 @@ function aplicarFiltroColuna(campo){
 // ════════════════════════════════
 // STATUS GLOBAL + ORIGEM + CENTRO CUSTO (helpers globais)
 // ════════════════════════════════
-const HOJE_SISTEMA = '2026-12-10';
+const HOJE_SISTEMA = '2026-12-11';
 
 function getStatusTx(t){
   if(t.status==='conciliado') return 'realizado';
@@ -7660,7 +7662,7 @@ function renderJour(){
   const cfMes = window._cfFiltroMes;
   const cfCats = window._cfFiltroCats;
   const cfTipo = window._cfFiltroTipo;
-  const hoje = '2026-12-10';
+  const hoje = '2026-12-11';
 
   let txData;
   if(cfMes){
@@ -8639,7 +8641,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:1266.55, em:'10/12/2026 19:21'}, XP:{valor:83.13, em:'10/12/2026 19:21'}, 'Reserva de Emergência':{valor:0.0, em:'10/12/2026 19:21'}};
+const SALDO_BANCO = {Stone:{valor:1195.93, em:'11/12/2026 07:22'}, XP:{valor:83.13, em:'11/12/2026 07:22'}, 'Reserva de Emergência':{valor:0.0, em:'11/12/2026 07:22'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
