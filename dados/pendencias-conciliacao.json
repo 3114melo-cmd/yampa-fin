@@ -1,369 +1,5 @@
 {
- "abertas": {
-  "valor_difere:-P7TGuoneJgArTOuiiVf": {
-   "id": "valor_difere:-P7TGuoneJgArTOuiiVf",
-   "tipo": "valor_difere",
-   "ficha": {
-    "cliente": "Gislany",
-    "pedido": 8434,
-    "valor": 90.0,
-    "pag": "PIX Pendente ⏳",
-    "vendedor": "Renato",
-    "entregador": "Cooperativa",
-    "rota": "Norte"
-   },
-   "detalhe": "Comprovante mostra R$ 45,00\nMas o pedido foi lançado R$ 90,00 (verificar)",
-   "valor": 45.0,
-   "imagem": null,
-   "dia": "2026-11-28",
-   "pedido_k": "-P7TGuoneJgArTOuiiVf",
-   "comp_id": "-P7YFbBW0HpUOUtiFYtU",
-   "comp_dia": "2026-11-28",
-   "t_comp": 1795819080.0,
-   "foto_valor": 45.0,
-   "nomes": [
-    "Gislany",
-    "GISLANY MONICA DA MATA OLIVEIRA",
-    "Gislany"
-   ]
-  },
-  "valor_difere:-P7XR2hDWDASMMe3gRdm": {
-   "id": "valor_difere:-P7XR2hDWDASMMe3gRdm",
-   "tipo": "valor_difere",
-   "ficha": {
-    "cliente": "Pablo",
-    "pedido": 8492,
-    "valor": 100.0,
-    "pag": "PIX Pendente ⏳",
-    "vendedor": "Renato",
-    "entregador": "Juninho",
-    "rota": "Norte"
-   },
-   "detalhe": "Comprovante mostra R$ 99,90\nMas o pedido foi lançado R$ 100,00 (verificar)",
-   "valor": 0.1,
-   "imagem": null,
-   "dia": "2026-11-28",
-   "pedido_k": "-P7XR2hDWDASMMe3gRdm",
-   "comp_id": "-P7YNwXHewbG7coG7Bnk",
-   "comp_dia": "2026-11-28",
-   "t_comp": 1795874280.0,
-   "foto_valor": 99.9,
-   "nomes": [
-    "Pablo",
-    "Pablo Santos da Cruz",
-    "Pablo"
-   ]
-  },
-  "sem_comprovante:-P7nKeXfoujMNAiNk3sQ": {
-   "id": "sem_comprovante:-P7nKeXfoujMNAiNk3sQ",
-   "tipo": "sem_comprovante",
-   "ficha": {
-    "cliente": "Rafael",
-    "pedido": 8700,
-    "valor": 139.9,
-    "pag": "PIX Pendente ⏳",
-    "vendedor": "Soares",
-    "entregador": "Nathan",
-    "rota": "Norte"
-   },
-   "detalhe": "",
-   "valor": 139.9,
-   "imagem": null,
-   "dia": "2026-12-01",
-   "pedido_k": "-P7nKeXfoujMNAiNk3sQ",
-   "comp_id": null,
-   "comp_dia": null,
-   "t_comp": null,
-   "foto_valor": null,
-   "nomes": [
-    "Rafael"
-   ]
-  },
-  "valor_difere:-P7quaCtcSPCg08arr_G": {
-   "id": "valor_difere:-P7quaCtcSPCg08arr_G",
-   "tipo": "valor_difere",
-   "ficha": {
-    "cliente": "Andrezza",
-    "pedido": 8727,
-    "valor": 55.0,
-    "pag": "PIX Pendente ⏳",
-    "vendedor": "Renato",
-    "entregador": "Nathan",
-    "rota": "Sul"
-   },
-   "detalhe": "Comprovante mostra R$ 60,00\nMas o pedido foi lançado R$ 55,00 (verificar)",
-   "valor": 5.0,
-   "imagem": null,
-   "dia": "2026-12-03",
-   "pedido_k": "-P7quaCtcSPCg08arr_G",
-   "comp_id": "-P7skRvW9YWs_nK4FBm7",
-   "comp_dia": "2026-12-02",
-   "t_comp": 1796248555.79,
-   "foto_valor": 60.0,
-   "nomes": [
-    "Alessandro Gregório",
-    "Andrezza"
-   ]
-  },
-  "valor_difere:-P80TyY-X6WwA9Vv-q-7": {
-   "id": "valor_difere:-P80TyY-X6WwA9Vv-q-7",
-   "tipo": "valor_difere",
-   "ficha": {
-    "cliente": "Magna",
-    "pedido": 8881,
-    "valor": 110.0,
-    "pag": "PIX Pendente ⏳",
-    "vendedor": "Soares",
-    "entregador": "Rodrigo",
-    "rota": "Sul"
-   },
-   "detalhe": "Comprovante mostra R$ 109,90\nMas o pedido foi lançado R$ 110,00 (verificar)",
-   "valor": 0.1,
-   "imagem": null,
-   "dia": "2026-12-05",
-   "pedido_k": "-P80TyY-X6WwA9Vv-q-7",
-   "comp_id": "-P86Bc1_4aaPTJZe4mpN",
-   "comp_dia": "2026-12-05",
-   "t_comp": 1796478540.0,
-   "foto_valor": 109.9,
-   "nomes": [
-    "Magna",
-    "Francimagna Gomes Calixto Martins",
-    "Magna"
-   ]
-  },
-  "valor_difere:-P815fdKHvl7vLQSr7-B": {
-   "id": "valor_difere:-P815fdKHvl7vLQSr7-B",
-   "tipo": "valor_difere",
-   "ficha": {
-    "cliente": "Erelim",
-    "pedido": 8898,
-    "valor": 139.9,
-    "pag": "Cartão 3x",
-    "vendedor": "Soares",
-    "entregador": "Rodrigo",
-    "rota": "Sul"
-   },
-   "detalhe": "Comprovante mostra R$ 189,80\nMas o pedido foi lançado R$ 139,90 (verificar)",
-   "valor": 49.9,
-   "imagem": null,
-   "dia": "2026-12-05",
-   "pedido_k": "-P815fdKHvl7vLQSr7-B",
-   "comp_id": "-P86yZTpQVBHNpvRmcbI",
-   "comp_dia": "2026-12-05",
-   "t_comp": 1796499720.0,
-   "foto_valor": 189.8,
-   "nomes": [
-    "Erlim",
-    "Hamana Erelim Brito da Nóbrega",
-    "Erelim"
-   ]
-  },
-  "sem_comprovante:-P86KO0gzsKwYWSAsUEz": {
-   "id": "sem_comprovante:-P86KO0gzsKwYWSAsUEz",
-   "tipo": "sem_comprovante",
-   "ficha": {
-    "cliente": "Jader",
-    "pedido": 8969,
-    "valor": 315.0,
-    "pag": "PIX Pendente ⏳ + Cartão 3x",
-    "vendedor": "Soares",
-    "entregador": "Juninho",
-    "rota": "Norte"
-   },
-   "detalhe": "",
-   "valor": 315.0,
-   "imagem": null,
-   "dia": "2026-12-05",
-   "pedido_k": "-P86KO0gzsKwYWSAsUEz",
-   "comp_id": null,
-   "comp_dia": null,
-   "t_comp": null,
-   "foto_valor": null,
-   "nomes": [
-    "Jader"
-   ]
-  },
-  "valor_difere:-P8G_WVI1CE0vfWiKCTx": {
-   "id": "valor_difere:-P8G_WVI1CE0vfWiKCTx",
-   "tipo": "valor_difere",
-   "ficha": {
-    "cliente": "Geyson",
-    "pedido": 9017,
-    "valor": 109.9,
-    "pag": "PIX Pago ✅",
-    "vendedor": "Soares",
-    "entregador": "Rodrigo",
-    "rota": "Sul"
-   },
-   "detalhe": "Comprovante mostra R$ 108,90\nMas o pedido foi lançado R$ 109,90 (verificar)",
-   "valor": 1.0,
-   "imagem": null,
-   "dia": "2026-12-07",
-   "pedido_k": "-P8G_WVI1CE0vfWiKCTx",
-   "comp_id": "-P8HeWDrNSqnbiFuq14a",
-   "comp_dia": "2026-12-07",
-   "t_comp": 1796664000.0,
-   "foto_valor": 99.0,
-   "nomes": [
-    "Geyson",
-    "Geyson Jefferson Lima de Araújo",
-    "Geyson"
-   ]
-  },
-  "valor_difere:-P8GpM5rOEZ2pHZ-Qwe4": {
-   "id": "valor_difere:-P8GpM5rOEZ2pHZ-Qwe4",
-   "tipo": "valor_difere",
-   "ficha": {
-    "cliente": "Adriana",
-    "pedido": 9024,
-    "valor": 100.0,
-    "pag": "Cartão 3x",
-    "vendedor": "Soares",
-    "entregador": "Rodrigo",
-    "rota": "Sul"
-   },
-   "detalhe": "Comprovante mostra R$ 99,00\nMas o pedido foi lançado R$ 100,00 (verificar)",
-   "valor": 1.0,
-   "imagem": null,
-   "dia": "2026-12-07",
-   "pedido_k": "-P8GpM5rOEZ2pHZ-Qwe4",
-   "comp_id": "-P8HeESw59stWk1uHpWh",
-   "comp_dia": "2026-12-07",
-   "t_comp": 1796677560.0,
-   "foto_valor": 99.0,
-   "nomes": [
-    "Adriana",
-    "Adriana C Costa Dias",
-    "Adriana"
-   ]
-  },
-  "sem_comprovante:-P8LXOx0c60sk8MWDkDG": {
-   "id": "sem_comprovante:-P8LXOx0c60sk8MWDkDG",
-   "tipo": "sem_comprovante",
-   "ficha": {
-    "cliente": "Devanete",
-    "pedido": 9086,
-    "valor": 75.0,
-    "pag": "Cartão 3x",
-    "vendedor": "Renato",
-    "entregador": "Nathan",
-    "rota": "Sul"
-   },
-   "detalhe": "",
-   "valor": 75.0,
-   "imagem": null,
-   "dia": "2026-12-08",
-   "pedido_k": "-P8LXOx0c60sk8MWDkDG",
-   "comp_id": null,
-   "comp_dia": null,
-   "t_comp": null,
-   "foto_valor": null,
-   "nomes": [
-    "Devanete"
-   ]
-  },
-  "sem_comprovante:-P8LdknaGvDfCz1col7I": {
-   "id": "sem_comprovante:-P8LdknaGvDfCz1col7I",
-   "tipo": "sem_comprovante",
-   "ficha": {
-    "cliente": "Flávio",
-    "pedido": 9090,
-    "valor": 160.0,
-    "pag": "Cartão 4x",
-    "vendedor": "Renato",
-    "entregador": "Nathan",
-    "rota": "Sul"
-   },
-   "detalhe": "",
-   "valor": 160.0,
-   "imagem": null,
-   "dia": "2026-12-08",
-   "pedido_k": "-P8LdknaGvDfCz1col7I",
-   "comp_id": null,
-   "comp_dia": null,
-   "t_comp": null,
-   "foto_valor": null,
-   "nomes": [
-    "Flávio"
-   ]
-  },
-  "sem_comprovante:-P8Lir9Sj0A-DGfqT4AS": {
-   "id": "sem_comprovante:-P8Lir9Sj0A-DGfqT4AS",
-   "tipo": "sem_comprovante",
-   "ficha": {
-    "cliente": "Eliseu",
-    "pedido": 9096,
-    "valor": 55.0,
-    "pag": "PIX Pendente ⏳",
-    "vendedor": "Soares",
-    "entregador": "Nathan",
-    "rota": "Sul"
-   },
-   "detalhe": "",
-   "valor": 55.0,
-   "imagem": null,
-   "dia": "2026-12-08",
-   "pedido_k": "-P8Lir9Sj0A-DGfqT4AS",
-   "comp_id": null,
-   "comp_dia": null,
-   "t_comp": null,
-   "foto_valor": null,
-   "nomes": [
-    "Eliseu"
-   ]
-  },
-  "sem_comprovante:-P8LkqNHtBJ5SwaLWDHn": {
-   "id": "sem_comprovante:-P8LkqNHtBJ5SwaLWDHn",
-   "tipo": "sem_comprovante",
-   "ficha": {
-    "cliente": "Vanessa",
-    "pedido": 9097,
-    "valor": 155.0,
-    "pag": "Cartão 3x",
-    "vendedor": "Soares",
-    "entregador": "Nathan",
-    "rota": "Sul"
-   },
-   "detalhe": "",
-   "valor": 155.0,
-   "imagem": null,
-   "dia": "2026-12-08",
-   "pedido_k": "-P8LkqNHtBJ5SwaLWDHn",
-   "comp_id": null,
-   "comp_dia": null,
-   "t_comp": null,
-   "foto_valor": null,
-   "nomes": [
-    "Vanessa"
-   ]
-  },
-  "sem_comprovante:-P8MfiL_dP6xr9khqrH-": {
-   "id": "sem_comprovante:-P8MfiL_dP6xr9khqrH-",
-   "tipo": "sem_comprovante",
-   "ficha": {
-    "cliente": "Geane",
-    "pedido": 9128,
-    "valor": 106.0,
-    "pag": "PIX Pago ✅",
-    "vendedor": "Soares",
-    "entregador": "Cooperativa",
-    "rota": "Norte"
-   },
-   "detalhe": "",
-   "valor": 106.0,
-   "imagem": null,
-   "dia": "2026-12-08",
-   "pedido_k": "-P8MfiL_dP6xr9khqrH-",
-   "comp_id": null,
-   "comp_dia": null,
-   "t_comp": null,
-   "foto_valor": null,
-   "nomes": [
-    "Geane"
-   ]
-  }
- },
+ "abertas": {},
  "resolvidas": [
   {
    "id": "sem_comprovante:-P5q27SNRmrg8mKAFXZU",
@@ -953,6 +589,397 @@
    ],
    "resolvido_em": "2026-12-09",
    "motivo": "PIX localizado na Stone (05/12 14:44)"
+  },
+  {
+   "id": "valor_difere:-P7TGuoneJgArTOuiiVf",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Gislany",
+    "pedido": 8434,
+    "valor": 90.0,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Renato",
+    "entregador": "Cooperativa",
+    "rota": "Norte"
+   },
+   "detalhe": "Comprovante mostra R$ 45,00\nMas o pedido foi lançado R$ 90,00 (verificar)",
+   "valor": 45.0,
+   "imagem": null,
+   "dia": "2026-11-28",
+   "pedido_k": "-P7TGuoneJgArTOuiiVf",
+   "comp_id": "-P7YFbBW0HpUOUtiFYtU",
+   "comp_dia": "2026-11-28",
+   "t_comp": 1795819080.0,
+   "foto_valor": 45.0,
+   "nomes": [
+    "Gislany",
+    "GISLANY MONICA DA MATA OLIVEIRA",
+    "Gislany"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "valor_difere:-P7XR2hDWDASMMe3gRdm",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Pablo",
+    "pedido": 8492,
+    "valor": 100.0,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Renato",
+    "entregador": "Juninho",
+    "rota": "Norte"
+   },
+   "detalhe": "Comprovante mostra R$ 99,90\nMas o pedido foi lançado R$ 100,00 (verificar)",
+   "valor": 0.1,
+   "imagem": null,
+   "dia": "2026-11-28",
+   "pedido_k": "-P7XR2hDWDASMMe3gRdm",
+   "comp_id": "-P7YNwXHewbG7coG7Bnk",
+   "comp_dia": "2026-11-28",
+   "t_comp": 1795874280.0,
+   "foto_valor": 99.9,
+   "nomes": [
+    "Pablo",
+    "Pablo Santos da Cruz",
+    "Pablo"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "sem_comprovante:-P7nKeXfoujMNAiNk3sQ",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Rafael",
+    "pedido": 8700,
+    "valor": 139.9,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Soares",
+    "entregador": "Nathan",
+    "rota": "Norte"
+   },
+   "detalhe": "",
+   "valor": 139.9,
+   "imagem": null,
+   "dia": "2026-12-01",
+   "pedido_k": "-P7nKeXfoujMNAiNk3sQ",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Rafael"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "valor_difere:-P7quaCtcSPCg08arr_G",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Andrezza",
+    "pedido": 8727,
+    "valor": 55.0,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Renato",
+    "entregador": "Nathan",
+    "rota": "Sul"
+   },
+   "detalhe": "Comprovante mostra R$ 60,00\nMas o pedido foi lançado R$ 55,00 (verificar)",
+   "valor": 5.0,
+   "imagem": null,
+   "dia": "2026-12-03",
+   "pedido_k": "-P7quaCtcSPCg08arr_G",
+   "comp_id": "-P7skRvW9YWs_nK4FBm7",
+   "comp_dia": "2026-12-02",
+   "t_comp": 1796248555.79,
+   "foto_valor": 60.0,
+   "nomes": [
+    "Alessandro Gregório",
+    "Andrezza"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "valor_difere:-P80TyY-X6WwA9Vv-q-7",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Magna",
+    "pedido": 8881,
+    "valor": 110.0,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "Comprovante mostra R$ 109,90\nMas o pedido foi lançado R$ 110,00 (verificar)",
+   "valor": 0.1,
+   "imagem": null,
+   "dia": "2026-12-05",
+   "pedido_k": "-P80TyY-X6WwA9Vv-q-7",
+   "comp_id": "-P86Bc1_4aaPTJZe4mpN",
+   "comp_dia": "2026-12-05",
+   "t_comp": 1796478540.0,
+   "foto_valor": 109.9,
+   "nomes": [
+    "Magna",
+    "Francimagna Gomes Calixto Martins",
+    "Magna"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "valor_difere:-P815fdKHvl7vLQSr7-B",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Erelim",
+    "pedido": 8898,
+    "valor": 139.9,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "Comprovante mostra R$ 189,80\nMas o pedido foi lançado R$ 139,90 (verificar)",
+   "valor": 49.9,
+   "imagem": null,
+   "dia": "2026-12-05",
+   "pedido_k": "-P815fdKHvl7vLQSr7-B",
+   "comp_id": "-P86yZTpQVBHNpvRmcbI",
+   "comp_dia": "2026-12-05",
+   "t_comp": 1796499720.0,
+   "foto_valor": 189.8,
+   "nomes": [
+    "Erlim",
+    "Hamana Erelim Brito da Nóbrega",
+    "Erelim"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "sem_comprovante:-P86KO0gzsKwYWSAsUEz",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Jader",
+    "pedido": 8969,
+    "valor": 315.0,
+    "pag": "PIX Pendente ⏳ + Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Juninho",
+    "rota": "Norte"
+   },
+   "detalhe": "",
+   "valor": 315.0,
+   "imagem": null,
+   "dia": "2026-12-05",
+   "pedido_k": "-P86KO0gzsKwYWSAsUEz",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Jader"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "valor_difere:-P8G_WVI1CE0vfWiKCTx",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Geyson",
+    "pedido": 9017,
+    "valor": 109.9,
+    "pag": "PIX Pago ✅",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "Comprovante mostra R$ 108,90\nMas o pedido foi lançado R$ 109,90 (verificar)",
+   "valor": 1.0,
+   "imagem": null,
+   "dia": "2026-12-07",
+   "pedido_k": "-P8G_WVI1CE0vfWiKCTx",
+   "comp_id": "-P8HeWDrNSqnbiFuq14a",
+   "comp_dia": "2026-12-07",
+   "t_comp": 1796664000.0,
+   "foto_valor": 99.0,
+   "nomes": [
+    "Geyson",
+    "Geyson Jefferson Lima de Araújo",
+    "Geyson"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "valor_difere:-P8GpM5rOEZ2pHZ-Qwe4",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Adriana",
+    "pedido": 9024,
+    "valor": 100.0,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "Comprovante mostra R$ 99,00\nMas o pedido foi lançado R$ 100,00 (verificar)",
+   "valor": 1.0,
+   "imagem": null,
+   "dia": "2026-12-07",
+   "pedido_k": "-P8GpM5rOEZ2pHZ-Qwe4",
+   "comp_id": "-P8HeESw59stWk1uHpWh",
+   "comp_dia": "2026-12-07",
+   "t_comp": 1796677560.0,
+   "foto_valor": 99.0,
+   "nomes": [
+    "Adriana",
+    "Adriana C Costa Dias",
+    "Adriana"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "sem_comprovante:-P8LXOx0c60sk8MWDkDG",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Devanete",
+    "pedido": 9086,
+    "valor": 75.0,
+    "pag": "Cartão 3x",
+    "vendedor": "Renato",
+    "entregador": "Nathan",
+    "rota": "Sul"
+   },
+   "detalhe": "",
+   "valor": 75.0,
+   "imagem": null,
+   "dia": "2026-12-08",
+   "pedido_k": "-P8LXOx0c60sk8MWDkDG",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Devanete"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "sem_comprovante:-P8LdknaGvDfCz1col7I",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Flávio",
+    "pedido": 9090,
+    "valor": 160.0,
+    "pag": "Cartão 4x",
+    "vendedor": "Renato",
+    "entregador": "Nathan",
+    "rota": "Sul"
+   },
+   "detalhe": "",
+   "valor": 160.0,
+   "imagem": null,
+   "dia": "2026-12-08",
+   "pedido_k": "-P8LdknaGvDfCz1col7I",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Flávio"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "sem_comprovante:-P8Lir9Sj0A-DGfqT4AS",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Eliseu",
+    "pedido": 9096,
+    "valor": 55.0,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Soares",
+    "entregador": "Nathan",
+    "rota": "Sul"
+   },
+   "detalhe": "",
+   "valor": 55.0,
+   "imagem": null,
+   "dia": "2026-12-08",
+   "pedido_k": "-P8Lir9Sj0A-DGfqT4AS",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Eliseu"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "sem_comprovante:-P8LkqNHtBJ5SwaLWDHn",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Vanessa",
+    "pedido": 9097,
+    "valor": 155.0,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Nathan",
+    "rota": "Sul"
+   },
+   "detalhe": "",
+   "valor": 155.0,
+   "imagem": null,
+   "dia": "2026-12-08",
+   "pedido_k": "-P8LkqNHtBJ5SwaLWDHn",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Vanessa"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "sem_comprovante:-P8MfiL_dP6xr9khqrH-",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Geane",
+    "pedido": 9128,
+    "valor": 106.0,
+    "pag": "PIX Pago ✅",
+    "vendedor": "Soares",
+    "entregador": "Cooperativa",
+    "rota": "Norte"
+   },
+   "detalhe": "",
+   "valor": 106.0,
+   "imagem": null,
+   "dia": "2026-12-08",
+   "pedido_k": "-P8MfiL_dP6xr9khqrH-",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Geane"
+   ],
+   "resolvido_em": "2026-12-12",
+   "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
   }
  ],
  "enviados": [
