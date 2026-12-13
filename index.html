@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 12/12 · 18:01
+        Stone · 13/12 · 17:09
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -5521,7 +5521,12 @@ const RAW = [
   {id:'pb_3f4f0c82',date:'2026-12-11',hora:'13:52',desc:'Vendas - Disponivel DEBITO MASTERCARD',amt:10.64,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'},
   {id:'pb_a70b2f65',date:'2026-12-12',hora:'05:34',desc:'Vendas - Disponivel PIX',amt:4.91,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
   {id:'pb_a2f20aa7',date:'2026-12-12',hora:'06:28',desc:'Vendas - Disponivel CREDITO MASTERCARD',amt:90.26,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'},
-  {id:'pb_92f340d1',date:'2026-12-12',hora:'09:55',desc:'Vendas - Disponivel DEBITO MASTERCARD',amt:4.88,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'}
+  {id:'pb_92f340d1',date:'2026-12-12',hora:'09:55',desc:'Vendas - Disponivel DEBITO MASTERCARD',amt:4.88,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'},
+  // SYNC 13/12/2026 19:21
+  {id:'st_ba3df4c6',date:'2026-12-13',hora:'15:12',desc:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',amt:700.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX'},
+  {id:'st_6c55f204',date:'2026-12-13',hora:'15:16',desc:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',amt:200.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX'},
+  {id:'st_0dd6a221',date:'2026-12-13',hora:'15:17',desc:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',amt:200.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX'},
+  {id:'st_2d4dc461',date:'2026-12-13',hora:'17:09',desc:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',amt:100.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX'}
 ];
 
 // Estado
@@ -8776,7 +8781,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:5422.58, em:'13/12/2026 07:21'}, XP:{valor:83.13, em:'13/12/2026 07:21'}, 'Reserva de Emergência':{valor:110.69, em:'13/12/2026 07:21'}};
+const SALDO_BANCO = {Stone:{valor:4222.58, em:'13/12/2026 19:21'}, XP:{valor:83.13, em:'13/12/2026 19:21'}, 'Reserva de Emergência':{valor:110.69, em:'13/12/2026 19:21'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
