@@ -1,5 +1,31 @@
 {
- "abertas": {},
+ "abertas": {
+  "sem_comprovante:-P8fOVpt2bjCcvP9QQue": {
+   "id": "sem_comprovante:-P8fOVpt2bjCcvP9QQue",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Júlio",
+    "pedido": 9358,
+    "valor": 129.9,
+    "pag": "Cartão 3x",
+    "vendedor": "Renato",
+    "entregador": "Rodrigo",
+    "rota": "Norte"
+   },
+   "detalhe": "",
+   "valor": 129.9,
+   "imagem": null,
+   "dia": "2026-12-12",
+   "pedido_k": "-P8fOVpt2bjCcvP9QQue",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Júlio"
+   ]
+  }
+ },
  "resolvidas": [
   {
    "id": "sem_comprovante:-P5q27SNRmrg8mKAFXZU",
@@ -1012,7 +1038,8 @@
   "2026-12-08",
   "2026-12-09",
   "2026-12-10",
-  "2026-12-11"
+  "2026-12-11",
+  "2026-12-12"
  ],
  "links_aguardando": {}
 }
