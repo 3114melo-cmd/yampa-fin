@@ -128,8 +128,10 @@
    ],
    "obs": "chave NFe 32261228324667000401550010000386811273559131; 50 CX 16 pasta amendoim doce de leite 250g a 172,48/cx",
    "icms": {
-    "status": "aguardando_5_dias",
-    "obs": "pedir ao contador a partir de 15/12/2026 (5º dia)"
+    "status": "pedido_enviado",
+    "obs": "pedido enviado 15/12 (thread 1a27965ab3e85442), data limite 18/12, sem anexos (limitação da ferramenta); reforço a cada 2 dias",
+    "primeiro_pedido_em": "2026-12-15",
+    "ultimo_envio_em": "2026-12-15"
    },
    "precificacao": {
     "status": "aguardando_aprovacao",
@@ -149,6 +151,7 @@
   "1a264c4b3f00de90",
   "1a26568e5a43b05e",
   "1a25bdca14b8e1ec",
-  "1a26b4425f6ba62d"
+  "1a26b4425f6ba62d",
+  "1a2758f81c45bc82"
  ]
 }
