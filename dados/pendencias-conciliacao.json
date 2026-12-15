@@ -24,6 +24,56 @@
    "nomes": [
     "Júlio"
    ]
+  },
+  "sem_comprovante:-P8p9b4u0K7_rLv9AD2Q": {
+   "id": "sem_comprovante:-P8p9b4u0K7_rLv9AD2Q",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Sheila",
+    "pedido": 9390,
+    "valor": 195.0,
+    "pag": "Cartão 4x",
+    "vendedor": "Renato",
+    "entregador": "Nathan",
+    "rota": "Norte"
+   },
+   "detalhe": "",
+   "valor": 195.0,
+   "imagem": null,
+   "dia": "2026-12-14",
+   "pedido_k": "-P8p9b4u0K7_rLv9AD2Q",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Sheila"
+   ]
+  },
+  "sem_comprovante:-P8qLN763XTKCBDIx6Qe": {
+   "id": "sem_comprovante:-P8qLN763XTKCBDIx6Qe",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Wanessa",
+    "pedido": 9420,
+    "valor": 48.0,
+    "pag": "PIX Pendente ⏳",
+    "vendedor": "Soares",
+    "entregador": "Cooperativa",
+    "rota": "Norte"
+   },
+   "detalhe": "",
+   "valor": 48.0,
+   "imagem": null,
+   "dia": "2026-12-14",
+   "pedido_k": "-P8qLN763XTKCBDIx6Qe",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Wanessa"
+   ]
   }
  },
  "resolvidas": [
@@ -1039,7 +1089,8 @@
   "2026-12-09",
   "2026-12-10",
   "2026-12-11",
-  "2026-12-12"
+  "2026-12-12",
+  "2026-12-14"
  ],
  "links_aguardando": {}
 }
