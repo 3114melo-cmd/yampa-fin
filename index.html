@@ -4560,7 +4560,7 @@ const RAW = [
   {id:'st_8224db0f',date:'2026-11-28',hora:'18:17',desc:'Antecipação | Recebimento vendas',amt:183.3,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_76d2a2aa',date:'2026-11-28',hora:'18:39',desc:'Antecipação | Recebimento vendas',amt:91.46,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_0de1395a',date:'2026-11-28',hora:'18:39',desc:'Antecipação | Recebimento vendas',amt:274.39,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
-  {id:'pvcom_soares_202611',date:'2026-12-15',hora:'--:--',desc:'Comissão SOARES - vendas nov/26 (1%)',amt:588.96,type:'DEBIT',conta:'Stone',cat:'4.4.2',cli:'Soares',meio:'PIX',previsto:true,comp:'2026-11',obs:'1% sobre R$ 58.895,96 vendidos no Bling em nov/2026 (pedidos atendidos)'},
+  {id:'pvcom_soares_202611',date:'2026-12-15',hora:'--:--',desc:'Comissão SOARES - vendas nov/26 (1%)',amt:450.0,type:'DEBIT',conta:'Stone',cat:'4.4.2',cli:'Soares',meio:'PIX',previsto:true,comp:'2026-11',obs:'R$ 138,96 pagos em espécie em 16/12; restam R$ 450,00 = Pix R$ 250,00 (XP 15/12 19:45) + R$ 200,00 (Stone 15/12 19:46) · 1% sobre R$ 58.895,96 vendidos no Bling em nov/2026 (pedidos atendidos)'},
   {id:'pvcom_renato_202611',date:'2026-12-15',hora:'--:--',desc:'Comissão RENATO - vendas nov/26 (1%)',amt:394.56,type:'DEBIT',conta:'Stone',cat:'4.4.2',cli:'Renato',meio:'PIX',previsto:true,comp:'2026-11',obs:'R$ 200,00 pagos em espécie em 15/12 (cx_20261215_com_renato); restam R$ 394,56 · 1% sobre R$ 59.456,15 vendidos no Bling em nov/2026 (pedidos atendidos)'},
   {id:'pvcom_soldado_202611',date:'2026-12-15',hora:'--:--',desc:'Comissão SOLDADO - vendas nov/26 (1%)',amt:547.61,type:'DEBIT',conta:'Stone',cat:'4.4.2',cli:'Soldado',meio:'PIX',previsto:true,comp:'2026-11',obs:'1% sobre R$ 54.761,17 vendidos no Bling em nov/2026 (pedidos atendidos)'},
   {id:'st_605e4f90',date:'2026-11-28',hora:'20:00',desc:'Fornecedor – Bodyaction NF 006.449 parcela 006449/8',banco:'Pagamento | RAINHA LABORATORIO NUTRACEUTIC',amt:5229.68,type:'DEBIT',status_fixo:'conciliado',conta:'Stone',cat:'4.2.1',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto',comp:'2026-11',obs:'Boleto de R$ 5.302,88 = parcela R$ 5.229,68 + juros R$ 73,20 (venc. 24/11, pago 28/11)'},
@@ -5683,6 +5683,9 @@ const RAW = [
   {id:'pb_138c13d6',date:'2026-12-15',hora:'10:42',desc:'Vendas - Disponivel PIX',amt:4.91,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
   {id:'pb_636c2715',date:'2026-12-15',hora:'12:13',desc:'Investimento no PagBank (CDB Automático 130%)',banco:'Renda Fixa - CDB Automático 130%',amt:7.88,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'},
   {id:'cx_20261216_prolabore300',date:'2026-12-16',hora:'11:18',desc:'Pró-labore (espécie)',amt:300.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.2',cli:'Felipe',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12'},
+  {id:'cx_20261216_hextra_soares3',date:'2026-12-16',hora:'14:17',desc:'Horas extras – Soares (restante, espécie)',amt:80.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.12',cli:'Soares',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12',obs:'Parte dos R$ 418,96 pagos em espécie em 16/12'},
+  {id:'cx_20261216_acumfunc_soares',date:'2026-12-16',hora:'14:17',desc:'Acúmulo de função (líder de rota) – Soares (espécie)',amt:200.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.99',cli:'Soares',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12',obs:'Parte dos R$ 418,96 pagos em espécie em 16/12'},
+  {id:'cx_20261216_com_soares',date:'2026-12-16',hora:'14:17',desc:'Comissão SOARES – vendas nov/26 (parte em espécie)',amt:138.96,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'4.4.2',cli:'Soares',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-11',obs:'Parte dos R$ 418,96 pagos em espécie em 16/12'},
 ];
 
 // Estado
@@ -5828,6 +5831,8 @@ const BAIXAS_PREV = {
   'pv_5944b235': ['2026-12-09','st_e96ad1ef','Boleto Rainha pago 09/12 19:23 com juros R$ 61,00'], // BODYACTION NF 006.449/9
   'pvc_underlabzfat_01': ['2026-12-11','st_0289082a','Boleto J.A. Hard pago 11/12 com juros R$ 107,36'],
   'pvs_rodrigo_adi_20261215': ['2026-12-15','cx_20261215_adi_rodrigo','Adiantamento pago em espécie'],
+  'pvc_hextra_soares_202612': ['2026-12-16','cx_20261216_hextra_soares3','Horas extras pagas: R$ 420 espécie 15/12 + R$ 80 espécie 16/12'],
+  'pvc_acumfunc_soares_202612': ['2026-12-16','cx_20261216_acumfunc_soares','Pago em espécie 16/12'],
   'pv_2fc6ba85': ['2026-12-01','st_c86827a3','Boleto Rainha/Bodyaction R$ 5.965,47 em 01/12 (5.883,09 + 82,38 juros)'],
   'pv_c55d866c': ['2026-12-01','st_729fa9be','Boleto Supley/Probiótica R$ 2.050,42 em 01/12 (2.008,91 + 41,51 juros)'],
   'pv_fc8a477a': ['2026-11-30','st_f32e2925','Boleto Supley (Max Titanium) R$ 5.903,47 pago 30/11 18:33'],
