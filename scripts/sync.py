@@ -103,7 +103,7 @@ for r in sorted(outras, key=lambda r: r['date']):
     linhas.append(f"  {{id:'{i}',date:'{d}',hora:'{h}',desc:'{esc(desc)}',amt:{amt},type:'{ty}',conta:'Stone',cat:'{c}',cli:'{esc(cli)}',meio:'{meio}'{extra}}}")
     novas.append({'id': i, 'conta': 'Stone', 'date': d, 'hora': h, 'type': ty, 'amt': amt, 'cat': c, 'desc': desc, 'cli': str(cli)})
 
-# ---------- trocos em Pix registrados no MotoRun (aba Espécie) → transferência para o caixa ----------
+# ---------- trocos em Pix registrados no MotoRun (aba Espécie, aba Saídas e Venda Loja) → transferência para o caixa ----------
 # Cada troco lançado no MotoRun (especie/<data>/<pedido>/troco) é um Pix que saiu da Stone para alguém
 # que deu o dinheiro em espécie. Pix de saída do mesmo dia e mesmo valor, sem categoria definida, vira
 # transferência Stone → Caixa (dinheiro) automaticamente (um troco para cada Pix).
@@ -123,6 +123,13 @@ def trocos_do_dia(d):
             j = json.loads(out or 'null') or {}
             _troco_cache[d] += [round(float(v.get('valor') or 0), 2) for v in j.values()
                                 if isinstance(v, dict) and 'troco' in str(v.get('desc', '')).lower() and str(v.get('forma', '')).lower().startswith('pix')]
+        except Exception:
+            pass
+        # trocos em Pix das vendas da LOJA (aba Venda Loja do MotoRun: troco_loja/<data>/<pedido> = {valor,...}) — regra do Felipe 17/12/2026
+        try:
+            out = subprocess.check_output(['curl', '-sS', '-m', '20', f'https://delivery-dhfit-4a399-default-rtdb.firebaseio.com/troco_loja/{d}.json']).decode()
+            j = json.loads(out or 'null') or {}
+            _troco_cache[d] += [round(float(v.get('valor') or 0), 2) for v in j.values() if isinstance(v, dict) and float(v.get('valor') or 0) > 0]
         except Exception:
             pass
     return _troco_cache[d]
