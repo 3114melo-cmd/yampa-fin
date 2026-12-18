@@ -74,6 +74,31 @@
    "nomes": [
     "Wanessa"
    ]
+  },
+  "sem_comprovante:crm_11605_1797543036653": {
+   "id": "sem_comprovante:crm_11605_1797543036653",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "thallyson",
+    "pedido": 9608,
+    "valor": 93.0,
+    "pag": "Cartão 1x",
+    "vendedor": "Renato",
+    "entregador": "Cooperativa",
+    "rota": "Norte"
+   },
+   "detalhe": "",
+   "valor": 93.0,
+   "imagem": null,
+   "dia": "2026-12-17",
+   "pedido_k": "crm_11605_1797543036653",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "thallyson"
+   ]
   }
  },
  "resolvidas": [
@@ -1092,7 +1117,8 @@
   "2026-12-12",
   "2026-12-14",
   "2026-12-15",
-  "2026-12-16"
+  "2026-12-16",
+  "2026-12-17"
  ],
  "links_aguardando": {}
 }
