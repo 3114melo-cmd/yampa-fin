@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 17/12 · 20:25
+        Stone · 18/12 · 19:17
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -5842,6 +5842,70 @@ const RAW = [
   {id:'st_e237cc50',date:'2026-12-17',hora:'20:25',desc:'Antecipação | Recebimento vendas',amt:19.32,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'pv13_rodrigo_2parc',date:'2026-12-18',hora:'--:--',desc:'13º salário RODRIGO – 2ª parcela',amt:623.65,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.7',cli:'Rodrigo',meio:'Dinheiro',previsto:true,comp:'2026-12',obs:'R$ 430,00 pagos em espécie em 18/12 (cx_20261218_13_rodrigo); restam R$ 623,65 de R$ 1.053,65 · Informado pelo Felipe em 18/12 (vai pagar). 1ª parcela R$ 1.045,00 paga em espécie em 26/11'},
   {id:'cx_20261218_13_rodrigo',date:'2026-12-18',hora:'19:02',desc:'13º salário RODRIGO – 2ª parcela (parte em espécie)',amt:430.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.7',cli:'Rodrigo',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12'},
+  // SYNC 18/12/2026 19:22
+  {id:'st_494e1c02',date:'2026-12-18',hora:'08:37',desc:'Transferência | Pix | Valeria Fernandes de Oliveira Costa',amt:59.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'062.229.504-77',meio:'PIX'},
+  {id:'st_effe309c',date:'2026-12-18',hora:'08:38',desc:'Transferência | Pix | Livia Karoline de Sousa Barbosa',amt:145.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'708.277.224-60',meio:'PIX'},
+  {id:'st_39bd0e55',date:'2026-12-18',hora:'09:03',desc:'Transferência | Pix | María Aparecida Herculano Batista',amt:99.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'011.019.844-14',meio:'PIX'},
+  {id:'st_fd2db6b8',date:'2026-12-18',hora:'09:42',desc:'Transferência | Pix | Leiliane Conceição da Silva Cardoso',amt:45.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Leiliane Conceição da Silva Cardoso',meio:'PIX'},
+  {id:'st_b8d2fd17',date:'2026-12-18',hora:'10:20',desc:'Transferência | TED | BANCO TOPAZIO S.A.',amt:275.43,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'BANCO TOPAZIO S.A.',meio:'TED'},
+  {id:'st_986c00e4',date:'2026-12-18',hora:'10:26',desc:'Pix | Maquininha | Leandro Cassio Silva',amt:73.54,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Leandro Cassio Silva',meio:'PIX',obs:'Líquido: tarifa de R$ 0,36 abatida'},
+  {id:'st_ac575e02',date:'2026-12-18',hora:'10:40',desc:'Transferência | Pix | Cynthia Barreto Targino',amt:65.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'063.428.624-27',meio:'PIX'},
+  {id:'st_7ce6f72b',date:'2026-12-18',hora:'10:46',desc:'Pagamento | J.A. HARD NUTRITION LTDA',amt:3795.91,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'J.A. HARD NUTRITION LTDA',meio:'Boleto'},
+  {id:'st_24608c6b',date:'2026-12-18',hora:'10:47',desc:'Pagamento | J.A. HARD NUTRITION LTDA',amt:240.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'J.A. HARD NUTRITION LTDA',meio:'Boleto'},
+  {id:'st_001f466a',date:'2026-12-18',hora:'10:53',desc:'Pix | Maquininha | MAGNUS CHARLES TRINDADE',amt:74.63,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'861.259.663-72',meio:'PIX',obs:'Líquido: tarifa de R$ 0,37 abatida'},
+  {id:'st_daf1b60c',date:'2026-12-18',hora:'11:10',desc:'Antecipação | Recebimento vendas',amt:49.54,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_3e3a0e70',date:'2026-12-18',hora:'11:11',desc:'Pix | Maquininha | FRANCISCO ADOLFO TEIXEIRA JUNIOR',amt:199.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Francisco A Teixeira Jr',meio:'PIX',obs:'Líquido: tarifa de R$ 1,00 abatida'},
+  {id:'st_8946d717',date:'2026-12-18',hora:'11:31',desc:'Antecipação | Recebimento vendas',amt:9.91,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_8d29f14c',date:'2026-12-18',hora:'11:36',desc:'Antecipação | Recebimento vendas',amt:43.47,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_de5ec14d',date:'2026-12-18',hora:'11:36',desc:'Antecipação | Recebimento vendas',amt:47.56,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_1d7a60ba',date:'2026-12-18',hora:'11:45',desc:'Transferência | Pix | ISABELLA PRISCILA DA SILVA BEZERRA',amt:45.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'013.824.084-12',meio:'PIX'},
+  {id:'st_55199d9e',date:'2026-12-18',hora:'11:52',desc:'Transferência | Pix | PAGALI INSTITUICAO DE PAGAM...',amt:61.39,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'PAGALI INSTITUICAO DE PAGAMENTO S.A.',meio:'PIX'},
+  {id:'st_55eb9d65',date:'2026-12-18',hora:'11:53',desc:'Transferência | Pix | PAGALI INSTITUICAO DE PAGAM...',amt:125.52,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'PAGALI INSTITUICAO DE PAGAMENTO S.A.',meio:'PIX'},
+  {id:'st_78058bea',date:'2026-12-18',hora:'11:58',desc:'Transferência | Pix | ANA CLARA NUNES DA SILVA',amt:55.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Ana Clara Nunes Da Silva',meio:'PIX'},
+  {id:'st_adcacaba',date:'2026-12-18',hora:'12:27',desc:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',amt:300.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX'},
+  {id:'st_c5bde949',date:'2026-12-18',hora:'12:34',desc:'Pix | Maquininha | TEREZA CRISTINA PEREIRA LOPES SILVA',amt:246.12,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'062.985.374-65',meio:'PIX',obs:'Líquido: tarifa de R$ 1,23 abatida'},
+  {id:'st_8a7daac0',date:'2026-12-18',hora:'13:07',desc:'Transferência | Pix | Leandro Pedro Bernardo da Silva',amt:114.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'701.597.204-27',meio:'PIX'},
+  {id:'st_a191f38d',date:'2026-12-18',hora:'13:31',desc:'Transferência | Pix | LEILA MIGUEL DO NASCIMENTO',amt:55.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'078.134.194-99',meio:'PIX'},
+  {id:'st_ad38f0db',date:'2026-12-18',hora:'13:33',desc:'Antecipação | Recebimento vendas',amt:257.61,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_cd74c340',date:'2026-12-18',hora:'13:33',desc:'Antecipação | Recebimento vendas',amt:62.8,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_5cf1bc7e',date:'2026-12-18',hora:'13:42',desc:'Antecipação | Recebimento vendas',amt:158.94,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_446e7ae4',date:'2026-12-18',hora:'13:55',desc:'Transferência | Pix | 49.566.945 JEANDSON GABRIEL SANTOS DE LIMA',amt:5.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'49.566.945 JEANDSON GABRIEL SANTOS DE LIMA',meio:'PIX',transf:'Caixa (Dinheiro)',obs:'Troco em Pix (lançado no MotoRun) — transferência para o caixa'},
+  {id:'st_69303082',date:'2026-12-18',hora:'14:02',desc:'Antecipação | Recebimento vendas',amt:77.29,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_028c0151',date:'2026-12-18',hora:'14:02',desc:'Transferência | Pix | 65.353.911 CLEYSON DAVISON MARTINS DA SILVA',amt:65.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'65.353.911 CLEYSON DAVISON MARTINS DA SILVA',meio:'PIX'},
+  {id:'st_e329f56c',date:'2026-12-18',hora:'14:06',desc:'Pix | Maquininha | Evelline Alves Da Silva',amt:179.01,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Evelline Alves Da Silva',meio:'PIX',obs:'Líquido: tarifa de R$ 0,89 abatida'},
+  {id:'st_efa5f3b2',date:'2026-12-18',hora:'14:38',desc:'Pix | Maquininha | MATEUS CAUA PEREIRA BEVENUTO',amt:44.78,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'142.545.204-33',meio:'PIX',obs:'Líquido: tarifa de R$ 0,22 abatida'},
+  {id:'st_6d23e35b',date:'2026-12-18',hora:'14:44',desc:'Transferência | Pix | RAIMUNDO NONATO CAVALCANTE DO CARMO',amt:48.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'108.047.874-41',meio:'PIX'},
+  {id:'st_c8587ed3',date:'2026-12-18',hora:'14:55',desc:'Antecipação | Recebimento vendas',amt:54.49,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_d05b026e',date:'2026-12-18',hora:'15:00',desc:'Transferência | Pix | JOCENILMA SILVA DE SOUZA',amt:52.25,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'100.942.804-79',meio:'PIX'},
+  {id:'st_8cfee1dc',date:'2026-12-18',hora:'15:11',desc:'Antecipação | Recebimento vendas',amt:53.14,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_6327d28e',date:'2026-12-18',hora:'15:24',desc:'Pix | Maquininha | MAXSUEL FIRME DA SILVA',amt:149.16,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'702.817.924-96',meio:'PIX',obs:'Líquido: tarifa de R$ 0,74 abatida'},
+  {id:'st_fb317587',date:'2026-12-18',hora:'15:30',desc:'Pix | Maquininha | EDIVANILSON DOS SANTOS LINS CORINGA',amt:144.28,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'EDIVANILSON DOS SANTOS LINS CORINGA',meio:'PIX',obs:'Líquido: tarifa de R$ 0,72 abatida'},
+  {id:'st_af564911',date:'2026-12-18',hora:'15:35',desc:'Pix | Maquininha | Rubia Camila Cavalcanti',amt:64.68,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'059.025.594-05',meio:'PIX',obs:'Líquido: tarifa de R$ 0,32 abatida'},
+  {id:'st_a56b2b23',date:'2026-12-18',hora:'15:46',desc:'Pix | Maquininha | CESAR AUGUSTO DE SOUSA OLIVEIRA',amt:216.91,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Cesar Augusto De Sousa Oliveira',meio:'PIX',obs:'Líquido: tarifa de R$ 1,09 abatida'},
+  {id:'st_85257b00',date:'2026-12-18',hora:'15:57',desc:'Antecipação | Recebimento vendas',amt:182.93,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_7a16b29c',date:'2026-12-18',hora:'16:12',desc:'Antecipação | Recebimento vendas',amt:79.26,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_cf6d80ce',date:'2026-12-18',hora:'16:25',desc:'Transferência | Pix | LISIANY NAYARA FERREIRA DA SILVA PEREIRA',amt:52.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'076.949.174-07',meio:'PIX'},
+  {id:'st_6e6beaab',date:'2026-12-18',hora:'16:30',desc:'Antecipação | Recebimento vendas',amt:99.51,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_4074a8f1',date:'2026-12-18',hora:'16:30',desc:'Antecipação | Recebimento vendas',amt:46.37,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_f3af2b82',date:'2026-12-18',hora:'16:59',desc:'Antecipação | Recebimento vendas',amt:141.92,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_8e05bafb',date:'2026-12-18',hora:'17:22',desc:'Antecipação | Recebimento vendas',amt:28.98,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_477a6e86',date:'2026-12-18',hora:'18:10',desc:'Pix | Maquininha | Ana Cristina Freire da Silva',amt:59.7,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'ANA CRISTINA FREIRE DA SILVA',meio:'PIX',obs:'Líquido: tarifa de R$ 0,30 abatida'},
+  {id:'st_46bd938f',date:'2026-12-18',hora:'18:23',desc:'Pix | Maquininha | EDSON LUIZ DA SILVA',amt:113.43,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'082.377.764-29',meio:'PIX',obs:'Líquido: tarifa de R$ 0,57 abatida'},
+  {id:'st_ea01b140',date:'2026-12-18',hora:'18:29',desc:'Antecipação | Recebimento vendas',amt:62.01,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_7cbda5f6',date:'2026-12-18',hora:'18:35',desc:'Transferência | Pix | KESSIA NAYARA DE OLIVEIRA SANTOS',amt:123.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Kessia Nayara de Oliveira Santos',meio:'PIX'},
+  {id:'st_a7d851b9',date:'2026-12-18',hora:'18:38',desc:'Transferência | Pix | Jalyson Jones da Silva Goncalves',amt:25.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Jalyson Jones Da Silva Gonçalves',meio:'PIX',transf:'Caixa (Dinheiro)',obs:'Troco em Pix (lançado no MotoRun) — transferência para o caixa'},
+  {id:'st_443f1ac9',date:'2026-12-18',hora:'19:00',desc:'Transferência | Pix | Laelson de Souza Marinho',amt:120.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'089.268.134-95',meio:'PIX'},
+  {id:'st_c0fb854e',date:'2026-12-18',hora:'19:02',desc:'Valor referente à liquidação de suas vendas de cartão. | Recebimento de vendas',amt:54.49,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Cartão'},
+  {id:'st_98595dbb',date:'2026-12-18',hora:'19:12',desc:'Transferência | Pix | Valdir Eustaquio da Conceicao',amt:400.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'702.673.094-06',meio:'PIX'},
+  {id:'st_babdb6f8',date:'2026-12-18',hora:'19:17',desc:'Pix | Maquininha | 64.744.226 JOSAILTON JOSE DE LIRA FILHO',amt:69.65,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'64.744.226 JOSAILTON JOSE DE LIRA FILHO',meio:'PIX',obs:'Líquido: tarifa de R$ 0,35 abatida'},
+  {id:'xp_9080cc1f',date:'2026-12-18',hora:'10:14',desc:'Pix recebido de Patricia Bezerra da Silva',amt:12.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'Patricia Bezerra Da Silva',meio:'PIX'},
+  {id:'xp_4710d52f',date:'2026-12-18',hora:'12:56',desc:'Pix recebido de Larissa Claudino da Silva',amt:10.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'Larissa Claudino Da Silva',meio:'PIX'},
+  {id:'xp_26e1c8e6',date:'2026-12-18',hora:'13:55',desc:'Pix recebido de Luana Lidicy Pinheiro Dias',amt:12.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'094.815.524-89',meio:'PIX'},
+  {id:'xp_47d0273f',date:'2026-12-18',hora:'14:44',desc:'Pix recebido de Marina Marta da Silva Augusto',amt:12.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'702.242.574-47',meio:'PIX'},
+  {id:'xp_20f16ebc',date:'2026-12-18',hora:'16:56',desc:'Pix recebido de Renata Rogeria do Nascimento Oliveira',amt:7.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'Renata Rogeria Do Nascimento Oliveira',meio:'PIX'},
+  {id:'pb_cc9979e2',date:'2026-12-18',hora:'04:36',desc:'Vendas - Disponivel PIX',amt:4.95,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
+  {id:'pb_5b9e3d63',date:'2026-12-18',hora:'11:22',desc:'Vendas - Disponivel PIX',amt:4.95,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
+  {id:'pb_d664a2e9',date:'2026-12-18',hora:'13:21',desc:'Vendas - Disponivel PIX',amt:9.9,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'}
 ];
 
 // Estado
@@ -9100,7 +9164,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:3376.05, em:'18/12/2026 07:23'}, XP:{valor:88.62, em:'18/12/2026 07:23'}, 'Reserva de Emergência':{valor:9.9, em:'18/12/2026 07:23'}};
+const SALDO_BANCO = {Stone:{valor:3361.64, em:'18/12/2026 19:22'}, XP:{valor:144.12, em:'18/12/2026 19:22'}, 'Reserva de Emergência':{valor:29.7, em:'18/12/2026 19:22'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
