@@ -99,6 +99,31 @@
    "nomes": [
     "thallyson"
    ]
+  },
+  "sem_comprovante:crm_10026_1797694970511": {
+   "id": "sem_comprovante:crm_10026_1797694970511",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Luh",
+    "pedido": 9707,
+    "valor": 120.0,
+    "pag": "PIX Pago ✅",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Norte"
+   },
+   "detalhe": "",
+   "valor": 120.0,
+   "imagem": null,
+   "dia": "2026-12-19",
+   "pedido_k": "crm_10026_1797694970511",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Luh"
+   ]
   }
  },
  "resolvidas": [
@@ -1119,7 +1144,8 @@
   "2026-12-15",
   "2026-12-16",
   "2026-12-17",
-  "2026-12-18"
+  "2026-12-18",
+  "2026-12-19"
  ],
  "links_aguardando": {}
 }
