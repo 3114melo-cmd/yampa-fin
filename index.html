@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 19/12 · 23:12
+        Stone · 20/12 · 13:13
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -2846,7 +2846,7 @@ const RAW = [
   {id:'df_mcp_202703',date:'2027-03-17',hora:'--:--',desc:'Pagamento MCP (Banco MCP / Open Finance) - fatura Nubank - PARCELA 5/6',amt:29.9,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Banco MCP',meio:'Cartão Nubank',previsto:true,comp:'2027-03',obs:'Plano PF Plus R$ 29,90/mês · cobrado na fatura Nubank todo dia 17'},
   {id:'df_mcp_202704',date:'2027-04-17',hora:'--:--',desc:'Pagamento MCP (Banco MCP / Open Finance) - fatura Nubank - PARCELA 6/6',amt:29.9,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Banco MCP',meio:'Cartão Nubank',previsto:true,comp:'2027-04',obs:'Plano PF Plus R$ 29,90/mês · cobrado na fatura Nubank todo dia 17'},
   {id:'df_claude_202611',date:'2026-11-17',hora:'--:--',desc:'Mensalidade CLAUDE - fatura Nubank - PARCELA 1/6',amt:110.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Claude',meio:'Cartão Nubank',previsto:true,comp:'2026-11',obs:'Mensalidade do Claude R$ 110,00 · passou do cartão BRB (dia 10) para a fatura Nubank (dia 17) em nov/2026'},
-  {id:'df_gabriel_ar_202612',date:'2026-12-17',hora:'--:--',desc:'Gabriel - limpeza de ar condicionado - fatura BRB - PARCELA 3/4',amt:488.54,type:'DEBIT',conta:'Stone',cat:'5.2.19',cli:'Gabriel',meio:'Cartão BRB',previsto:true,comp:'2026-12',obs:'Limpeza de ar condicionado parcelada em 4x de R$ 488,54 no cartão BRB (vence dia 17)'},
+  {id:'df_gabriel_ar_202612',date:'2026-12-17',hora:'--:--',desc:'Gabriel - limpeza de ar condicionado - fatura BRB - PARCELA 3/4',amt:488.54,type:'DEBIT',conta:'Stone',cat:'5.2.19',cli:'Gabriel',meio:'Cartão BRB',previsto:true,comp:'2026-12',obs:'Limpeza de ar condicionado parcelada em 4x de R$ 488,54 no cartão BRB (vence dia 17)',status_fixo:'conciliado'},
   {id:'df_gabriel_ar_202701',date:'2027-01-17',hora:'--:--',desc:'Gabriel - limpeza de ar condicionado - fatura BRB - PARCELA 4/4',amt:488.54,type:'DEBIT',conta:'Stone',cat:'5.2.19',cli:'Gabriel',meio:'Cartão BRB',previsto:true,comp:'2027-01',obs:'Limpeza de ar condicionado parcelada em 4x de R$ 488,54 no cartão BRB (vence dia 17)'},
   {id:'df_claude_202612',date:'2026-12-17',hora:'--:--',desc:'Mensalidade CLAUDE - fatura Nubank - PARCELA 2/6',amt:110.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Claude',meio:'Cartão Nubank',previsto:true,comp:'2026-12',obs:'Mensalidade do Claude R$ 110,00 · passou do cartão BRB (dia 10) para a fatura Nubank (dia 17) em nov/2026'},
   {id:'df_claude_202701',date:'2027-01-17',hora:'--:--',desc:'Mensalidade CLAUDE - fatura Nubank - PARCELA 3/6',amt:110.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Claude',meio:'Cartão Nubank',previsto:true,comp:'2027-01',obs:'Mensalidade do Claude R$ 110,00 · passou do cartão BRB (dia 10) para a fatura Nubank (dia 17) em nov/2026'},
@@ -5970,6 +5970,10 @@ const RAW = [
   {id:'cx_20261220_ferias_soldado',date:'2026-12-20',hora:'18:01',desc:'Férias – André/Soldado (espécie)',amt:1871.33,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.7',cli:'Soldado (André)',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12',obs:'Informado pelo Felipe em 20/12 (pago em dezembro)'},
   {id:'cx_20261220_13_rodrigo',date:'2026-12-20',hora:'18:03',desc:'13º salário RODRIGO – 2ª parcela (restante em espécie)',amt:510.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.7',cli:'Rodrigo',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12'},
   {id:'cx_20261220_13_nathan',date:'2026-12-20',hora:'18:05',desc:'13º salário NATHAN – 2ª parcela (restante em espécie)',amt:288.32,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.7',cli:'Nathan',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12'},
+  // SYNC 20/12/2026 19:21
+  {id:'st_80cd82a5',date:'2026-12-20',hora:'13:01',desc:'Transferência | Pix | ARTHUR CICERO MORAIS PEIXOTO',amt:17.7,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'ARTHUR CICERO MORAIS PEIXOTO',meio:'PIX'},
+  {id:'st_eee4f658',date:'2026-12-20',hora:'13:11',desc:'Transferência | Pix | UBER DO BRASIL TECNOLOGIA LTDA.',amt:8.22,type:'DEBIT',conta:'Stone',cat:'4.4.6',cli:'UBER DO BRASIL TECNOLOGIA LTDA.',meio:'PIX'},
+  {id:'st_e56eda0a',date:'2026-12-20',hora:'13:13',desc:'13º salário RODRIGO – 2ª parcela (parte por Pix)',amt:113.65,type:'DEBIT',conta:'Stone',cat:'5.3.7',cli:'RODRIGO ALEX TAVARES BARBOSA',meio:'PIX',banco:'Transferência | Pix | RODRIGO ALEX TAVARES BARBOSA',status_fixo:'conciliado',comp:'2026-12'}
 ];
 
 // Estado
@@ -6080,6 +6084,7 @@ const PROTESTO_DIAS = {
   'BODYACTION': 7,   // 7 dias corridos após o vencimento (Felipe 09/12/2026; antes 5)
 };
 const BAIXAS_PREV = {
+  'pv13_rodrigo_pix': ['2026-12-20','st_e56eda0a','Pix Stone 20/12 13:13 (13º Rodrigo 2ª parcela)'],
   'pvc_underlabz415_01': ['2026-12-10','st_f6c4a8b4','Boleto Underlabz NF-e 415 parc. 1/7 pago 10/12'],
   'pvc_underlabz60k_1': ['2026-12-10','st_53b6c612','Boleto Underlabz pedido 29/10 parc. 1/7 pago 10/12'],
   'pvc_underlabz_20261203a': ['2026-12-03','st_7ded26e2','Boleto Underlabz (J.A. Hard Nutrition) parc. 2/5 pago 03/12'],
@@ -9241,7 +9246,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:4990.43, em:'20/12/2026 07:21'}, XP:{valor:35.62, em:'20/12/2026 07:21'}, 'Reserva de Emergência':{valor:42.93, em:'20/12/2026 07:21'}};
+const SALDO_BANCO = {Stone:{valor:4886.26, em:'20/12/2026 19:21'}, XP:{valor:35.62, em:'20/12/2026 19:21'}, 'Reserva de Emergência':{valor:42.93, em:'20/12/2026 19:21'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
