@@ -139,6 +139,22 @@
     "status": "aguardando_aprovacao",
     "enviado_em": "2026-12-11"
    }
+  },
+  {
+   "fornecedor": "INTEGRALMÉDICA (BRG)",
+   "nf": "284519",
+   "faturado_em": "2026-12-18",
+   "valor": 35400.38,
+   "boletos": [
+    "5 parcelas lançadas (venc. 26/01 a 15/02/2027)"
+   ],
+   "obs": "pedido ABNIE1; chave 35261257235426000303550010002845191202401730; XML no webtrade bloqueado pela rede (403)",
+   "icms": {
+    "status": "aguardando_5_dias"
+   },
+   "precificacao": {
+    "status": "aguardando_xml"
+   }
   }
  ],
  "cobrancas_ignoradas": [],
