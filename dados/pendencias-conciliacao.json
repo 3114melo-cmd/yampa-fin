@@ -124,6 +124,31 @@
    "nomes": [
     "Luh"
    ]
+  },
+  "sem_comprovante:crm_11677_1797710046431": {
+   "id": "sem_comprovante:crm_11677_1797710046431",
+   "tipo": "sem_comprovante",
+   "ficha": {
+    "cliente": "Gerdy Morena 🤪",
+    "pedido": 9724,
+    "valor": 45.0,
+    "pag": "Débito",
+    "vendedor": "Renato",
+    "entregador": "Rodrigo",
+    "rota": "Sul"
+   },
+   "detalhe": "",
+   "valor": 45.0,
+   "imagem": null,
+   "dia": "2026-12-20",
+   "pedido_k": "crm_11677_1797710046431",
+   "comp_id": null,
+   "comp_dia": null,
+   "t_comp": null,
+   "foto_valor": null,
+   "nomes": [
+    "Gerdy Morena 🤪"
+   ]
   }
  },
  "resolvidas": [
@@ -1145,7 +1170,8 @@
   "2026-12-16",
   "2026-12-17",
   "2026-12-18",
-  "2026-12-19"
+  "2026-12-19",
+  "2026-12-20"
  ],
  "links_aguardando": {}
 }
