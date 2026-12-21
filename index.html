@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 20/12 · 13:13
+        Stone · 20/12 · 20:28
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -372,7 +372,7 @@ body,.main,.sb{height:100dvh}
         <div class="tipo-b" onclick="selTipo(this,'transf')"><div class="tipo-ic">🔄</div><div class="tipo-lb">Transferência</div></div>
       </div>
       <div class="fr fr2">
-        <div class="fg"><label>Data</label><input type="date" id="m-data" value="2026-12-20"></div>
+        <div class="fg"><label>Data</label><input type="date" id="m-data" value="2026-12-21"></div>
         <div class="fg"><label>Valor (R$)</label><input type="number" id="m-valor" placeholder="0,00" step="0.01" min="0"></div>
       </div>
       <div class="fr fr2" id="m-conta-row">
@@ -5973,7 +5973,12 @@ const RAW = [
   // SYNC 20/12/2026 19:21
   {id:'st_80cd82a5',date:'2026-12-20',hora:'13:01',desc:'Transferência | Pix | ARTHUR CICERO MORAIS PEIXOTO',amt:17.7,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'ARTHUR CICERO MORAIS PEIXOTO',meio:'PIX'},
   {id:'st_eee4f658',date:'2026-12-20',hora:'13:11',desc:'Transferência | Pix | UBER DO BRASIL TECNOLOGIA LTDA.',amt:8.22,type:'DEBIT',conta:'Stone',cat:'4.4.6',cli:'UBER DO BRASIL TECNOLOGIA LTDA.',meio:'PIX'},
-  {id:'st_e56eda0a',date:'2026-12-20',hora:'13:13',desc:'13º salário RODRIGO – 2ª parcela (parte por Pix)',amt:113.65,type:'DEBIT',conta:'Stone',cat:'5.3.7',cli:'RODRIGO ALEX TAVARES BARBOSA',meio:'PIX',banco:'Transferência | Pix | RODRIGO ALEX TAVARES BARBOSA',status_fixo:'conciliado',comp:'2026-12'}
+  {id:'st_e56eda0a',date:'2026-12-20',hora:'13:13',desc:'13º salário RODRIGO – 2ª parcela (parte por Pix)',amt:113.65,type:'DEBIT',conta:'Stone',cat:'5.3.7',cli:'RODRIGO ALEX TAVARES BARBOSA',meio:'PIX',banco:'Transferência | Pix | RODRIGO ALEX TAVARES BARBOSA',status_fixo:'conciliado',comp:'2026-12'},
+  // SYNC 21/12/2026 07:21
+  {id:'st_c39f3bb2',date:'2026-12-20',hora:'20:21',desc:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',amt:150.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX'},
+  {id:'st_57ef5933',date:'2026-12-20',hora:'20:28',desc:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',amt:100.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX'},
+  {id:'pb_8e1c413d',date:'2026-12-21',hora:'01:13',desc:'Investimento no PagBank (CDB Cofrinho Turbinado 130%)',banco:'Renda Fixa - CDB Cofrinho Turbinado 130%',amt:10.64,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'},
+  {id:'pb_c359e8d8',date:'2026-12-21',hora:'01:17',desc:'Investimento no PagBank (CDB Cofrinho Turbinado 130%)',banco:'Renda Fixa - CDB Cofrinho Turbinado 130%',amt:24.01,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'}
 ];
 
 // Estado
@@ -7032,7 +7037,7 @@ let _catPickerTxId = null;
 
 function abrirFiltroData(ev){
   ev.stopPropagation();
-  const hoje = '2026-12-20';
+  const hoje = '2026-12-21';
   const existente = document.getElementById('filtro-popover');
   if(existente) existente.remove();
   const rect = ev.target.getBoundingClientRect();
@@ -7613,7 +7618,7 @@ function aplicarFiltroColuna(campo){
 // ════════════════════════════════
 // STATUS GLOBAL + ORIGEM + CENTRO CUSTO (helpers globais)
 // ════════════════════════════════
-const HOJE_SISTEMA = '2026-12-20';
+const HOJE_SISTEMA = '2026-12-21';
 
 function getStatusTx(t){
   if(t.status==='conciliado') return 'realizado';
@@ -8267,7 +8272,7 @@ function renderJour(){
   const cfMes = window._cfFiltroMes;
   const cfCats = window._cfFiltroCats;
   const cfTipo = window._cfFiltroTipo;
-  const hoje = '2026-12-20';
+  const hoje = '2026-12-21';
 
   let txData;
   if(cfMes){
@@ -9246,7 +9251,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:4886.26, em:'20/12/2026 19:21'}, XP:{valor:35.62, em:'20/12/2026 19:21'}, 'Reserva de Emergência':{valor:42.93, em:'20/12/2026 19:21'}};
+const SALDO_BANCO = {Stone:{valor:4636.26, em:'21/12/2026 07:21'}, XP:{valor:35.62, em:'21/12/2026 07:21'}, 'Reserva de Emergência':{valor:8.28, em:'21/12/2026 07:21'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
