@@ -6003,7 +6003,8 @@ const RAW = [
   {id:'st_d5321990',date:'2026-12-21',hora:'10:25',desc:'Pix | Maquininha | ARTHUR GABRIEL ANSELMO DA SILVA',amt:139.21,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'710.502.554-96',meio:'PIX',obs:'Líquido: tarifa de R$ 0,69 abatida'},
   {id:'st_0e99e568',date:'2026-12-21',hora:'10:30',desc:'Copo descartável',banco:'Débito | Físico | NORTE MIX COMERCIO',amt:10.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'NORTE MIX COMERCIO',meio:'Cartão',status_fixo:'conciliado',comp:'2026-12'},
   {id:'st_8473ebfc',date:'2026-12-21',hora:'10:33',desc:'Produto de limpeza para o piso da loja',banco:'Débito | Físico | SUPERMERCADO NORDESTAO',amt:35.98,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'SUPERMERCADO NORDESTAO',meio:'Cartão',status_fixo:'conciliado',comp:'2026-12'},
-  {id:'st_1919cf49',date:'2026-12-21',hora:'10:34',desc:'Pagamento | RAINHA LABORATORIO NUTRACEUTIC',amt:5315.08,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto'},
+  {id:'st_1919cf49',date:'2026-12-21',hora:'10:34',desc:'Fornecedor – Bodyaction NF 006.449/10 (venc. 14/12)',banco:'Pagamento | RAINHA LABORATORIO NUTRACEUTIC',amt:5229.68,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12',obs:'Boleto de R$ 5.315,08 = parcela R$ 5.229,68 + juros/multa R$ 85,40'},
+  {id:'st_1919cf49_juros',date:'2026-12-21',hora:'10:34',desc:'Juros/multa em atraso – Bodyaction NF 006.449/10',banco:'Pagamento | RAINHA LABORATORIO NUTRACEUTIC',amt:85.4,type:'DEBIT',conta:'Stone',cat:'4.2.4',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12'},
   {id:'st_d80ce798',date:'2026-12-21',hora:'10:43',desc:'Papel para impressora térmica',banco:'Débito | Físico | O BARATAO ZN',amt:17.16,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'O BARATAO ZN',meio:'Cartão',status_fixo:'conciliado',comp:'2026-12'},
   {id:'st_3b55d7ae',date:'2026-12-21',hora:'10:55',desc:'Antecipação | Recebimento vendas',amt:72.46,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_bd5a6b3f',date:'2026-12-21',hora:'11:23',desc:'Transferência | Pix | METTA FIT DISTRIBUIDORA DE SUPLEMENTOS LTDA',amt:130.0,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'METTA FIT DISTRIBUIDORA DE SUPLEMENTOS LTDA',meio:'PIX'},
@@ -6264,6 +6265,7 @@ const BAIXAS_PREV = {
   'pv13_nathan_2parc': ['2026-12-20','cx_20261220_13_nathan','Quitado: R$ 600 espécie 17/12 + R$ 288,32 espécie'],
   'df_gabriel_ar_202612': ['2026-12-17','st_9e407e5b','Pago no Pix DH Holding de 17/12'],
   'pv_cbee0aa4': ['2026-12-22','st_5e0c2ce7','Boleto Rainha pago 22/12 12:22 com juros R$ 96,11'], // BODYACTION 7.729 4/11
+  'pv_79a9154d': ['2026-12-21','st_1919cf49','Boleto Rainha pago 21/12 10:34 com juros R$ 85,40'], // BODYACTION 006449/10
   'pv_2fc6ba85': ['2026-12-01','st_c86827a3','Boleto Rainha/Bodyaction R$ 5.965,47 em 01/12 (5.883,09 + 82,38 juros)'],
   'pv_c55d866c': ['2026-12-01','st_729fa9be','Boleto Supley/Probiótica R$ 2.050,42 em 01/12 (2.008,91 + 41,51 juros)'],
   'pv_fc8a477a': ['2026-11-30','st_f32e2925','Boleto Supley (Max Titanium) R$ 5.903,47 pago 30/11 18:33'],
