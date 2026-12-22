@@ -157,7 +157,16 @@
    }
   }
  ],
- "cobrancas_ignoradas": [],
+ "cobrancas_ignoradas": [
+  {
+   "id_email": "1a29925f5f8410b3",
+   "motivo": "Rainha NF 6449 parcela 10/11 já no app (pv_79a9154d); Felipe respondeu com comprovante 21/12"
+  },
+  {
+   "id_email": "1a29cff25e1abcd4",
+   "motivo": "recibo Meta Ads US$18,85 (débito automático, não é cobrança)"
+  }
+ ],
  "cobrancas_perguntadas": [
   "1a217b6dee02340b",
   "1a2312fdc93f623e",
@@ -176,6 +185,7 @@
   "1a2805608391e38c",
   "1a28a8eec4e4c459",
   "1a28a2a06c595f95",
-  "1a28a878c347e8c8"
+  "1a28a878c347e8c8",
+  "1a2984dc5f8b5c19"
  ]
 }
