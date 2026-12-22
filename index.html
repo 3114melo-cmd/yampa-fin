@@ -6090,7 +6090,8 @@ const RAW = [
   {id:'st_b6746b17',date:'2026-12-22',hora:'11:52',desc:'Antecipação | Recebimento vendas',amt:69.39,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_c6051b9f',date:'2026-12-22',hora:'11:52',desc:'Antecipação | Recebimento vendas',amt:34.68,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_16fa9579',date:'2026-12-22',hora:'12:10',desc:'Transferência | Pix | Kettlen Fabricia Imperial de Souza',amt:75.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Kettlen Fabricia Imperial de Souza',meio:'PIX'},
-  {id:'st_5e0c2ce7',date:'2026-12-22',hora:'12:22',desc:'Pagamento | RAINHA LABORATORIO NUTRACEUTIC',amt:5979.2,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto'},
+  {id:'st_5e0c2ce7',date:'2026-12-22',hora:'12:22',desc:'Fornecedor – Bodyaction NF 7.729 parc. 4/11 (venc. 15/12)',banco:'Pagamento | RAINHA LABORATORIO NUTRACEUTIC',amt:5883.09,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12',obs:'Boleto de R$ 5.979,20 = parcela R$ 5.883,09 + juros/multa R$ 96,11'},
+  {id:'st_5e0c2ce7_juros',date:'2026-12-22',hora:'12:22',desc:'Juros/multa em atraso – Bodyaction NF 7.729 parc. 4/11',banco:'Pagamento | RAINHA LABORATORIO NUTRACEUTIC',amt:96.11,type:'DEBIT',conta:'Stone',cat:'4.2.4',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto',status_fixo:'conciliado',comp:'2026-12'},
   {id:'st_8b427dda',date:'2026-12-22',hora:'12:48',desc:'Antecipação | Recebimento vendas',amt:59.35,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_310c3b15',date:'2026-12-22',hora:'13:12',desc:'Transferência | Pix | SANDRA MARIA DE SOUZA ESTEVAM',amt:60.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Sandra Maria De Souza Estevam',meio:'PIX'},
   {id:'xp_5e190be7',date:'2026-12-22',hora:'09:27',desc:'Pix recebido de Heloisa Mariana Soares',amt:12.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'Heloisa Mariana Soares',meio:'PIX'},
@@ -6262,6 +6263,7 @@ const BAIXAS_PREV = {
   'pv13_rodrigo_2parc': ['2026-12-20','cx_20261220_13_rodrigo','Quitado: R$ 430 espécie 18/12 + R$ 510 espécie 20/12 (+ R$ 113,65 Pix)'],
   'pv13_nathan_2parc': ['2026-12-20','cx_20261220_13_nathan','Quitado: R$ 600 espécie 17/12 + R$ 288,32 espécie'],
   'df_gabriel_ar_202612': ['2026-12-17','st_9e407e5b','Pago no Pix DH Holding de 17/12'],
+  'pv_cbee0aa4': ['2026-12-22','st_5e0c2ce7','Boleto Rainha pago 22/12 12:22 com juros R$ 96,11'], // BODYACTION 7.729 4/11
   'pv_2fc6ba85': ['2026-12-01','st_c86827a3','Boleto Rainha/Bodyaction R$ 5.965,47 em 01/12 (5.883,09 + 82,38 juros)'],
   'pv_c55d866c': ['2026-12-01','st_729fa9be','Boleto Supley/Probiótica R$ 2.050,42 em 01/12 (2.008,91 + 41,51 juros)'],
   'pv_fc8a477a': ['2026-11-30','st_f32e2925','Boleto Supley (Max Titanium) R$ 5.903,47 pago 30/11 18:33'],
