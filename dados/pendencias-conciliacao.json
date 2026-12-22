@@ -149,6 +149,33 @@
    "nomes": [
     "Gerdy Morena 🤪"
    ]
+  },
+  "cartao_nao_entrou:-P9PS6nw0DFT3dFPuPHX": {
+   "id": "cartao_nao_entrou:-P9PS6nw0DFT3dFPuPHX",
+   "tipo": "cartao_nao_entrou",
+   "ficha": {
+    "cliente": "Claudio",
+    "pedido": 9771,
+    "valor": 139.9,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Norte"
+   },
+   "detalhe": "Crédito de R$ 139,90 3x (21/12 17:55) não caiu na Stone",
+   "valor": 139.9,
+   "imagem": null,
+   "dia": "2026-12-21",
+   "pedido_k": "crm_11865_1797881215599",
+   "comp_id": "-P9PS6nw0DFT3dFPuPHX",
+   "comp_dia": "2026-12-21",
+   "t_comp": 1797886500.0,
+   "foto_valor": 139.9,
+   "nomes": [
+    "Claudio",
+    "Claudio",
+    "Claudio"
+   ]
   }
  },
  "resolvidas": [
@@ -1171,7 +1198,8 @@
   "2026-12-17",
   "2026-12-18",
   "2026-12-19",
-  "2026-12-20"
+  "2026-12-20",
+  "2026-12-21"
  ],
  "links_aguardando": {}
 }
