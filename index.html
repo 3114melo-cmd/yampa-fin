@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 22/12 · 13:12
+        Stone · 22/12 · 18:35
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -6100,7 +6100,52 @@ const RAW = [
   {id:'xp_c4b0e34b',date:'2026-12-22',hora:'10:59',desc:'Pix recebido de Natalia Cristina Consolo Martins',amt:12.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'Natalia Cristina Consolo Martins',meio:'PIX'},
   {id:'pb_798cef44',date:'2026-12-21',hora:'13:52',desc:'Resgate de investimento no PagBank (Cartão Valor Reservado)',banco:'Cartão Valor Reservado - Valor resgatado',amt:700.0,type:'CREDIT',conta:'Reserva de Emergência',cat:'transf',cli:'PagBank',meio:'Cartão',status_fixo:'transferencia'},
   {id:'pb_4d3d2625',date:'2026-12-21',hora:'13:58',desc:'Pix enviado - NATANEL SANTANA GOMES',amt:700.0,type:'DEBIT',conta:'Reserva de Emergência',cli:'Natanel Santana Gomes',meio:'PIX',status_fixo:'ignorado',obs:'Ignorar (Felipe 22/12) – R$ 700 do Nathan que entrou em 17/12 e voltou para ele em 21/12'},
-  {id:'pb_7a2c1f8a',date:'2026-12-22',hora:'06:29',desc:'Vendas - Disponivel PIX',amt:2.48,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'}
+  {id:'pb_7a2c1f8a',date:'2026-12-22',hora:'06:29',desc:'Vendas - Disponivel PIX',amt:2.48,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
+  // SYNC 22/12/2026 19:21
+  {id:'st_16b7f871',date:'2026-12-22',hora:'13:21',desc:'Pix | Maquininha | ROBSON DE ARAUJO',amt:407.95,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'ROBSON DE ARAUJO',meio:'PIX',obs:'Líquido: tarifa de R$ 2,05 abatida'},
+  {id:'st_faea936d',date:'2026-12-22',hora:'13:24',desc:'Pix | Maquininha | Maxwell Fernandes de Araujo',amt:164.18,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'MAXWELL FERNANDES DE ARAUJO',meio:'PIX',obs:'Líquido: tarifa de R$ 0,82 abatida'},
+  {id:'st_cd9640e9',date:'2026-12-22',hora:'13:38',desc:'Pix | Maquininha | LINDONOR LOURENCO DE LIMA',amt:99.41,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'761.074.264-34',meio:'PIX',obs:'Líquido: tarifa de R$ 0,49 abatida'},
+  {id:'st_cb4cd854',date:'2026-12-22',hora:'13:46',desc:'Pix | Maquininha | JARIAN GONCALVES COSTA JR',amt:29.76,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'075.794.654-26',meio:'PIX',obs:'Líquido: tarifa de R$ 0,14 abatida'},
+  {id:'st_9791e540',date:'2026-12-22',hora:'13:48',desc:'Antecipação | Recebimento vendas',amt:64.4,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_37964208',date:'2026-12-22',hora:'14:03',desc:'Antecipação | Recebimento vendas',amt:96.61,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_95283a70',date:'2026-12-22',hora:'14:22',desc:'Valor referente à liquidação de suas vendas de cartão. | Recebimento de vendas',amt:50.4,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Cartão'},
+  {id:'st_a5649e0e',date:'2026-12-22',hora:'14:22',desc:'Valor referente à liquidação de suas vendas de cartão. | Recebimento de vendas',amt:25.19,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Cartão'},
+  {id:'st_be0ea82b',date:'2026-12-22',hora:'14:25',desc:'Transferência | Pix | Francieli Gomes da Silva',amt:139.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'017.343.194-10',meio:'PIX'},
+  {id:'st_1e2ce779',date:'2026-12-22',hora:'14:30',desc:'Pix | Maquininha | VERONICA MARIA DOS SANTOS',amt:54.73,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'011.439.004-56',meio:'PIX',obs:'Líquido: tarifa de R$ 0,27 abatida'},
+  {id:'st_ea3295ce',date:'2026-12-22',hora:'14:37',desc:'Valor referente à liquidação de suas vendas de cartão. | Recebimento de vendas',amt:64.4,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Cartão'},
+  {id:'st_5db0bde2',date:'2026-12-22',hora:'15:00',desc:'Transferência | Pix | ERICKARIE HILSTON LIMA',amt:59.8,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Erickarie Hilston Lima',meio:'PIX'},
+  {id:'st_306819b7',date:'2026-12-22',hora:'15:15',desc:'Transferência | Pix | Ana Julia Pereira Farias',amt:20.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'102.344.264-70',meio:'PIX',transf:'Caixa (Dinheiro)',obs:'Troco em Pix (lançado no MotoRun) — transferência para o caixa'},
+  {id:'st_4483b5da',date:'2026-12-22',hora:'15:18',desc:'Antecipação | Recebimento vendas',amt:47.56,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_2931e14c',date:'2026-12-22',hora:'15:31',desc:'Transferência | Pix | FELIPE ELIAS DE MELO DA CONCEICAO',amt:107.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Felipe Elias De Melo Da Concei',meio:'PIX'},
+  {id:'st_ac2a6446',date:'2026-12-22',hora:'15:54',desc:'Transferência | Pix | LUCAS CESAR LAURENTINO DA SILVA',amt:195.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'705.031.264-97',meio:'PIX'},
+  {id:'st_0feaf673',date:'2026-12-22',hora:'16:02',desc:'Transferência | Pix | AILA MARIA DA SILVA',amt:75.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'092.468.614-69',meio:'PIX'},
+  {id:'st_9d0d5001',date:'2026-12-22',hora:'16:04',desc:'Transferência | Pix | AILA MARIA DA SILVA',amt:5.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'092.468.614-69',meio:'PIX'},
+  {id:'st_f3c860a9',date:'2026-12-22',hora:'16:21',desc:'Transferência | Pix | Rafaela Martins da Silva Tindou',amt:75.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'072.596.374-39',meio:'PIX'},
+  {id:'st_ad154567',date:'2026-12-22',hora:'16:34',desc:'Pix | Maquininha | Rhannya Beatriz da Silva',amt:59.7,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'151.362.824-01',meio:'PIX',obs:'Líquido: tarifa de R$ 0,30 abatida'},
+  {id:'st_5a4e0a22',date:'2026-12-22',hora:'16:40',desc:'Transferência | Pix | FABIANA MARIA DE SOUZA',amt:60.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Fabiana Maria De Souza',meio:'PIX'},
+  {id:'st_da5d5411',date:'2026-12-22',hora:'16:46',desc:'Valor referente à liquidação de suas vendas de cartão. | Recebimento de vendas',amt:119.84,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Cartão'},
+  {id:'st_dcabe44b',date:'2026-12-22',hora:'16:46',desc:'Valor referente à liquidação de suas vendas de cartão. | Recebimento de vendas',amt:59.92,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Cartão'},
+  {id:'st_8c3e6bb8',date:'2026-12-22',hora:'16:51',desc:'Antecipação | Recebimento vendas',amt:28.62,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_93ce4832',date:'2026-12-22',hora:'16:51',desc:'Antecipação | Recebimento vendas',amt:28.62,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_941f10d5',date:'2026-12-22',hora:'17:11',desc:'Pix | Maquininha | Yami Santos de Araújo',amt:47.76,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'097.054.724-24',meio:'PIX',obs:'Líquido: tarifa de R$ 0,24 abatida'},
+  {id:'st_06009a8c',date:'2026-12-22',hora:'17:22',desc:'Antecipação | Recebimento vendas',amt:118.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_b596072b',date:'2026-12-22',hora:'17:32',desc:'Transferência | Pix | EDILANE DOS SANTOS BELARMINO',amt:80.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Edilane Dos Santos Belarmino',meio:'PIX'},
+  {id:'st_92451fa8',date:'2026-12-22',hora:'17:35',desc:'Pix | Maquininha | IAGO FELIPE DE SOUSA VIANA',amt:49.66,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'711.223.134-54',meio:'PIX',obs:'Líquido: tarifa de R$ 0,24 abatida'},
+  {id:'st_e32c576a',date:'2026-12-22',hora:'18:35',desc:'Transferência | Pix | PEDRO HENRIQUE ALMEIDA DA CUNHA',amt:189.8,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'090.990.314-08',meio:'PIX'},
+  {id:'xp_fb1e8b48',date:'2026-12-22',hora:'13:22',desc:'Pix recebido de Vania Faustino da Silva',amt:7.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'000.561.054-01',meio:'PIX'},
+  {id:'xp_0f5c20df',date:'2026-12-22',hora:'13:52',desc:'Pix recebido de Barbara Nathalia Cardoso Torres do Couto',amt:12.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'704.838.524-30',meio:'PIX'},
+  {id:'xp_4a1a2451',date:'2026-12-22',hora:'14:13',desc:'Pix recebido de Bruna Leticia Soares Amaral',amt:7.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'700.139.084-48',meio:'PIX'},
+  {id:'xp_fbf970f1',date:'2026-12-22',hora:'15:27',desc:'Pix enviado para Felipe Elias de Melo da Conceicao',amt:160.88,type:'DEBIT',conta:'XP',cat:'5.2.99',cli:'Felipe Elias De Melo Da Concei',meio:'PIX'},
+  {id:'pb_d94e253f',date:'2026-12-22',hora:'09:27',desc:'Estorno Pix recebido - JOSE CARLOS SOARES NETO',amt:160.88,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
+  {id:'pb_d8955134',date:'2026-12-22',hora:'09:28',desc:'Estorno Pix recebido - Felipe Elias de Melo da Conceicao',amt:96.61,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
+  {id:'pb_6ec6a595',date:'2026-12-22',hora:'09:29',desc:'Investimento no PagBank (CDB Cofrinho Turbinado 130%)',banco:'Renda Fixa - CDB Cofrinho Turbinado 130%',amt:259.97,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'},
+  {id:'pb_4daaeadd',date:'2026-12-22',hora:'09:31',desc:'Estorno Pix recebido - Dhfit Nutricao Esportiva Ltda',amt:107.0,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'},
+  {id:'pb_b6427dba',date:'2026-12-22',hora:'09:31',desc:'Investimento no PagBank (CDB Cofrinho Turbinado 130%)',banco:'Renda Fixa - CDB Cofrinho Turbinado 130%',amt:107.0,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'},
+  {id:'pb_05105e98',date:'2026-12-22',hora:'09:39',desc:'Vendas - Disponivel DEBITO MASTERCARD',amt:37.87,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'},
+  {id:'pb_4ee90ba4',date:'2026-12-22',hora:'10:36',desc:'Vendas - Disponivel DEBITO MASTERCARD',amt:4.88,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'},
+  {id:'pb_8c95cc2a',date:'2026-12-22',hora:'12:46',desc:'Investimento no PagBank (CDB automático 130%)',banco:'Renda Fixa - CDB Automático 130%',amt:42.75,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'},
+  {id:'pb_14992314',date:'2026-12-22',hora:'13:13',desc:'Resgate no PagBank (valor reservado)',banco:'Cartão Valor Reservado - Valor resgatado',amt:10.0,type:'CREDIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',cat:'transf',status_fixo:'transferencia',obs:'Resgate dentro do próprio PagBank — não é venda (regra 22/12)'},
+  {id:'pb_b157069c',date:'2026-12-22',hora:'13:16',desc:'Pix enviado - Manuelle Souza Silva',amt:10.0,type:'DEBIT',conta:'Reserva de Emergência',cli:'125.173.714-58',meio:'PIX'}
 ];
 
 // Estado
@@ -9376,7 +9421,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:162.28, em:'22/12/2026 13:18'}, XP:{valor:133.38, em:'22/12/2026 13:18'}, 'Reserva de Emergência':{valor:2.48, em:'22/12/2026 13:18'}};
+const SALDO_BANCO = {Stone:{valor:2532.39, em:'22/12/2026 19:21'}, XP:{valor:0.0, em:'22/12/2026 19:21'}, 'Reserva de Emergência':{valor:0.0, em:'22/12/2026 19:21'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
