@@ -351,7 +351,7 @@ body,.main,.sb{height:100dvh}
     <div class="tbr">
       <div class="sync-badge" id="sync-badge">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--grn);display:inline-block"></span>
-        Stone · 21/12 · 19:16
+        Stone · 22/12 · 13:12
       </div>
       <button class="btn pri" onclick="syncSicredi()" id="sync-btn">↻ Sincronizar</button>
       <button class="btn" style="color:var(--red);border-color:var(--red);font-size:11px" onclick="resetConciliacao()" title="Limpa todas conciliacoes salvas no navegador">🗑 Resetar</button>
@@ -2846,7 +2846,7 @@ const RAW = [
   {id:'df_mcp_202703',date:'2027-03-17',hora:'--:--',desc:'Pagamento MCP (Banco MCP / Open Finance) - fatura Nubank - PARCELA 5/6',amt:29.9,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Banco MCP',meio:'Cartão Nubank',previsto:true,comp:'2027-03',obs:'Plano PF Plus R$ 29,90/mês · cobrado na fatura Nubank todo dia 17'},
   {id:'df_mcp_202704',date:'2027-04-17',hora:'--:--',desc:'Pagamento MCP (Banco MCP / Open Finance) - fatura Nubank - PARCELA 6/6',amt:29.9,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Banco MCP',meio:'Cartão Nubank',previsto:true,comp:'2027-04',obs:'Plano PF Plus R$ 29,90/mês · cobrado na fatura Nubank todo dia 17'},
   {id:'df_claude_202611',date:'2026-11-17',hora:'--:--',desc:'Mensalidade CLAUDE - fatura Nubank - PARCELA 1/6',amt:110.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Claude',meio:'Cartão Nubank',previsto:true,comp:'2026-11',obs:'Mensalidade do Claude R$ 110,00 · passou do cartão BRB (dia 10) para a fatura Nubank (dia 17) em nov/2026'},
-  {id:'df_gabriel_ar_202612',date:'2026-12-17',hora:'--:--',desc:'Gabriel - limpeza de ar condicionado - fatura BRB - PARCELA 3/4',amt:488.54,type:'DEBIT',conta:'Stone',cat:'5.2.19',cli:'Gabriel',meio:'Cartão BRB',previsto:true,comp:'2026-12',obs:'Limpeza de ar condicionado parcelada em 4x de R$ 488,54 no cartão BRB (vence dia 17)',status_fixo:'conciliado'},
+  {id:'df_gabriel_ar_202612',date:'2026-12-17',hora:'--:--',desc:'Gabriel - limpeza de ar condicionado - fatura BRB - PARCELA 3/4',amt:488.54,type:'DEBIT',conta:'Stone',cat:'5.2.19',cli:'Gabriel',meio:'Cartão BRB',previsto:true,comp:'2026-12',obs:'Limpeza de ar condicionado parcelada em 4x de R$ 488,54 no cartão BRB (vence dia 17)'},
   {id:'df_gabriel_ar_202701',date:'2027-01-17',hora:'--:--',desc:'Gabriel - limpeza de ar condicionado - fatura BRB - PARCELA 4/4',amt:488.54,type:'DEBIT',conta:'Stone',cat:'5.2.19',cli:'Gabriel',meio:'Cartão BRB',previsto:true,comp:'2027-01',obs:'Limpeza de ar condicionado parcelada em 4x de R$ 488,54 no cartão BRB (vence dia 17)'},
   {id:'df_claude_202612',date:'2026-12-17',hora:'--:--',desc:'Mensalidade CLAUDE - fatura Nubank - PARCELA 2/6',amt:110.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Claude',meio:'Cartão Nubank',previsto:true,comp:'2026-12',obs:'Mensalidade do Claude R$ 110,00 · passou do cartão BRB (dia 10) para a fatura Nubank (dia 17) em nov/2026'},
   {id:'df_claude_202701',date:'2027-01-17',hora:'--:--',desc:'Mensalidade CLAUDE - fatura Nubank - PARCELA 3/6',amt:110.0,type:'DEBIT',conta:'Stone',cat:'5.2.99',cli:'Claude',meio:'Cartão Nubank',previsto:true,comp:'2027-01',obs:'Mensalidade do Claude R$ 110,00 · passou do cartão BRB (dia 10) para a fatura Nubank (dia 17) em nov/2026'},
@@ -5815,7 +5815,7 @@ const RAW = [
   {id:'st_8183082a',date:'2026-12-17',hora:'17:33',desc:'Pix | Maquininha | ALESSANDRA GOMES DOS SANTOS',amt:23.49,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Alessandra Gomes Dos Santos',meio:'PIX',obs:'Líquido: tarifa de R$ 0,11 abatida'},
   {id:'st_c6c0ab34',date:'2026-12-17',hora:'17:36',desc:'Antecipação | Recebimento vendas',amt:132.36,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
   {id:'st_ff73ba62',date:'2026-12-17',hora:'17:38',desc:'Transferência | Pix | Maria do Amparo Araújo',amt:175.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'138.474.547-57',meio:'PIX'},
-  {id:'st_9e407e5b',desc:'Manutenção do ar-condicionado (parcela)',amt:488.54,cat:'5.2.19',date:'2026-12-17',hora:'17:47',banco:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',type:'DEBIT',conta:'Stone',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX',status_fixo:'conciliado',comp:'2026-12',obs:'Parte do Pix de R$ 1.200,00 para a DH Holding em 17/12'},
+  {id:'st_9e407e5b',desc:'Gabriel - limpeza de ar condicionado 3/4 (fatura BRB, via DH Holding)',amt:488.54,cat:'5.2.19',date:'2026-12-17',hora:'17:47',banco:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',type:'DEBIT',conta:'Stone',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX',status_fixo:'conciliado',comp:'2026-12',obs:'Parte do Pix de R$ 1.200,00 para a DH Holding em 17/12'},
   {id:'st_9e407e5b_2',desc:'Adiantamento SONIC – ref. dez/26 (quinzena do dia 15, parte via DH Holding)',amt:80.0,cat:'5.3.1',date:'2026-12-17',hora:'17:47',banco:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',type:'DEBIT',conta:'Stone',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX',status_fixo:'conciliado',comp:'2026-12',obs:'Parte do Pix de R$ 1.200,00 para a DH Holding em 17/12'},
   {id:'st_9e407e5b_3',desc:'Balcão do quiosque – parcela 1/8',amt:430.0,cat:'7.2.99',date:'2026-12-17',hora:'17:47',banco:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',type:'DEBIT',conta:'Stone',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX',status_fixo:'conciliado',comp:'2026-12',obs:'Parte do Pix de R$ 1.200,00 para a DH Holding em 17/12'},
   {id:'st_9e407e5b_4',desc:'Pró-labore (via DH Holding)',amt:201.46,cat:'5.3.2',date:'2026-12-17',hora:'17:47',banco:'Transferência | Pix | DH HOLDING IMOBILIARIA LTDA',type:'DEBIT',conta:'Stone',cli:'DH HOLDING IMOBILIARIA LTDA',meio:'PIX',status_fixo:'conciliado',comp:'2026-12',obs:'Parte do Pix de R$ 1.200,00 para a DH Holding em 17/12'},
@@ -6070,6 +6070,35 @@ const RAW = [
   {id:'pb_004a878c',date:'2026-12-21',hora:'05:36',desc:'Vendas - Disponivel CREDITO MASTERCARD',amt:7.6,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'Cartão'},
   {id:'pb_55f90d9b',date:'2026-12-21',hora:'13:17',desc:'Investimento no PagBank (CDB Automático 130%)',banco:'Renda Fixa - CDB Automático 130%',amt:18.36,type:'DEBIT',conta:'Reserva de Emergência',cli:'',meio:'Cartão',status_fixo:'transferencia',obs:'Aplicação/investimento dentro do próprio PagBank — não é despesa (Felipe 08/12)'},
   {id:'cx_20261222_13_flavio',date:'2026-12-22',hora:'12:37',desc:'13º salário FLÁVIO – 2ª parcela (espécie)',amt:400.0,type:'DEBIT',conta:'Caixa (Dinheiro)',cat:'5.3.7',cli:'Flavio',meio:'Dinheiro',status_fixo:'conciliado',comp:'2026-12'},
+  // SYNC 22/12/2026 13:18
+  {id:'st_a2264147',date:'2026-12-21',hora:'19:26',desc:'Transferência | Pix | ALEXSANDRA SOARES DA SILVA',amt:45.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'ALEXSANDRA SOARES DA SILVA',meio:'PIX'},
+  {id:'st_95b3c77d',date:'2026-12-21',hora:'19:30',desc:'Pix | Maquininha | Jessica Mayara Mendes',amt:11.75,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Jessica Mayara Mendes',meio:'PIX',obs:'Líquido: tarifa de R$ 0,05 abatida'},
+  {id:'st_173841f1',date:'2026-12-21',hora:'19:39',desc:'Pix | Maquininha | Julio Cesar da Silva Moura',amt:139.21,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Julio Cesar da Silva Moura',meio:'PIX',obs:'Líquido: tarifa de R$ 0,69 abatida'},
+  {id:'st_50f0ce3f',date:'2026-12-22',hora:'07:29',desc:'Transferência | Pix | PLUXEE BENEFICIOS BRASIL S A',amt:99.88,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'PLUXEE BENEFICIOS BRASIL S.A.',meio:'PIX'},
+  {id:'st_e016833f',date:'2026-12-22',hora:'08:59',desc:'Transferência | Pix | ANDREZA SILVA DE PAULA',amt:95.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'ANDREZA SILVA DE PAULA',meio:'PIX'},
+  {id:'st_0ffa2c7c',date:'2026-12-22',hora:'09:34',desc:'Pix | Maquininha | DANIEL NASCIMENTO DA SILVA',amt:104.78,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'DANIEL NASCIMENTO DA SILVA',meio:'PIX',obs:'Líquido: tarifa de R$ 0,52 abatida'},
+  {id:'st_3abd821e',date:'2026-12-22',hora:'09:38',desc:'Pix | Maquininha | Kevin Santiago Martins Rodrigues',amt:44.78,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Kevin Santiago Martins Rodrigues',meio:'PIX',obs:'Líquido: tarifa de R$ 0,22 abatida'},
+  {id:'st_ea7ff41f',date:'2026-12-22',hora:'09:38',desc:'Transferência | Pix | MARLON ANSELMO DE CARVALHO',amt:50.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Marlon Anselmo De Carvalho',meio:'PIX'},
+  {id:'st_9088ffe7',date:'2026-12-22',hora:'10:39',desc:'Antecipação | Recebimento vendas',amt:143.1,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_740290de',date:'2026-12-22',hora:'10:39',desc:'Antecipação | Recebimento vendas',amt:143.1,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_93873f06',date:'2026-12-22',hora:'10:39',desc:'Transferência | Pix | ALAILTON DE ARAUJO PEREIRA',amt:59.9,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'ALAILTON DE ARAUJO PEREIRA',meio:'PIX'},
+  {id:'st_bca570b3',date:'2026-12-22',hora:'11:14',desc:'Transferência | Pix | Jedson Gláucio Cândido Pereira de Araújo',amt:340.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Jedson Gláucio Cândido Pereira de Araújo',meio:'PIX'},
+  {id:'st_16912fb9',date:'2026-12-22',hora:'11:22',desc:'Transferência | Pix | PAGALI INSTITUICAO DE PAGAM...',amt:64.51,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'PAGALI INSTITUICAO DE PAGAMENTO S.A.',meio:'PIX'},
+  {id:'st_ba57ae77',date:'2026-12-22',hora:'11:22',desc:'Transferência | Pix | PAGALI INSTITUICAO DE PAGAM...',amt:140.05,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'PAGALI INSTITUICAO DE PAGAMENTO S.A.',meio:'PIX'},
+  {id:'st_c96a2b48',date:'2026-12-22',hora:'11:28',desc:'Antecipação | Recebimento vendas',amt:109.06,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_38b245b9',date:'2026-12-22',hora:'11:28',desc:'Antecipação | Recebimento vendas',amt:54.52,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_b6746b17',date:'2026-12-22',hora:'11:52',desc:'Antecipação | Recebimento vendas',amt:69.39,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_c6051b9f',date:'2026-12-22',hora:'11:52',desc:'Antecipação | Recebimento vendas',amt:34.68,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_16fa9579',date:'2026-12-22',hora:'12:10',desc:'Transferência | Pix | Kettlen Fabricia Imperial de Souza',amt:75.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Kettlen Fabricia Imperial de Souza',meio:'PIX'},
+  {id:'st_5e0c2ce7',date:'2026-12-22',hora:'12:22',desc:'Pagamento | RAINHA LABORATORIO NUTRACEUTIC',amt:5979.2,type:'DEBIT',conta:'Stone',cat:'4.2.1',cli:'RAINHA LABORATORIO NUTRACEUTICO LTDA.',meio:'Boleto'},
+  {id:'st_8b427dda',date:'2026-12-22',hora:'12:48',desc:'Antecipação | Recebimento vendas',amt:59.35,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'STONE',meio:'Antecipação'},
+  {id:'st_310c3b15',date:'2026-12-22',hora:'13:12',desc:'Transferência | Pix | SANDRA MARIA DE SOUZA ESTEVAM',amt:60.0,type:'CREDIT',conta:'Stone',cat:'3.1.8',cli:'Sandra Maria De Souza Estevam',meio:'PIX'},
+  {id:'xp_5e190be7',date:'2026-12-22',hora:'09:27',desc:'Pix recebido de Heloisa Mariana Soares',amt:12.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'Heloisa Mariana Soares',meio:'PIX'},
+  {id:'xp_f2d2a783',date:'2026-12-22',hora:'09:59',desc:'Pix recebido de Fabio Rodrigues da Silva',amt:7.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'Fabio Rodrigues da Silva',meio:'PIX'},
+  {id:'xp_c4b0e34b',date:'2026-12-22',hora:'10:59',desc:'Pix recebido de Natalia Cristina Consolo Martins',amt:12.5,type:'CREDIT',conta:'XP',cat:'7.1.7',cli:'Natalia Cristina Consolo Martins',meio:'PIX'},
+  {id:'pb_798cef44',date:'2026-12-21',hora:'13:52',desc:'Resgate de investimento no PagBank (Cartão Valor Reservado)',banco:'Cartão Valor Reservado - Valor resgatado',amt:700.0,type:'CREDIT',conta:'Reserva de Emergência',cat:'transf',cli:'PagBank',meio:'Cartão',status_fixo:'transferencia'},
+  {id:'pb_4d3d2625',date:'2026-12-21',hora:'13:58',desc:'Pix enviado - NATANEL SANTANA GOMES',amt:700.0,type:'DEBIT',conta:'Reserva de Emergência',cli:'Natanel Santana Gomes',meio:'PIX'},
+  {id:'pb_7a2c1f8a',date:'2026-12-22',hora:'06:29',desc:'Vendas - Disponivel PIX',amt:2.48,type:'CREDIT',conta:'Reserva de Emergência',cat:'3.1.8',cli:'Venda (dose, sem NF)',meio:'PIX'}
 ];
 
 // Estado
@@ -6232,6 +6261,7 @@ const BAIXAS_PREV = {
   'pv_95240d78': ['2026-12-16','st_198a0124','Boleto Supley (Max 4/9) pago 16/12 com juros R$ 109,06'],
   'pv13_rodrigo_2parc': ['2026-12-20','cx_20261220_13_rodrigo','Quitado: R$ 430 espécie 18/12 + R$ 510 espécie 20/12 (+ R$ 113,65 Pix)'],
   'pv13_nathan_2parc': ['2026-12-20','cx_20261220_13_nathan','Quitado: R$ 600 espécie 17/12 + R$ 288,32 espécie'],
+  'df_gabriel_ar_202612': ['2026-12-17','st_9e407e5b','Pago no Pix DH Holding de 17/12'],
   'pv_2fc6ba85': ['2026-12-01','st_c86827a3','Boleto Rainha/Bodyaction R$ 5.965,47 em 01/12 (5.883,09 + 82,38 juros)'],
   'pv_c55d866c': ['2026-12-01','st_729fa9be','Boleto Supley/Probiótica R$ 2.050,42 em 01/12 (2.008,91 + 41,51 juros)'],
   'pv_fc8a477a': ['2026-11-30','st_f32e2925','Boleto Supley (Max Titanium) R$ 5.903,47 pago 30/11 18:33'],
@@ -9342,7 +9372,7 @@ function exportarDRE(){
 // ════════════════════════════════
 // CONFERÊNCIA DE SALDO (sistema x banco)
 // ════════════════════════════════
-const SALDO_BANCO = {Stone:{valor:4394.38, em:'22/12/2026 07:22'}, XP:{valor:100.88, em:'22/12/2026 07:22'}, 'Reserva de Emergência':{valor:0.0, em:'22/12/2026 07:22'}};
+const SALDO_BANCO = {Stone:{valor:162.28, em:'22/12/2026 13:18'}, XP:{valor:133.38, em:'22/12/2026 13:18'}, 'Reserva de Emergência':{valor:2.48, em:'22/12/2026 13:18'}};
 function _sgn(t){ return t.type==='CREDIT' ? t.amt : -t.amt; }
 function _conta(t){ return (t.status==='conciliado'||t.status==='transferencia') ? _sgn(t) : 0; }
 function diagnosticoSaldo(){
