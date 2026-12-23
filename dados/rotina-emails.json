@@ -150,7 +150,10 @@
    ],
    "obs": "pedido ABNIE1; chave 35261257235426000303550010002845191202401730; XML no webtrade bloqueado pela rede (403)",
    "icms": {
-    "status": "aguardando_5_dias"
+    "status": "pedido_enviado",
+    "primeiro_pedido_em": "2026-12-23",
+    "ultimo_envio_em": "2026-12-23",
+    "obs": "pedido enviado 23/12 (thread 1a2a29846af9b524), data limite 29/12; reforço a cada 2 dias"
    },
    "precificacao": {
     "status": "aguardando_xml"
@@ -165,6 +168,18 @@
   {
    "id_email": "1a29cff25e1abcd4",
    "motivo": "recibo Meta Ads US$18,85 (débito automático, não é cobrança)"
+  },
+  {
+   "id_email": "1a29e3b7e5de1538",
+   "motivo": "Supley/Probiótica título 1062387/4 R$3591,45 já no app (pv_28f05ffa)"
+  },
+  {
+   "id_email": "1a29db9278eeb417",
+   "motivo": "Rainha NF 7729 parc. 4/11 já no app (pv_cbee0aa4)"
+  },
+  {
+   "id_email": "1a29fc00b186f405",
+   "motivo": "propaganda Correios"
   }
  ],
  "cobrancas_perguntadas": [
