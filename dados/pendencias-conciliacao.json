@@ -150,31 +150,31 @@
     "Gerdy Morena 🤪"
    ]
   },
-  "cartao_nao_entrou:-P9PS6nw0DFT3dFPuPHX": {
-   "id": "cartao_nao_entrou:-P9PS6nw0DFT3dFPuPHX",
-   "tipo": "cartao_nao_entrou",
+  "valor_difere:crm_12457_1797968263854": {
+   "id": "valor_difere:crm_12457_1797968263854",
+   "tipo": "valor_difere",
    "ficha": {
-    "cliente": "Claudio",
-    "pedido": 9771,
-    "valor": 139.9,
-    "pag": "Cartão 3x",
+    "cliente": "Soldado Almeida",
+    "pedido": 9841,
+    "valor": 190.0,
+    "pag": "PIX Pendente ⏳",
     "vendedor": "Soares",
-    "entregador": "Rodrigo",
-    "rota": "Norte"
+    "entregador": "Nathan",
+    "rota": "Sul"
    },
-   "detalhe": "Crédito de R$ 139,90 3x (21/12 17:55) não caiu na Stone",
-   "valor": 139.9,
+   "detalhe": "Comprovante mostra R$ 189,80\nMas o pedido foi lançado R$ 190,00 (verificar)",
+   "valor": 0.2,
    "imagem": null,
-   "dia": "2026-12-21",
-   "pedido_k": "crm_11865_1797881215599",
-   "comp_id": "-P9PS6nw0DFT3dFPuPHX",
-   "comp_dia": "2026-12-21",
-   "t_comp": 1797886500.0,
-   "foto_valor": 139.9,
+   "dia": "2026-12-22",
+   "pedido_k": "crm_12457_1797968263854",
+   "comp_id": "-P9UunTSNiuOrx0kvC30",
+   "comp_dia": "2026-12-22",
+   "t_comp": 1797975300.0,
+   "foto_valor": 189.8,
    "nomes": [
-    "Claudio",
-    "Claudio",
-    "Claudio"
+    "Soldado Almeida",
+    "Pedro Henrique Almeida Da Cunha",
+    "Soldado Almeida"
    ]
   }
  },
@@ -1158,6 +1158,35 @@
    ],
    "resolvido_em": "2026-12-12",
    "motivo": "Baixa autorizada pelo Felipe em 12/12/2026"
+  },
+  {
+   "id": "cartao_nao_entrou:-P9PS6nw0DFT3dFPuPHX",
+   "tipo": "cartao_nao_entrou",
+   "ficha": {
+    "cliente": "Claudio",
+    "pedido": 9771,
+    "valor": 139.9,
+    "pag": "Cartão 3x",
+    "vendedor": "Soares",
+    "entregador": "Rodrigo",
+    "rota": "Norte"
+   },
+   "detalhe": "Crédito de R$ 139,90 3x (21/12 17:55) não caiu na Stone",
+   "valor": 139.9,
+   "imagem": null,
+   "dia": "2026-12-21",
+   "pedido_k": "crm_11865_1797881215599",
+   "comp_id": "-P9PS6nw0DFT3dFPuPHX",
+   "comp_dia": "2026-12-21",
+   "t_comp": 1797886500.0,
+   "foto_valor": 139.9,
+   "nomes": [
+    "Claudio",
+    "Claudio",
+    "Claudio"
+   ],
+   "resolvido_em": "2026-12-22",
+   "motivo": "cartão caiu na Stone (21/12 18:11, R$ 132,36)"
   }
  ],
  "enviados": [
@@ -1199,7 +1228,8 @@
   "2026-12-18",
   "2026-12-19",
   "2026-12-20",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-22"
  ],
  "links_aguardando": {}
 }
