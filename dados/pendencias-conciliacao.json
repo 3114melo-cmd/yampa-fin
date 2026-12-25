@@ -203,6 +203,33 @@
     "Leandro Felipe da Silva",
     "Leandro"
    ]
+  },
+  "valor_difere:crm_12621_1798110870776": {
+   "id": "valor_difere:crm_12621_1798110870776",
+   "tipo": "valor_difere",
+   "ficha": {
+    "cliente": "Carla",
+    "pedido": 9895,
+    "valor": 85.0,
+    "pag": "PIX Pago ✅",
+    "vendedor": "Felipe",
+    "entregador": "Nathan",
+    "rota": "Norte"
+   },
+   "detalhe": "Comprovante mostra R$ 100,00\nMas o pedido foi lançado R$ 85,00 (verificar)",
+   "valor": 15.0,
+   "imagem": null,
+   "dia": "2026-12-24",
+   "pedido_k": "crm_12621_1798110870776",
+   "comp_id": "-P9d1BPy9DSDoEtCBSq5",
+   "comp_dia": "2026-12-24",
+   "t_comp": 1798110600.0,
+   "foto_valor": 100.0,
+   "nomes": [
+    "Carla",
+    "Maria Carla Ribeiro da Silva",
+    "Carla"
+   ]
   }
  },
  "resolvidas": [
@@ -1257,7 +1284,8 @@
   "2026-12-20",
   "2026-12-21",
   "2026-12-22",
-  "2026-12-23"
+  "2026-12-23",
+  "2026-12-24"
  ],
  "links_aguardando": {}
 }
