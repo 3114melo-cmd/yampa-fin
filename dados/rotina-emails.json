@@ -152,8 +152,8 @@
    "icms": {
     "status": "pedido_enviado",
     "primeiro_pedido_em": "2026-12-23",
-    "ultimo_envio_em": "2026-12-23",
-    "obs": "pedido enviado 23/12 (thread 1a2a29846af9b524), data limite 29/12; reforço a cada 2 dias"
+    "ultimo_envio_em": "2026-12-25",
+    "obs": "pedido 23/12; reforço enviado 25/12 (mesma thread 1a2a29846af9b524), data limite 29/12; próximo reforço 27/12"
    },
    "precificacao": {
     "status": "aguardando_xml"
