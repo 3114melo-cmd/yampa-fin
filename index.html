@@ -9682,97 +9682,74 @@ function editarNotaMeta(cat, nome){
 const _escAttr = t => String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function metasMudarMes(v){ window._metaMes = v; render(); }
 function renderMetas(){
+  // Metas refeitas (Felipe 25/12/2026): 1) Fluxo de caixa do mês (tudo, pago + a pagar, pela data)  2) Valor fixo (editável, independe de pagamento)  3) Meta para melhorar (editável)
   const mes = window._metaMes || HOJE_SISTEMA.substring(0,7);
   const nomesMes = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
   const opcoes = []; for(let a=2026; a<=2027; a++) for(let m=1;m<=12;m++){ const c=a+'-'+String(m).padStart(2,'0'); if(c<'2026-10') continue; opcoes.push(c); }
-  // casa(): pela DATA do pagamento (usado só como apoio). Previsto (abaixo) = competência do mês.
-  // Realizado = já pago (conciliado) da competência; Previsto = pago + a pagar da competência do mês.
-  const casa = (t,code) => t.date.startsWith(mes) && (t.cat===code || String(t.cat).indexOf(code+'.')===0);
-  const soma = (code, soReal) => TX.filter(t=>casa(t,code) && (soReal ? t.status==='conciliado' : (t.status!=='ignorado' && t.status!=='transferencia'))).reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
-  // Realizado = competência do mês (regime da DRE), mas SÓ o que já foi PAGO (conciliado) — sem valores fixos da DRE e sem previsões (Felipe 04/12)
-  const baseDRE = TX.filter(t=>t.comp===mes && t.status==='conciliado' && !t.previsto && !dreExcluido(t));
-  // Só nas Metas: categorias que também puxam outras (Felipe 25/12/2026: juros por atraso 4.2.4 em Outros custos c/ desp. financeiras)
+  // Só nas Metas: categorias que também puxam outras (juros por atraso 4.2.4 em Outros custos c/ desp. financeiras)
   const PUXA_META = {'5.1.99':['4.2.4']};
-  const real0 = code => baseDRE.filter(t=>t.cat===code || String(t.cat).indexOf(code+'.')===0).reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
-  // Previsto = valor DAQUELE MÊS (competência): pago + a pagar com comp do mês — não é fluxo de caixa (Felipe 25/12/2026)
-  const casaComp = (t,code) => t.comp===mes && (t.cat===code || String(t.cat).indexOf(code+'.')===0) && !dreExcluido(t);
-  const prev0 = code => TX.filter(t=>casaComp(t,code) && t.status!=='ignorado' && t.status!=='transferencia').reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
-  const real = code => real0(code) + (PUXA_META[code]||[]).reduce((x,c)=>x+real0(c),0) + (code.split('.').length===2 ? Object.keys(PUXA_META).filter(k=>k.indexOf(code+'.')===0).reduce((x,k)=>x+PUXA_META[k].reduce((y,c)=>y+real0(c),0),0) : 0);
-  const prev = code => prev0(code) + (PUXA_META[code]||[]).reduce((x,c)=>x+prev0(c),0) + (code.split('.').length===2 ? Object.keys(PUXA_META).filter(k=>k.indexOf(code+'.')===0).reduce((x,k)=>x+PUXA_META[k].reduce((y,c)=>y+prev0(c),0),0) : 0);
-  const grupos = CATS.filter(c=>c.nivel===2 && c.code.indexOf('5.')===0);
-  // Só na tela de Metas: categorias de outros grupos mostradas dentro de um grupo (Felipe 04/12/2026: Motoboy cooperativa em Despesas com pessoal)
+  // Só nas Metas: categorias de outros grupos mostradas dentro de um grupo (Motoboy cooperativa em Despesas com pessoal)
   const EXTRA_META = {'5.3':[{code:'4.4.6', nome:'Motoboy Cooperativa (terceirizado)'}]};
+  const casaCat = (t,code) => t.cat===code || String(t.cat).indexOf(code+'.')===0;
+  const codesDe = code => [code].concat(PUXA_META[code]||[]);
+  const itensFluxo = code => TX.filter(t=>t.date.startsWith(mes) && t.status!=='ignorado' && t.status!=='transferencia' && codesDe(code).some(c=>casaCat(t,c)));
+  const fluxo = code => itensFluxo(code).reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
+  const fixoDe = code => metaDe('fixo_'+code)||0;
+  const grupos = CATS.filter(c=>c.nivel===2 && c.code.indexOf('5.')===0);
   const subs = g => CATS.filter(c=>c.nivel===3 && c.code.indexOf(g.code+'.')===0).concat(EXTRA_META[g.code]||[]);
-  const cor = (atual, meta) => !meta ? 'var(--tx3)' : atual<=meta ? 'var(--grn)' : atual<=meta*1.1 ? '#f59e0b' : 'var(--red)';
-  // Estouro: só mostra número quando passa da meta (vermelho); dentro da meta fica "—"
-  const est = (atual, meta) => (meta && atual>meta+0.009) ? `<span style="color:var(--red)">−${fmtR(atual-meta)}</span>` : '<span style="color:var(--tx3)">—</span>';
-  const pctTxt = (atual, meta) => meta ? Math.round(atual/meta*100)+'%' : '—';
-  const barra = (atual, meta) => { if(!meta) return ''; const p=Math.min(100,Math.round(atual/meta*100)); return `<div style="height:5px;background:var(--sur2);border-radius:3px;margin-top:3px;overflow:hidden"><div style="height:100%;width:${p}%;background:${cor(atual,meta)}"></div></div>`; };
-  let totA=0, totP=0, totM=0, linhas='';
+  const nada = '<span style="color:var(--tx3)">—</span>';
+  const inp = (key, v, ph, extra) => `<input type="text" inputmode="decimal" value="${v?v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''}" placeholder="${ph}"
+      onchange="salvarMeta('${key}',this.value)" onkeydown="if(event.key==='Enter')this.blur()"
+      style="width:120px;text-align:right;padding:5px 8px;border:1px solid var(--bor);border-radius:6px;background:var(--sur);color:var(--txt);font:inherit;${extra||''}">`;
+  let totF=0, totX=0, totM=0, linhas='';
   grupos.forEach(g=>{
     const S = subs(g); if(!S.length) return;
-    const ext = EXTRA_META[g.code]||[];
-    const gA = real(g.code)+ext.reduce((x,c)=>x+real(c.code),0), gP = prev(g.code)+ext.reduce((x,c)=>x+prev(c.code),0); const gM = S.reduce((s,c)=>s+(metaDe(c.code)||0),0);
-    totA += gA; totP += gP; totM += gM;
+    const gF = S.reduce((s,c)=>s+fluxo(c.code),0), gX = S.reduce((s,c)=>s+fixoDe(c.code),0), gM = S.reduce((s,c)=>s+(metaDe(c.code)||0),0);
+    totF += gF; totX += gX; totM += gM;
     linhas += `<tr style="background:var(--sur2)"><td style="font-weight:800;padding:10px 10px;font-size:14.5px">${g.nome}</td>
-      <td class="n" style="font-weight:700">${fmtR(gA)}</td><td class="n" style="font-weight:700">${fmtR(gP)}</td><td class="n" style="font-weight:700">${gM?fmtR(gM):'—'}</td>
-      <td class="n" style="font-weight:700">${est(gA,gM)}</td>
-      <td class="n" style="font-weight:700;color:${cor(gA,gM)}">${pctTxt(gA,gM)}${barra(gA,gM)}</td></tr>`;
+      <td class="n" style="font-weight:700">${fmtR(gF)}</td><td class="n" style="font-weight:700">${gX?fmtR(gX):'—'}</td><td class="n" style="font-weight:700">${gM?fmtR(gM):'—'}</td></tr>`;
     S.forEach(c=>{
-      const a = real(c.code), pv = prev(c.code), m = metaDe(c.code)||0, nota = notaMeta(c.code);
-      // ao passar o mouse no Previsto: lista do que compõe o valor do mês
-      const itens = TX.filter(t=>[c.code].concat(PUXA_META[c.code]||[]).some(cc=>casaComp(t,cc)) && t.status!=='ignorado' && t.status!=='transferencia').sort((x,y)=>x.date.localeCompare(y.date));
-      const dicaPv = itens.length ? itens.map(t=>'📅 '+t.date.slice(8,10)+'/'+t.date.slice(5,7)+(t.status==='conciliado'?'  ✓ pago':'  · a pagar')+'\n'+t.desc+'\n'+fmtR(t.amt)).join('\n────────────\n')+'\n════════════\nTOTAL: '+fmtR(itens.reduce((x,t)=>x+(t.type==='DEBIT'?t.amt:-t.amt),0)) : '';
+      const f = fluxo(c.code), x = fixoDe(c.code), m = metaDe(c.code)||0, nota = notaMeta(c.code);
+      const itens = itensFluxo(c.code).sort((p,q)=>p.date.localeCompare(q.date));
+      const dica = itens.length ? itens.map(t=>'📅 '+t.date.slice(8,10)+'/'+t.date.slice(5,7)+(t.status==='conciliado'?'  ✓ pago':'  · a pagar')+'\n'+t.desc+'\n'+fmtR(t.amt)).join('\n────────────\n')+'\n════════════\nTOTAL: '+fmtR(f) : '';
       linhas += `<tr><td style="padding:8px 10px 8px 26px;color:var(--txt)">${c.nome}</td>
-        <td class="n rl">${a?fmtR(a):'<span style="color:var(--tx3)">—</span>'}</td>
-        <td class="n pv" ${dicaPv?`title="${_escAttr(dicaPv)}" style="cursor:help;text-decoration:underline dotted;text-underline-offset:3px"`:''}>${pv?fmtR(pv):'<span style="color:var(--tx3)">—</span>'}</td>
-        <td class="n"><input type="text" inputmode="decimal" value="${m?m.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''}" placeholder="definir meta"
-          onchange="salvarMeta('${c.code}',this.value)" onkeydown="if(event.key==='Enter')this.blur()"
-          style="width:120px;text-align:right;padding:5px 8px;border:1px solid ${nota?'#f59e0b':'var(--bor)'};border-radius:6px;background:${nota?'rgba(245,158,11,.08)':'var(--sur)'};color:var(--txt);font:inherit" ${nota?`title="${_escAttr(nota)}"`:''}>
-          <span onclick="editarNotaMeta('${c.code}','${c.nome.replace(/'/g,"\\'")}')" title="${nota?_escAttr(nota)+'\n\n(clique para editar)':'Adicionar descrição do que é cada gasto'}" style="cursor:pointer;margin-left:4px;font-size:14px;opacity:${nota?1:.35}">📝</span></td>
-        <td class="n">${est(a,m)}</td>
-        <td class="n" style="color:${cor(a,m)}">${pctTxt(a,m)}${barra(a,m)}</td></tr>`;
+        <td class="n" ${dica?`title="${_escAttr(dica)}" style="cursor:help;text-decoration:underline dotted;text-underline-offset:3px"`:''}>${f?fmtR(f):nada}</td>
+        <td class="n">${inp('fixo_'+c.code, x, 'valor fixo')}</td>
+        <td class="n">${inp(c.code, m, 'definir meta', nota?'border-color:#f59e0b;background:rgba(245,158,11,.08)':'')}
+          <span onclick="editarNotaMeta('${c.code}','${c.nome.replace(/'/g,"\\'")}')" title="${nota?_escAttr(nota)+'\n\n(clique para editar)':'Adicionar descrição do que é cada gasto'}" style="cursor:pointer;margin-left:4px;font-size:14px;opacity:${nota?1:.35}">📝</span></td></tr>`;
     });
   });
-  // Meta = soma das metas das categorias. TETO = limite máximo total digitado pelo Felipe (chave TOTAL_DESP)
   const teto = metaDe('TOTAL_DESP') || 0;
-  const inpTeto = (w) => `<input type="text" inputmode="decimal" value="${teto?teto.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''}" placeholder="definir teto"
+  const inpTeto = w => `<input type="text" inputmode="decimal" value="${teto?teto.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''}" placeholder="definir teto"
       onchange="salvarMeta('TOTAL_DESP',this.value)" onkeydown="if(event.key==='Enter')this.blur()"
       style="width:${w}px;text-align:right;padding:4px 8px;border:1px solid ${teto?'var(--red)':'var(--bor)'};border-radius:6px;background:var(--sur);color:var(--txt);font:inherit;font-weight:700">`;
-  const corTeto = !teto ? 'var(--tx3)' : totP<=teto*0.9 ? 'var(--grn)' : totP<=teto ? '#f59e0b' : 'var(--red)';
   const lbl = c => nomesMes[+c.slice(5,7)-1]+'/'+c.slice(0,4);
-  const pctTot = totM ? Math.min(100,Math.round(totA/totM*100)) : 0; // barra pelo REALIZADO
-  const pctTeto = teto ? Math.min(100,Math.round(totA/teto*100)) : 0;
-  const corTetoA = !teto ? 'var(--tx3)' : totA<=teto*0.9 ? 'var(--grn)' : totA<=teto ? '#f59e0b' : 'var(--red)';
   const cx = (t,v,c) => `<div><div style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em">${t}</div><div style="font-size:17px;font-weight:800;${c?'color:'+c:''}">${v}</div></div>`;
+  const econ = totX && totM ? totX-totM : 0;
   const cartaoTotal = `<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:12px 14px;margin-bottom:14px;border:1px solid var(--bor);border-radius:10px;background:var(--sur2);max-width:920px">
-      ${cx('Meta (soma das categorias)', totM?fmtR(totM):'—')}
+      ${cx('Fluxo de caixa ('+lbl(mes)+')', fmtR(totF))}
+      ${cx('Valor fixo', totX?fmtR(totX):'—')}
+      ${cx('Meta', totM?fmtR(totM):'—')}
+      ${econ>0.009 ? cx('Economia a buscar (fixo − meta)', fmtR(econ), 'var(--grn)') : ''}
       <div><div style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em">Teto de despesas</div>${inpTeto(120)}</div>
-      ${cx('Realizado (DRE)', fmtR(totA))}
-      ${cx('Previsto', fmtR(totP))}
-      ${totM && totA>totM+0.009 ? cx('Estouro da meta', '−'+fmtR(totA-totM), 'var(--red)') : ''}
-      ${teto?cx(teto-totP<0?'Passou do teto':'Folga até o teto', fmtR(Math.abs(teto-totP)), corTeto):''}
-      <div style="flex:1;min-width:160px"><div style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em">${teto?pctTeto+'% do teto (realizado)':totM?pctTot+'% da meta (realizado)':'defina as metas'}</div>
-        <div style="height:8px;background:var(--sur);border-radius:4px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${teto?pctTeto:pctTot}%;background:${teto?corTetoA:cor(totA,totM)}"></div></div></div>
     </div>`;
   return `<div class="gc" style="padding:16px 18px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
       <div><div style="font-size:15px;font-weight:700">Metas de despesas fixas</div>
-        <div style="font-size:12px;color:var(--tx3)">Realizado = só o que já foi PAGO, pela competência do mês (regime da DRE) · Previsto = critério do Fluxo de Caixa (data do pagamento: tudo do mês, pago + a pagar). Digite a meta e aperte Enter — fica salva para todos os meses. 📝 = descrição do que é cada gasto (passe o mouse para ver, clique para editar). Passe o mouse no Previsto para ver os lançamentos.</div></div>
+        <div style="font-size:12px;color:var(--tx3)">Fluxo de caixa = tudo do mês no fluxo de caixa (pago + a pagar, pela data; passe o mouse para ver os lançamentos) · Valor fixo = quanto essa conta custa por mês (você digita, não depende de pagamento) · Meta = valor que você quer alcançar para melhorar. Valor fixo e meta ficam salvos para todos os meses. 📝 = descrição do gasto.</div></div>
       <select onchange="metasMudarMes(this.value)" style="padding:6px 10px;border:1px solid var(--bor);border-radius:8px;background:var(--sur);color:var(--txt);font:inherit">
         ${opcoes.map(c=>`<option value="${c}" ${c===mes?'selected':''}>${lbl(c)}</option>`).join('')}</select>
     </div>
     ${cartaoTotal}
-    <style>.mt{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;max-width:920px;width:100%}.mt .n{text-align:right;padding:8px 10px;white-space:nowrap;width:118px}.mt th{position:sticky;top:0;background:var(--sur);z-index:1;border-bottom:2px solid var(--bor)}.mt tbody td{border-bottom:1px solid var(--bor)}.mt tbody tr:hover td{background:rgba(37,99,235,.05)}.mt .rl{font-weight:600;color:var(--txt)}.mt .pv{color:var(--tx2)}.mt input{width:104px!important;font-weight:600}.mt input:focus{outline:2px solid var(--acc,#2563eb);border-color:transparent}</style><div style="overflow-x:auto"><table class="mt">
+    <style>.mt{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;max-width:920px;width:100%}.mt .n{text-align:right;padding:8px 10px;white-space:nowrap;width:150px}.mt th{position:sticky;top:0;background:var(--sur);z-index:1;border-bottom:2px solid var(--bor)}.mt tbody td{border-bottom:1px solid var(--bor)}.mt tbody tr:hover td{background:rgba(37,99,235,.05)}</style>
+    <div style="overflow:auto"><table class="mt">
       <thead><tr style="text-align:left;color:var(--tx3);font-size:11px;text-transform:uppercase;letter-spacing:.04em">
-        <th style="padding:8px 12px">Categoria</th><th class="n" style="padding:8px">Realizado</th><th class="n" style="padding:8px">Previsto</th><th class="n" style="padding:8px">Meta</th><th class="n" style="padding:8px">Estouro</th><th class="n" style="padding:8px;width:96px">% da meta</th></tr></thead>
+        <th style="padding:8px 12px">Categoria</th><th class="n" style="padding:8px">Fluxo de caixa</th><th class="n" style="padding:8px">Valor fixo</th><th class="n" style="padding:8px">Meta</th></tr></thead>
       <tbody>${linhas}</tbody>
       <tfoot><tr style="border-top:2px solid var(--bor)"><td style="font-weight:800;padding:10px 12px">TOTAL DESPESAS</td>
-        <td class="n" style="font-weight:800">${fmtR(totA)}</td><td class="n" style="font-weight:800">${fmtR(totP)}</td><td class="n" style="font-weight:800">${totM?fmtR(totM):'—'}<div style="font-size:10.5px;color:var(--tx3);font-weight:500;margin:4px 0 2px">teto</div>${inpTeto(110)}</td>
-        <td class="n" style="font-weight:800">${est(totA,totM)}</td>
-        <td class="n" style="font-weight:800;color:${cor(totA,totM)}">${pctTxt(totA,totM)}${barra(totA,totM)}</td></tr></tfoot>
+        <td class="n" style="font-weight:800">${fmtR(totF)}</td><td class="n" style="font-weight:800">${totX?fmtR(totX):'—'}</td>
+        <td class="n" style="font-weight:800">${totM?fmtR(totM):'—'}<div style="font-size:10.5px;color:var(--tx3);font-weight:500;margin:4px 0 2px">teto</div>${inpTeto(110)}</td></tr></tfoot>
     </table></div>
-    <div style="font-size:11px;color:var(--tx3);margin-top:10px">Verde = dentro da meta · amarelo = até 10% acima · vermelho = estourou. Estouro = quanto o REALIZADO passou da meta (só aparece quando passa) · % da meta e a barra = realizado ÷ meta.</div>
   </div>`;
 }
 
