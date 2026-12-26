@@ -9682,7 +9682,7 @@ function editarNotaMeta(cat, nome){
 const _escAttr = t => String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function metasMudarMes(v){ window._metaMes = v; render(); }
 function renderMetas(){
-  // Metas refeitas (Felipe 25/12/2026): 1) Fluxo de caixa do mês (só o que foi PAGO, pela data)  2) Valor fixo (editável, independe de pagamento)  3) Meta para melhorar (editável)
+  // Metas refeitas (Felipe 25/12/2026): 1) Fluxo de caixa do mês (só o que foi PAGO, pela data)  2) Meta para melhorar (editável)
   const mes = window._metaMes || HOJE_SISTEMA.substring(0,7);
   const nomesMes = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
   const opcoes = []; for(let a=2026; a<=2027; a++) for(let m=1;m<=12;m++){ const c=a+'-'+String(m).padStart(2,'0'); if(c<'2026-10') continue; opcoes.push(c); }
@@ -9707,14 +9707,13 @@ function renderMetas(){
     const gF = S.reduce((s,c)=>s+fluxo(c.code),0), gX = S.reduce((s,c)=>s+fixoDe(c.code),0), gM = S.reduce((s,c)=>s+(metaDe(c.code)||0),0);
     totF += gF; totX += gX; totM += gM;
     linhas += `<tr style="background:var(--sur2)"><td style="font-weight:800;padding:10px 10px;font-size:14.5px">${g.nome}</td>
-      <td class="n" style="font-weight:700">${fmtR(gF)}</td><td class="n" style="font-weight:700">${gX?fmtR(gX):'—'}</td><td class="n" style="font-weight:700">${gM?fmtR(gM):'—'}</td></tr>`;
+      <td class="n" style="font-weight:700">${fmtR(gF)}</td><td class="n" style="font-weight:700">${gM?fmtR(gM):'—'}</td></tr>`;
     S.forEach(c=>{
       const f = fluxo(c.code), x = fixoDe(c.code), m = metaDe(c.code)||0, nota = notaMeta(c.code);
       const itens = itensFluxo(c.code).sort((p,q)=>p.date.localeCompare(q.date));
       const dica = itens.length ? itens.map(t=>'📅 '+t.date.slice(8,10)+'/'+t.date.slice(5,7)+'  ✓ pago'+'\n'+t.desc+'\n'+fmtR(t.amt)).join('\n────────────\n')+'\n════════════\nTOTAL PAGO: '+fmtR(f) : '';
       linhas += `<tr><td style="padding:8px 10px 8px 26px;color:var(--txt)">${c.nome}</td>
         <td class="n" ${dica?`title="${_escAttr(dica)}" style="cursor:help;text-decoration:underline dotted;text-underline-offset:3px"`:''}>${f?fmtR(f):nada}</td>
-        <td class="n">${inp('fixo_'+c.code, x, 'valor fixo')}</td>
         <td class="n">${inp(c.code, m, 'definir meta', nota?'border-color:#f59e0b;background:rgba(245,158,11,.08)':'')}
           <span onclick="editarNotaMeta('${c.code}','${c.nome.replace(/'/g,"\\'")}')" title="${nota?_escAttr(nota)+'\n\n(clique para editar)':'Adicionar descrição do que é cada gasto'}" style="cursor:pointer;margin-left:4px;font-size:14px;opacity:${nota?1:.35}">📝</span></td></tr>`;
     });
@@ -9728,15 +9727,13 @@ function renderMetas(){
   const econ = totX && totM ? totX-totM : 0;
   const cartaoTotal = `<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:12px 14px;margin-bottom:14px;border:1px solid var(--bor);border-radius:10px;background:var(--sur2);max-width:920px">
       ${cx('Fluxo de caixa ('+lbl(mes)+')', fmtR(totF))}
-      ${cx('Valor fixo', totX?fmtR(totX):'—')}
       ${cx('Meta', totM?fmtR(totM):'—')}
-      ${econ>0.009 ? cx('Economia a buscar (fixo − meta)', fmtR(econ), 'var(--grn)') : ''}
       <div><div style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em">Teto de despesas</div>${inpTeto(120)}</div>
     </div>`;
   return `<div class="gc" style="padding:16px 18px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
       <div><div style="font-size:15px;font-weight:700">Metas de despesas fixas</div>
-        <div style="font-size:12px;color:var(--tx3)">Fluxo de caixa = o que foi PAGO no mês (pela data do pagamento; passe o mouse para ver os lançamentos) · Valor fixo = quanto essa conta custa por mês (você digita, não depende de pagamento) · Meta = valor que você quer alcançar para melhorar. Valor fixo e meta ficam salvos para todos os meses. 📝 = descrição do gasto.</div></div>
+        <div style="font-size:12px;color:var(--tx3)">Fluxo de caixa = o que foi PAGO no mês (pela data do pagamento; passe o mouse para ver os lançamentos) · Meta = valor que você quer alcançar para melhorar. A meta fica salva para todos os meses. 📝 = descrição do gasto.</div></div>
       <select onchange="metasMudarMes(this.value)" style="padding:6px 10px;border:1px solid var(--bor);border-radius:8px;background:var(--sur);color:var(--txt);font:inherit">
         ${opcoes.map(c=>`<option value="${c}" ${c===mes?'selected':''}>${lbl(c)}</option>`).join('')}</select>
     </div>
@@ -9744,10 +9741,10 @@ function renderMetas(){
     <style>.mt{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;max-width:920px;width:100%}.mt .n{text-align:right;padding:8px 10px;white-space:nowrap;width:150px}.mt th{position:sticky;top:0;background:var(--sur);z-index:1;border-bottom:2px solid var(--bor)}.mt tbody td{border-bottom:1px solid var(--bor)}.mt tbody tr:hover td{background:rgba(37,99,235,.05)}</style>
     <div style="overflow:auto"><table class="mt">
       <thead><tr style="text-align:left;color:var(--tx3);font-size:11px;text-transform:uppercase;letter-spacing:.04em">
-        <th style="padding:8px 12px">Categoria</th><th class="n" style="padding:8px">Fluxo de caixa</th><th class="n" style="padding:8px">Valor fixo</th><th class="n" style="padding:8px">Meta</th></tr></thead>
+        <th style="padding:8px 12px">Categoria</th><th class="n" style="padding:8px">Fluxo de caixa</th><th class="n" style="padding:8px">Meta</th></tr></thead>
       <tbody>${linhas}</tbody>
       <tfoot><tr style="border-top:2px solid var(--bor)"><td style="font-weight:800;padding:10px 12px">TOTAL DESPESAS</td>
-        <td class="n" style="font-weight:800">${fmtR(totF)}</td><td class="n" style="font-weight:800">${totX?fmtR(totX):'—'}</td>
+        <td class="n" style="font-weight:800">${fmtR(totF)}</td>
         <td class="n" style="font-weight:800">${totM?fmtR(totM):'—'}<div style="font-size:10.5px;color:var(--tx3);font-weight:500;margin:4px 0 2px">teto</div>${inpTeto(110)}</td></tr></tfoot>
     </table></div>
   </div>`;
