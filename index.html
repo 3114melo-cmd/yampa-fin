@@ -464,7 +464,6 @@ const CATS = [
   // ── 5 DESPESAS FIXAS ──
   {code:'5',    nome:'Despesas Fixas',               grupo:'Despesas Fixas',              nivel:1, cor:'#7c3aed'},
   {code:'5.1',  nome:'Despesas financeiras',         grupo:'Despesas Financeiras',        nivel:2, cor:'#888780'},
-  {code:'5.1.1',nome:'Mensalidade Banco',            grupo:'Despesas Financeiras',        nivel:3, cor:'#888780'},
   {code:'5.1.99',nome:'Outros custos c/ desp. financeiras', grupo:'Despesas Financeiras', nivel:3, cor:'#888780'},
   {code:'5.2',  nome:'Despesas administrativas',     grupo:'Despesas Administrativas',    nivel:2, cor:'#4a3aa7'},
   {code:'5.2.1',nome:'Internet da loja',             grupo:'Despesas Administrativas',    nivel:3, cor:'#4a3aa7'},
@@ -544,7 +543,7 @@ function autocat(desc, tipo){
   const d=desc.toUpperCase();
   if(d.includes('DHFIT DISTRIBUIDORA')) return '4.2.1';
   if(d.includes('DHFIT NUTRICAO') || d.includes('DHFIT NUTRIÇÃO')) return tipo==='CREDIT'?'3.1.8':'4.2.1';
-  if(d.includes('DEB.CTA.FATURA')||d.includes('FATURA SICREDI')) return '5.1.1';
+  if(d.includes('DEB.CTA.FATURA')||d.includes('FATURA SICREDI')) return '5.1.99';
   if(d.includes('COSERN')||d.includes('ENERGIA ELETRICA')) return '5.2.3';
   if(d.includes('POSTO')||d.includes('COMBUSTIVEL')||d.includes('GASOLINA')) return '4.6.1';
   if(d.includes('CAERN')||d.includes('AGUA')) return '5.2.17';
@@ -8911,7 +8910,7 @@ function renderCF(){
     m462:  Math.abs(txMes(m,['4.6.2'],'DEBIT',false)),
     m463:  Math.abs(txMes(m,['4.6.3'],'DEBIT',false)),
     m464:  Math.abs(txMes(m,['4.6.4'],'DEBIT',false)),
-    fin:   Math.abs(txMes(m,['5.1.1','5.1.99'],'DEBIT',false)),
+    fin:   Math.abs(txMes(m,['5.1.99'],'DEBIT',false)),
     adm:   Math.abs(txMes(m,['5.2.1','5.2.2','5.2.3','5.2.11','5.2.17','5.2.19','5.2.99'],'DEBIT',false)),
     a521:  Math.abs(txMes(m,['5.2.1'],'DEBIT',false)),
     a523:  Math.abs(txMes(m,['5.2.3'],'DEBIT',false)),
@@ -8961,7 +8960,7 @@ function renderCF(){
     m462:  Math.abs(txMes(m,['4.6.2'],'DEBIT',true)),
     m463:  Math.abs(txMes(m,['4.6.3'],'DEBIT',true)),
     m464:  Math.abs(txMes(m,['4.6.4'],'DEBIT',true)),
-    fin:   Math.abs(txMes(m,['5.1.1','5.1.99'],'DEBIT',true)),
+    fin:   Math.abs(txMes(m,['5.1.99'],'DEBIT',true)),
     adm:   Math.abs(txMes(m,['5.2.1','5.2.2','5.2.3','5.2.11','5.2.17','5.2.19','5.2.99'],'DEBIT',true)),
     a521:  Math.abs(txMes(m,['5.2.1'],'DEBIT',true)),
     a523:  Math.abs(txMes(m,['5.2.3'],'DEBIT',true)),
@@ -9032,7 +9031,7 @@ function renderCF(){
     {label:'Margem de Contribuição',        key:'mc',    tipo:'=', nivel:1, calc:true},
     // ── DESPESAS FIXAS ──
     {label:'Despesas Fixas',                key:'df',    tipo:'-', nivel:1, calc:true},
-    {label:'5.1 — Desp. Financeiras',       key:'fin',   tipo:'-', nivel:2, sub:'5.1.1'},
+    {label:'5.1 — Desp. Financeiras',       key:'fin',   tipo:'-', nivel:2, sub:'5.1.99'},
     {label:'5.2 — Desp. Administrativas',   key:'adm',   tipo:'-', nivel:2},
     {label:'  5.2.1 — Internet',            key:'a521',  tipo:'-', nivel:3, sub:'5.2.1'},
     {label:'  5.2.3 — Energia elétrica',    key:'a523',  tipo:'-', nivel:3, sub:'5.2.3'},
@@ -9108,7 +9107,7 @@ function renderCF(){
     vend:['4.4.1','4.4.2','4.4.3','4.4.4','4.4.5','4.4.6','4.4.7'],
     v441:['4.4.1'], v442:['4.4.2'], v443:['4.4.3'], v444:['4.4.4'], v445:['4.4.5'], v446:['4.4.6'],
     moto:['4.6.1','4.6.2','4.6.3','4.6.4'], m461:['4.6.1'], m462:['4.6.2'], m463:['4.6.3'], m464:['4.6.4'],
-    fin:['5.1.1','5.1.99'],
+    fin:['5.1.99'],
     adm:['5.2.1','5.2.2','5.2.3','5.2.11','5.2.17','5.2.19','5.2.99'],
     a521:['5.2.1'], a523:['5.2.3'], a5211:['5.2.11'], a5217:['5.2.17'], a5299:['5.2.99'], a5219:['5.2.19'],
     pes:['5.3.1','5.3.2','5.3.4','5.3.5','5.3.6','5.3.7','5.3.11','5.3.12','5.3.13','5.3.99'],
