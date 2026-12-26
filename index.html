@@ -9682,7 +9682,7 @@ function editarNotaMeta(cat, nome){
 const _escAttr = t => String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function metasMudarMes(v){ window._metaMes = v; render(); }
 function renderMetas(){
-  // Metas refeitas (Felipe 25/12/2026): 1) Fluxo de caixa do mês (tudo, pago + a pagar, pela data)  2) Valor fixo (editável, independe de pagamento)  3) Meta para melhorar (editável)
+  // Metas refeitas (Felipe 25/12/2026): 1) Fluxo de caixa do mês (só o que foi PAGO, pela data)  2) Valor fixo (editável, independe de pagamento)  3) Meta para melhorar (editável)
   const mes = window._metaMes || HOJE_SISTEMA.substring(0,7);
   const nomesMes = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
   const opcoes = []; for(let a=2026; a<=2027; a++) for(let m=1;m<=12;m++){ const c=a+'-'+String(m).padStart(2,'0'); if(c<'2026-10') continue; opcoes.push(c); }
@@ -9692,7 +9692,7 @@ function renderMetas(){
   const EXTRA_META = {'5.3':[{code:'4.4.6', nome:'Motoboy Cooperativa (terceirizado)'}]};
   const casaCat = (t,code) => t.cat===code || String(t.cat).indexOf(code+'.')===0;
   const codesDe = code => [code].concat(PUXA_META[code]||[]);
-  const itensFluxo = code => TX.filter(t=>t.date.startsWith(mes) && t.status!=='ignorado' && t.status!=='transferencia' && codesDe(code).some(c=>casaCat(t,c)));
+  const itensFluxo = code => TX.filter(t=>t.date.startsWith(mes) && t.status==='conciliado' && !t.previsto && codesDe(code).some(c=>casaCat(t,c)));
   const fluxo = code => itensFluxo(code).reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
   const fixoDe = code => metaDe('fixo_'+code)||0;
   const grupos = CATS.filter(c=>c.nivel===2 && c.code.indexOf('5.')===0);
@@ -9711,7 +9711,7 @@ function renderMetas(){
     S.forEach(c=>{
       const f = fluxo(c.code), x = fixoDe(c.code), m = metaDe(c.code)||0, nota = notaMeta(c.code);
       const itens = itensFluxo(c.code).sort((p,q)=>p.date.localeCompare(q.date));
-      const dica = itens.length ? itens.map(t=>'📅 '+t.date.slice(8,10)+'/'+t.date.slice(5,7)+(t.status==='conciliado'?'  ✓ pago':'  · a pagar')+'\n'+t.desc+'\n'+fmtR(t.amt)).join('\n────────────\n')+'\n════════════\nTOTAL: '+fmtR(f) : '';
+      const dica = itens.length ? itens.map(t=>'📅 '+t.date.slice(8,10)+'/'+t.date.slice(5,7)+'  ✓ pago'+'\n'+t.desc+'\n'+fmtR(t.amt)).join('\n────────────\n')+'\n════════════\nTOTAL PAGO: '+fmtR(f) : '';
       linhas += `<tr><td style="padding:8px 10px 8px 26px;color:var(--txt)">${c.nome}</td>
         <td class="n" ${dica?`title="${_escAttr(dica)}" style="cursor:help;text-decoration:underline dotted;text-underline-offset:3px"`:''}>${f?fmtR(f):nada}</td>
         <td class="n">${inp('fixo_'+c.code, x, 'valor fixo')}</td>
@@ -9736,7 +9736,7 @@ function renderMetas(){
   return `<div class="gc" style="padding:16px 18px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
       <div><div style="font-size:15px;font-weight:700">Metas de despesas fixas</div>
-        <div style="font-size:12px;color:var(--tx3)">Fluxo de caixa = tudo do mês no fluxo de caixa (pago + a pagar, pela data; passe o mouse para ver os lançamentos) · Valor fixo = quanto essa conta custa por mês (você digita, não depende de pagamento) · Meta = valor que você quer alcançar para melhorar. Valor fixo e meta ficam salvos para todos os meses. 📝 = descrição do gasto.</div></div>
+        <div style="font-size:12px;color:var(--tx3)">Fluxo de caixa = o que foi PAGO no mês (pela data do pagamento; passe o mouse para ver os lançamentos) · Valor fixo = quanto essa conta custa por mês (você digita, não depende de pagamento) · Meta = valor que você quer alcançar para melhorar. Valor fixo e meta ficam salvos para todos os meses. 📝 = descrição do gasto.</div></div>
       <select onchange="metasMudarMes(this.value)" style="padding:6px 10px;border:1px solid var(--bor);border-radius:8px;background:var(--sur);color:var(--txt);font:inherit">
         ${opcoes.map(c=>`<option value="${c}" ${c===mes?'selected':''}>${lbl(c)}</option>`).join('')}</select>
     </div>
