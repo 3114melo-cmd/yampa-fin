@@ -9691,10 +9691,14 @@ function renderMetas(){
   const soma = (code, soReal) => TX.filter(t=>casa(t,code) && (soReal ? t.status==='conciliado' : (t.status!=='ignorado' && t.status!=='transferencia'))).reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
   // Realizado = competência do mês (regime da DRE), mas SÓ o que já foi PAGO (conciliado) — sem valores fixos da DRE e sem previsões (Felipe 04/12)
   const baseDRE = TX.filter(t=>t.comp===mes && t.status==='conciliado' && !t.previsto && !dreExcluido(t));
-  const real = code => baseDRE.filter(t=>t.cat===code || String(t.cat).indexOf(code+'.')===0).reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
+  // Só nas Metas: categorias que também puxam outras (Felipe 25/12/2026: juros por atraso 4.2.4 em Outros custos c/ desp. financeiras)
+  const PUXA_META = {'5.1.99':['4.2.4']};
+  const real0 = code => baseDRE.filter(t=>t.cat===code || String(t.cat).indexOf(code+'.')===0).reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
   // Previsto = valor DAQUELE MÊS (competência): pago + a pagar com comp do mês — não é fluxo de caixa (Felipe 25/12/2026)
   const casaComp = (t,code) => t.comp===mes && (t.cat===code || String(t.cat).indexOf(code+'.')===0) && !dreExcluido(t);
-  const prev = code => TX.filter(t=>casaComp(t,code) && t.status!=='ignorado' && t.status!=='transferencia').reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
+  const prev0 = code => TX.filter(t=>casaComp(t,code) && t.status!=='ignorado' && t.status!=='transferencia').reduce((s,t)=>s+(t.type==='DEBIT'?t.amt:-t.amt),0);
+  const real = code => real0(code) + (PUXA_META[code]||[]).reduce((x,c)=>x+real0(c),0) + (code.split('.').length===2 ? Object.keys(PUXA_META).filter(k=>k.indexOf(code+'.')===0).reduce((x,k)=>x+PUXA_META[k].reduce((y,c)=>y+real0(c),0),0) : 0);
+  const prev = code => prev0(code) + (PUXA_META[code]||[]).reduce((x,c)=>x+prev0(c),0) + (code.split('.').length===2 ? Object.keys(PUXA_META).filter(k=>k.indexOf(code+'.')===0).reduce((x,k)=>x+PUXA_META[k].reduce((y,c)=>y+prev0(c),0),0) : 0);
   const grupos = CATS.filter(c=>c.nivel===2 && c.code.indexOf('5.')===0);
   // Só na tela de Metas: categorias de outros grupos mostradas dentro de um grupo (Felipe 04/12/2026: Motoboy cooperativa em Despesas com pessoal)
   const EXTRA_META = {'5.3':[{code:'4.4.6', nome:'Motoboy Cooperativa (terceirizado)'}]};
@@ -9717,7 +9721,7 @@ function renderMetas(){
     S.forEach(c=>{
       const a = real(c.code), pv = prev(c.code), m = metaDe(c.code)||0, nota = notaMeta(c.code);
       // ao passar o mouse no Previsto: lista do que compõe o valor do mês
-      const itens = TX.filter(t=>casaComp(t,c.code) && t.status!=='ignorado' && t.status!=='transferencia').sort((x,y)=>x.date.localeCompare(y.date));
+      const itens = TX.filter(t=>[c.code].concat(PUXA_META[c.code]||[]).some(cc=>casaComp(t,cc)) && t.status!=='ignorado' && t.status!=='transferencia').sort((x,y)=>x.date.localeCompare(y.date));
       const dicaPv = itens.length ? itens.map(t=>'📅 '+t.date.slice(8,10)+'/'+t.date.slice(5,7)+(t.status==='conciliado'?'  ✓ pago':'  · a pagar')+'\n'+t.desc+'\n'+fmtR(t.amt)).join('\n────────────\n')+'\n════════════\nTOTAL: '+fmtR(itens.reduce((x,t)=>x+(t.type==='DEBIT'?t.amt:-t.amt),0)) : '';
       linhas += `<tr><td style="padding:8px 10px 8px 26px;color:var(--txt)">${c.nome}</td>
         <td class="n rl">${a?fmtR(a):'<span style="color:var(--tx3)">—</span>'}</td>
